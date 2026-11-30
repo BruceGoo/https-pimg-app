@@ -1,0 +1,39 @@
+{
+  "title": "Privacy Policy — Image Combiner",
+  "description": "How Image Combiner handles data: images are combined in your browser and never uploaded; no cookies, no accounts, no device storage.",
+  "h1": "Privacy Policy",
+  "heroText": "Short version: your images are combined inside your browser and never reach a server. This page says what the site does collect, and what it never does.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "images",
+      "title": "What happens to your images",
+      "body": "Every image is processed locally, in your browser. No image byte is ever uploaded, stored or seen by anyone but you. You can verify this yourself: open your browser's developer tools, switch to the network panel, and run a job — you will see no request that carries your pictures."
+    },
+    {
+      "id": "collected",
+      "title": "What the site collects",
+      "body": "Aggregated, anonymous counts of page views and finished jobs, with no identifiers and no records about individuals. Hosting and security logs from the CDN (Cloudflare) are kept no longer than about 30 days. Messages sent through the contact form are kept until the matter is resolved, then archived for at most 12 months."
+    },
+    {
+      "id": "storage",
+      "title": "Cookies and device storage",
+      "body": "The site sets no cookies and writes nothing to your device's storage — no accounts, no tracking, no advertising storage of any kind."
+    },
+    {
+      "id": "rights",
+      "title": "Your rights and how to reach us",
+      "body": "If the law where you live gives you rights over personal data — to know, to correct, to delete — write through the form on the [contact page](/contact/) and we will answer every request. Because no image or account data is held, most requests can be completed immediately."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to this policy",
+      "body": "If this policy changes, the new version is posted on this page with its date."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Privacy Policy — Image Combiner"
+  }
+}
