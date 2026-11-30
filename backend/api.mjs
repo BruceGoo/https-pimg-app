@@ -14,6 +14,7 @@ import { siteContact, siteEvents } from "./routes/site.mjs";
 const API_PREFIX = "/api/";
 
 const GET_ROUTES = {
+  "/health": () => Response.json({ ok: true, contract: "shipsite.backend-manifest.v1" }),
   "/auth/google/start": authGoogleStart,
   "/auth/google/callback": authGoogleCallback,
   "/auth/me": authMe,

@@ -1,6 +1,6 @@
 // Payments per backend-contract.md. Nothing here fakes success: while the
 // payment platform is not connected (owner keys absent), checkout, portal and
-// webhook answer 503 {"error":"payment_platform_not_connected"}, and a real
+// webhook answer 503 {"error":"payments_not_ready"}, and a real
 // upstream call that fails is a 502 with the upstream status and error code.
 // Stripe is the assumed platform; connection requires all three owner keys.
 // Image data never touches this server — composition runs in the browser —
@@ -79,12 +79,12 @@ async function createStripeSession(env, path, form, failureCode) {
 }
 
 export async function payCheckout(request, env) {
-  if (!stripeConnected(env)) {
-    return errorResponse(503, "payment_platform_not_connected", "Online payment is not connected yet — paid plans are coming soon.");
-  }
-  if (!env.DB) return errorResponse(503, "db_not_connected");
   const session = await getSession(env, request);
   if (!session) return errorResponse(401, "signed_out");
+  if (!stripeConnected(env)) {
+    return errorResponse(503, "payments_not_ready", "Online payment is not connected yet — paid plans are coming soon.");
+  }
+  if (!env.DB) return errorResponse(503, "db_not_connected");
   const origin = new URL(request.url).origin;
   const result = await createStripeSession(
     env,
@@ -236,7 +236,7 @@ async function applySubscriptionEvent(env, event) {
 }
 
 export async function payWebhook(request, env) {
-  if (!env.STRIPE_WEBHOOK_SECRET) return errorResponse(503, "payment_platform_not_connected");
+  if (!env.STRIPE_WEBHOOK_SECRET) return errorResponse(503, "payments_not_ready");
   const rawBody = await request.text().catch(() => null);
   if (rawBody == null) return errorResponse(400, "body_unreadable");
   const { t: timestamp, v1: signature } = parseStripeSignature(request.headers.get("Stripe-Signature") ?? "");
@@ -256,10 +256,10 @@ export async function payWebhook(request, env) {
 }
 
 export async function payPortal(request, env) {
-  if (!stripeConnected(env)) return errorResponse(503, "payment_platform_not_connected");
-  if (!env.DB) return errorResponse(503, "db_not_connected");
   const session = await getSession(env, request);
   if (!session) return errorResponse(401, "signed_out");
+  if (!stripeConnected(env)) return errorResponse(503, "payments_not_ready");
+  if (!env.DB) return errorResponse(503, "db_not_connected");
   const row = await getSubscriptionRow(env, session.sub);
   if (!row?.platform_customer_id) return errorResponse(400, "no_billing_profile");
   const origin = new URL(request.url).origin;

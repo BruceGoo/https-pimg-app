@@ -1,0 +1,98 @@
+{
+  "backendMode": "WORKER_REQUIRED",
+  "contract": "shipsite.backend-manifest.v1",
+  "authEnabled": true,
+  "routes": [
+    {
+      "method": "GET",
+      "path": "/api/health",
+      "implementation": "handler",
+      "responseKeys": ["ok", "contract"],
+      "samples": [{ "request": {} }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/start",
+      "implementation": "handler",
+      "samples": [{ "request": {} }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/google/callback",
+      "implementation": "handler",
+      "samples": [{ "request": {} }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/auth/me",
+      "implementation": "handler",
+      "responseKeys": ["user"],
+      "samples": [{ "request": {} }]
+    },
+    {
+      "method": "POST",
+      "path": "/api/auth/logout",
+      "implementation": "handler",
+      "responseKeys": ["ok"],
+      "samples": [{ "request": {} }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/plan",
+      "implementation": "handler",
+      "samples": [{ "request": {} }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/subscription",
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/checkout",
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/webhook",
+      "implementation": "handler",
+      "samples": [{ "request": {} }]
+    },
+    {
+      "method": "GET",
+      "path": "/api/pay/portal",
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/pay/portal",
+      "auth": true
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/contact",
+      "implementation": "handler",
+      "samples": [
+        {
+          "request": {
+            "body": {
+              "path": "/",
+              "payload": {
+                "name": "Smoke Probe",
+                "email": "smoke@example.com",
+                "message": "Hello from the backend behavior smoke probe."
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/api/_site/events",
+      "implementation": "handler",
+      "responseKeys": ["ok", "id"],
+      "samples": [{ "request": { "body": { "name": "page_view", "path": "/", "props": {} } } }]
+    }
+  ]
+}

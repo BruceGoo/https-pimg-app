@@ -1,6 +1,6 @@
 // Google sign-in per backend-contract.md. Sign-in stays off until the owner
 // sets GOOGLE_CLIENT_ID / GOOGLE_CLIENT_SECRET via `wrangler secret put`:
-// until then every auth route answers 503 {"error":"google_not_connected"}
+// until then every auth route answers 503 {"error":"api_key_missing"}
 // rather than pretending to work. A failed Google call is reported as 502
 // with the upstream status and Google's own error code, never a throw.
 import { jsonResponse, errorResponse } from "../http.mjs";
@@ -22,7 +22,7 @@ const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const GOOGLE_USERINFO_URL = "https://openidconnect.googleapis.com/v1/userinfo";
 
 export async function authGoogleStart(request, env) {
-  if (!googleConnected(env)) return errorResponse(503, "google_not_connected");
+  if (!googleConnected(env)) return errorResponse(503, "api_key_missing");
   const url = new URL(request.url);
   const state = crypto.randomUUID().replace(/-/g, "");
   const authorizeUrl = new URL(GOOGLE_AUTH_URL);
@@ -42,7 +42,7 @@ export async function authGoogleStart(request, env) {
 }
 
 export async function authGoogleCallback(request, env) {
-  if (!googleConnected(env)) return errorResponse(503, "google_not_connected");
+  if (!googleConnected(env)) return errorResponse(503, "api_key_missing");
   const url = new URL(request.url);
   const code = url.searchParams.get("code");
   const state = url.searchParams.get("state");
