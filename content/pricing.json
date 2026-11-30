@@ -13,7 +13,7 @@
       "label": "Go Pro — $2.49/mo",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "coming_soon",
       "product": "pro",
       "provider": "stripe"
     },
@@ -21,7 +21,7 @@
       "label": "Go Pro yearly",
       "href": "/pricing/",
       "primary": true,
-      "action": "checkout",
+      "action": "coming_soon",
       "product": "pro-annual",
       "provider": "stripe"
     }

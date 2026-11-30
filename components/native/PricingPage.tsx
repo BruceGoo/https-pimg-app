@@ -25,7 +25,12 @@ export function PricingPage({ content, config }: NativeRouteProps) {
   const plans = sections.find((section) => section.id === "plans");
   const compare = sections.find((section) => section.id === "compare");
   const trust = sections.find((section) => section.id === "trust");
-  const freeCta = ((content as { ctas?: CopyCta[] }).ctas ?? []).find((cta) => cta.action !== "checkout" && cta.href);
+  // Free-first: only a plain link CTA may render. The Pro entries are declared
+  // "coming_soon" (nothing is for sale), never picked here, and never rendered
+  // as a buy control anywhere on the page.
+  const freeCta = ((content as { ctas?: CopyCta[] }).ctas ?? []).find(
+    (cta) => (cta.action === undefined || cta.action === "link") && cta.href,
+  );
   const columns = compare?.table?.columns ?? [];
   const rows = compare?.table?.rows ?? [];
   const faq = content.faq ?? [];
