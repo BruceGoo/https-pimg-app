@@ -1,0 +1,50 @@
+{
+  "title": "Terms of Service — Image Combiner",
+  "description": "The terms for using Image Combiner: acceptable use, your rights to your images, warranty and liability boundaries, and how the service can change.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Image Combiner. Plain words: use it lawfully, your images stay yours, and the tool is offered as it is.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the tool",
+      "body": "Combine only images you have the right to use. Do not use the tool for unlawful content, and never combine images of an identifiable real person without their consent. We may suspend use of the tool for abuse."
+    },
+    {
+      "id": "rights",
+      "title": "Your images and your rights",
+      "body": "You keep every right to the images you bring and to the combined result; we claim no ownership and no licence over them. You are responsible for having permission to use the material you combine."
+    },
+    {
+      "id": "warranty",
+      "title": "No warranty",
+      "body": "The tool is provided as it is, with no guarantee that a job succeeds or that an output is error-free. Output size depends on the device's memory, and large jobs can fail on small devices."
+    },
+    {
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent the law allows, we are not liable for lost images, lost work or other damages from using the tool, and our total liability is limited to the amount you paid us in the previous 12 months."
+    },
+    {
+      "id": "ending",
+      "title": "Changes and cancellation",
+      "body": "The tool and these terms can change; material changes are posted on this page. A Pro subscription can be cancelled at any time and simply returns the tool to its free limits."
+    },
+    {
+      "id": "law",
+      "title": "Governing law",
+      "body": "These terms are governed by the law of the country where the site's owner is established. Nothing here takes away rights the law where you live gives you as a consumer."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you store the images I combine?",
+      "answer": "No. Combining happens entirely in your browser; no image is uploaded, so there is nothing for us to store, hand over or delete. See the [privacy policy](/privacy/) for what the site does keep."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Terms of Service — Image Combiner"
+  }
+}

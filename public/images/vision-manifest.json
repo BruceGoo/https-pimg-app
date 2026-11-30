@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "updatedAt": "2026-11-30T00:38:12.585Z",
+  "assets": {
+    "/images/photo-prints-stack.png": {
+      "path": "/images/photo-prints-stack.png",
+      "width": 868,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#955c45",
+        "#a69895",
+        "#7a4837",
+        "#c4bdbc",
+        "#b88367"
+      ],
+      "contentDescription": "A person in a tan shirt holding a small stack of printed photo prints, with more prints blurred on a white table below.",
+      "subjectTags": [
+        "hands",
+        "photo-prints",
+        "stack",
+        "person",
+        "table"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 82,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "hero-subject"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T00:38:12.585Z",
+      "sourceEtag": "610f357270d46fe45f7af561bdf2e67c"
+    },
+    "/images/photos-and-laptop-desk.png": {
+      "path": "/images/photos-and-laptop-desk.png",
+      "width": 975,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#241d14",
+        "#837869",
+        "#43352a",
+        "#585549",
+        "#7d7567"
+      ],
+      "contentDescription": "An open laptop on a wooden desk displays a photo editing application with a colorful illustration. Cyanotype-style prints hang on the wall behind, and printed photos lie on the desk.",
+      "subjectTags": [
+        "laptop",
+        "desk",
+        "photo-editing",
+        "artwork",
+        "workspace",
+        "cyanotype"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 85,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T00:38:12.585Z",
+      "sourceEtag": "958443dbb2ba4ea38944edb261053d98"
+    },
+    "/images/pinned-photo-wall.png": {
+      "path": "/images/pinned-photo-wall.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#ab8a65",
+        "#987755",
+        "#613618",
+        "#564229",
+        "#966a49"
+      ],
+      "contentDescription": "Various photographs of cameras, gear and rooms pinned to a wooden wall or map surface with push pins, shot at an angle.",
+      "subjectTags": [
+        "wall",
+        "pinned-photos",
+        "push-pins",
+        "photography",
+        "collage"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 78,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T00:38:12.585Z",
+      "sourceEtag": "c2dd2975946c55bb19702b014d6e6957"
+    },
+    "/images/prints-on-the-bench.png": {
+      "path": "/images/prints-on-the-bench.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#c8c7c4",
+        "#d2cbc6",
+        "#999694",
+        "#c7beb4",
+        "#d2c5b9"
+      ],
+      "contentDescription": "A DSLR camera with a 50mm lens resting on a light wooden table beside several scattered printed photographs of flowers and interiors.",
+      "subjectTags": [
+        "camera",
+        "photographs",
+        "wooden-table",
+        "photography",
+        "still-life"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T00:38:12.585Z",
+      "sourceEtag": "78bd577b0ef8b27d2aca694d09f0415a"
+    },
+    "/images/sorting-photo-prints.png": {
+      "path": "/images/sorting-photo-prints.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#a89689",
+        "#9b9894",
+        "#a7a8a4",
+        "#787875",
+        "#c2bcb5"
+      ],
+      "contentDescription": "A person in a white shirt and jeans sitting on a couch, sorting printed photographs spread across a wooden table, with a camera at the left edge.",
+      "subjectTags": [
+        "hands",
+        "photographs",
+        "sorting",
+        "wooden-table",
+        "camera"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T00:38:12.585Z",
+      "sourceEtag": "c502174d8e4154c7d3bde8ddc1273a5c"
+    },
+    "/images/writing-note-desk.png": {
+      "path": "/images/writing-note-desk.png",
+      "width": 1880,
+      "height": 1253,
+      "orientation": "landscape",
+      "dominantColors": [
+        "#08060a",
+        "#0b0a12",
+        "#1c1416",
+        "#130d12",
+        "#2d262f"
+      ],
+      "contentDescription": "A hand holding a red pen writes handwritten notes in a grid notebook on a blue chair seat, with biology notes about DNA visible on the page.",
+      "subjectTags": [
+        "hand",
+        "writing",
+        "notebook",
+        "pen",
+        "notes",
+        "study"
+      ],
+      "composition": "full-scene",
+      "textDensity": "some",
+      "qualityScore": 80,
+      "suitableRoles": [
+        "section-media",
+        "gallery-media",
+        "atmospheric-background"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-11-30T00:38:12.585Z",
+      "sourceEtag": "38d872150515f7e7f713b62fdeba6976"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-11-30T00:38:12.585Z"
+  }
+}

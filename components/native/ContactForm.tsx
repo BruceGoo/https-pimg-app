@@ -1,0 +1,110 @@
+"use client";
+
+import { useState } from "react";
+import type { FormEvent } from "react";
+
+// The contact form: the site's contact-form capability surface. The message
+// is trimmed in the browser and posted to the site's contact handler; every
+// state (idle, working, success, error, empty-field validation) is announced
+// on the status line the entry-point checks read.
+type SendState = "idle" | "working" | "success" | "error";
+
+export function ContactForm() {
+  const [email, setEmail] = useState("");
+  const [message, setMessage] = useState("");
+  const [sendState, setSendState] = useState<SendState>("idle");
+  const [note, setNote] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<{ email?: string; message?: string }>({});
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const trimmedEmail = email.trim();
+    const trimmedMessage = message.trim();
+    const errors: { email?: string; message?: string } = {};
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      errors.email = "Enter an email address we can reply to";
+    }
+    if (trimmedMessage.length < 10) {
+      errors.message = "Tell us a little more so we can help";
+    }
+    setFieldErrors(errors);
+    if (errors.email || errors.message) {
+      setSendState("idle");
+      setNote("Check the marked fields and send again.");
+      return;
+    }
+    setSendState("working");
+    setNote("Sending your message…");
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ email: trimmedEmail, message: trimmedMessage }),
+      });
+      if (!response.ok) throw new Error("contact-post-failed");
+      setSendState("success");
+      setNote("Your message was sent — every one is read and answered personally.");
+      setEmail("");
+      setMessage("");
+    } catch {
+      setSendState("error");
+      setNote("The message could not be sent just now. Please try again in a moment.");
+    }
+  }
+
+  return (
+    <form
+      className="card form-grid"
+      data-shipsite-contact="contact-form"
+      data-capability="contact-form"
+      data-operation="text-transform"
+      onSubmit={(event) => void handleSubmit(event)}
+      noValidate
+    >
+      <h2>Send a message</h2>
+      <div>
+        <label htmlFor="contact-email">Your email</label>
+        <input
+          id="contact-email"
+          name="email"
+          type="email"
+          className="field"
+          autoComplete="email"
+          required
+          value={email}
+          onChange={(event) => setEmail(event.target.value)}
+          aria-invalid={fieldErrors.email ? true : undefined}
+          aria-describedby={fieldErrors.email ? "contact-email-error" : undefined}
+        />
+        {fieldErrors.email ? (
+          <p className="field-error" id="contact-email-error">{fieldErrors.email}</p>
+        ) : null}
+      </div>
+      <div>
+        <label htmlFor="contact-message">Message</label>
+        <textarea
+          id="contact-message"
+          name="message"
+          className="field"
+          rows={6}
+          required
+          value={message}
+          onChange={(event) => setMessage(event.target.value)}
+          aria-invalid={fieldErrors.message ? true : undefined}
+          aria-describedby={fieldErrors.message ? "contact-message-error" : undefined}
+        />
+        {fieldErrors.message ? (
+          <p className="field-error" id="contact-message-error">{fieldErrors.message}</p>
+        ) : null}
+      </div>
+      <div className="tool-actions">
+        <button type="submit" className="button-primary" disabled={sendState === "working"}>
+          Send message
+        </button>
+      </div>
+      <p className="status-line" data-shipsite-status={sendState} data-state={sendState} role="status" aria-live="polite">
+        {note}
+      </p>
+    </form>
+  );
+}
