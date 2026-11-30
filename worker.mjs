@@ -110,13 +110,52 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The site's own API — the contact form (P14: a genuine, monitored way to
+// reach the site). POST stores the message in the site's D1 database
+// (binding DB; table from migrations/0001_contact_messages.sql). A GET from a
+// visitor's address bar is a jump to the contact page, never raw JSON or an
+// error dump.
+async function handleContact(request, env) {
+  const url = new URL(request.url);
+  if (request.method === "GET" || request.method === "HEAD") {
+    return Response.redirect(new URL("/contact/", url.origin).toString(), 302);
+  }
+  if (request.method !== "POST") {
+    return Response.json({ error: "Send a POST with JSON: email and message." }, { status: 405 });
+  }
+  let body = null;
+  try { body = await request.json(); } catch { /* a non-JSON body falls through to validation */ }
+  // The honeypot field stays empty for people; a filled one is a bot, which
+  // gets a success answer so it learns nothing.
+  if (String(body?.website ?? "").trim()) return Response.json({ ok: true }, { status: 200 });
+  const email = String(body?.email ?? "").trim();
+  const message = String(body?.message ?? "").trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 254) {
+    return Response.json({ error: "Enter an email address we can reply to." }, { status: 400 });
+  }
+  if (message.length < 10 || message.length > 5000) {
+    return Response.json({ error: "Tell us a little more so we can help — at least 10 characters." }, { status: 400 });
+  }
+  if (!env.DB) {
+    return Response.json({ error: "The inbox is not connected yet — please try again later." }, { status: 503 });
+  }
+  await env.DB.prepare("INSERT INTO contact_messages (email, message) VALUES (?1, ?2)").bind(email, message).run();
+  return Response.json({ ok: true }, { status: 200 });
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    const pathname = new URL(request.url).pathname;
+    let response;
+    if (pathname === "/api/contact" || pathname === "/api/contact/") {
+      response = await handleContact(request, env);
+    } else {
+      response = await env.ASSETS.fetch(request);
+    }
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox

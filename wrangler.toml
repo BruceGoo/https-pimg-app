@@ -26,6 +26,13 @@ SHIPSITE_ENVIRONMENT = "production"
 name = "shipsite-site-prj-013b4505-919-https-pimg-app-preview"
 workers_dev = true
 
+# The contact form's inbox (migrations/0001_contact_messages.sql). A separate
+# database per environment, so QA's test messages never reach visitor data.
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "imgcombiner-contact-preview"
+database_id = "7763bcd9-bbf9-4514-8d2c-88d254f11a4d"
+
 [env.preview.assets]
 directory = "dist"
 binding = "ASSETS"
@@ -45,6 +52,12 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "shipsite-site-prj-013b4505-919-https-pimg-app"
 workers_dev = true
+
+# The contact form's inbox for visitors; a separate database from the preview's.
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "imgcombiner-contact-production"
+database_id = "f3fdb8be-1d63-4413-825f-ecafa4df6057"
 
 [env.production.assets]
 directory = "dist"
