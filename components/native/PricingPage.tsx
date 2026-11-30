@@ -18,7 +18,7 @@ type CopyCta = { label?: string; href?: string; primary?: boolean; action?: stri
 // The composed /pricing/ route (routeCompositions["/pricing/"]). Free-first
 // launch: the frozen copy still carries checkout CTAs, but nothing is for
 // sale, so they are never rendered — Pro appears as "Coming soon" with no buy
-// control and no data-shipsite-checkout anywhere on the page. Every copy
+// control and no checkout control anywhere on the page. Every copy
 // section renders in order through the shared copy renderer.
 export function PricingPage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as PricingSection[];

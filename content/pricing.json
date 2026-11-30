@@ -8,22 +8,6 @@
       "label": "Combine images free",
       "href": "/",
       "primary": false
-    },
-    {
-      "label": "Go Pro — $2.49/mo",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Go Pro yearly",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
     }
   ],
   "sections": [

@@ -54,8 +54,6 @@ export async function payPlan(request, env) {
 }
 
 async function createStripeSession(env, path, form, failureCode) {
-  const url = new URL(path, "https://placeholder.invalid");
-  void url;
   const response = await fetch(`${STRIPE_API}${path}`, {
     method: "POST",
     headers: {
