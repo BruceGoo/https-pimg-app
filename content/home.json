@@ -1,0 +1,133 @@
+{
+  "title": "Image Combiner — Combine Images Online Free",
+  "description": "Combine two or more images into one, free and online. Side-by-side, vertical or grid layouts, JPG, PNG and PDF export. No watermark, no sign-up.",
+  "h1": "Image Combiner — Combine Images Online Free",
+  "heroText": "Combine two or more images into one with Image Combiner — side by side, stacked vertically, or in a grid. It runs in your browser, so it is free, needs no sign-up and adds no watermark: your pictures never leave your device.",
+  "ctas": [
+    {
+      "label": "Combine my images",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See the plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "tool",
+      "title": "Three steps to one picture",
+      "body": "Drop your images in, pick a layout, download the finished picture.",
+      "steps": [
+        {
+          "title": "Add your images",
+          "body": "Drag and drop the photos from your device, or pick them from a folder. Two images are enough to start."
+        },
+        {
+          "title": "Choose the layout",
+          "body": "Side by side (horizontal), stacked vertically, or a grid. Add borders, spacing and a background colour if the post needs them."
+        },
+        {
+          "title": "Download the result",
+          "body": "Save the combined image as JPG or PNG, or export it as a PDF. Nothing is added over your pictures at any size."
+        }
+      ]
+    },
+    {
+      "id": "about-the-tool",
+      "title": "About this tool",
+      "body": "Image Combiner does one job and stays out of the way: put several pictures together and hand you a single file you can post or print.",
+      "items": [
+        {
+          "title": "Made for quick stitches",
+          "body": "Before and after shots for a shop listing, phone screenshots stacked vertically for a tutorial, a row of product photos for social media: the layouts people actually post. Combine photos and move on with your day."
+        },
+        {
+          "title": "Nothing is uploaded",
+          "body": "Every pixel is processed inside your browser; your images never touch a server. You can watch your browser's network panel while a job runs: no request carries your pictures. The [privacy policy](/privacy/) has the details."
+        },
+        {
+          "title": "Free, without the catch",
+          "body": "The core job costs nothing and carries no watermark. Kapwing, a popular online editor, keeps watermark-free export behind its $16-per-month Pro plan (checked 29 November 2026 on [Kapwing's pricing page](https://www.kapwing.com/pricing))."
+        },
+        {
+          "title": "Need bigger jobs?",
+          "body": "A free job takes up to 4 images and exports up to 4096 px on the long edge. Pro raises both — 30 images and 12000 px — for $2.49 a month. [Compare the plans](/pricing/)."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account?",
+      "answer": "No registration, no email, nothing to install. Open the page, add your images and download the result. Only a Pro subscription asks for an email address, and that happens at checkout — never before you have tried the tool."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes, in a mobile browser. Output size is limited by the device's memory, so a large batch of high-resolution photos can be slow or fail on a phone; a desktop browser handles noticeably more. Nothing is uploaded either way."
+    },
+    {
+      "question": "Can I use the combined image commercially?",
+      "answer": "Yes. You keep every right to your own images and to anything you make from them; we claim nothing over your work. What you may not do is combine images you have no right to use — the [terms of service](/terms/) spell out acceptable use."
+    },
+    {
+      "question": "What files can I bring?",
+      "answer": "Any JPG, PNG or WebP file on your device works. If a file loads strangely or fails, it is usually an unusual format or a damaged file — re-save it as JPG and run the job again."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "name": "Image Combiner",
+        "applicationCategory": "MultimediaApplication",
+        "operatingSystem": "Web browser",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Do I need an account?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No registration, no email, nothing to install. Open the page, add your images and download the result. Only a Pro subscription asks for an email address, and that happens at checkout — never before you have tried the tool."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does it work on a phone?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes, in a mobile browser. Output size is limited by the device's memory, so a large batch of high-resolution photos can be slow or fail on a phone; a desktop browser handles noticeably more. Nothing is uploaded either way."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use the combined image commercially?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You keep every right to your own images and to anything you make from them; we claim nothing over your work. What you may not do is combine images you have no right to use — the terms of service spell out acceptable use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What files can I bring?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Any JPG, PNG or WebP file on your device works. If a file loads strangely or fails, it is usually an unusual format or a damaged file — re-save it as JPG and run the job again."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
