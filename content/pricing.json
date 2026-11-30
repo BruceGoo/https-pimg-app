@@ -1,0 +1,116 @@
+{
+  "title": "Image Combiner Pricing — Free Core, Pro at $2.49/mo",
+  "description": "The core job is free. Pro adds 30 images per job and 12000 px exports for $2.49 a month or $24.90 billed yearly. No watermark on any plan.",
+  "h1": "Pricing",
+  "heroText": "Plans for people who stitch images: the full core job is free, and Pro adds batch size and resolution for the creators who do this every week.",
+  "ctas": [
+    {
+      "label": "Combine images free",
+      "href": "/",
+      "primary": false
+    },
+    {
+      "label": "Go Pro — $2.49/mo",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "coming_soon",
+      "product": "pro",
+      "provider": "stripe"
+    },
+    {
+      "label": "Go Pro yearly",
+      "href": "/pricing/",
+      "primary": true,
+      "action": "coming_soon",
+      "product": "pro-annual",
+      "provider": "stripe"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "The plans",
+      "body": "Three cards, one job. Pick by how many images you put in a job and how large the export should be.",
+      "items": [
+        {
+          "title": "Free — $0",
+          "body": "Combine 2+ images side by side, vertically or in a grid, with borders, spacing and a background colour. Export JPG, PNG and PDF. No watermark, no sign-up."
+        },
+        {
+          "title": "Pro — $2.49 per month",
+          "body": "Everything in Free, plus the bigger batch and export limits shown in the table below. For creators who stitch comparison or collage posts every week. Most popular."
+        },
+        {
+          "title": "Pro yearly",
+          "body": "The same Pro limits, billed yearly: $24.90 for 12 months, saving 17% against paying monthly."
+        }
+      ]
+    },
+    {
+      "id": "compare",
+      "title": "What separates the plans",
+      "body": "Two limits differ; everything else is the same on every plan.",
+      "table": {
+        "caption": "Free vs Pro",
+        "columns": [
+          "Free",
+          "Pro"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Images per job",
+              "4"
+            ],
+            "status": "working",
+            "recordKey": "pricing-images-per-job",
+            "observedAt": "2026-11-29"
+          },
+          {
+            "cells": [
+              "Export, long edge",
+              "4096 px"
+            ],
+            "status": "working",
+            "recordKey": "pricing-long-edge",
+            "observedAt": "2026-11-29"
+          },
+          {
+            "cells": [
+              "Price",
+              "$0"
+            ],
+            "status": "working",
+            "recordKey": "pricing-price",
+            "observedAt": "2026-11-29"
+          }
+        ],
+        "lastCheckedAt": "2026-11-29"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Trust",
+      "body": "Secure checkout through Stripe. Cancel anytime."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I cancel Pro?",
+      "answer": "Yes, any time, from your checkout account page. Billing stops at the end of the period you have already paid, and the tool simply returns to the free limits. Nothing you made is taken away."
+    },
+    {
+      "question": "How do refunds work?",
+      "answer": "Refund requests are handled case by case. Write through the form on the [contact page](/contact/) with the date and the amount of the charge, and you will get a direct answer."
+    },
+    {
+      "question": "What happens to my images if I cancel?",
+      "answer": "Nothing changes for them: your images stay on your device and nothing is stored on our side. Cancelling only moves the limits back to 4 images per job and 4096 px exports."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Image Combiner pricing"
+  }
+}

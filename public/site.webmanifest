@@ -1,0 +1,16 @@
+{
+  "name": "Image Combiner",
+  "short_name": "Image Combiner",
+  "description": "Combine two or more images into one in your browser. Side by side, vertical, grid or PDF. Free, no sign-up, no watermark, images never leave your device.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#191512",
+  "theme_color": "#191512",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
