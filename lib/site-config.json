@@ -155,6 +155,81 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Image Combiner",
+      "description": "What Image Combiner does: two or more pictures joined into one in your browser — side by side, stacked or in a grid — exported as PNG, JPG or PDF, with nothing uploaded.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/how-to-combine-images/",
+      "contentKey": "how-to-combine-images",
+      "title": "How to Combine Images in 3 Steps",
+      "description": "Combine two or more images into one in three steps: add your pictures, choose a layout, download the finished file. Free, in your browser, nothing uploaded.",
+      "index": true,
+      "canonical": "/how-to-combine-images/",
+      "navLabel": "How to combine images",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/image-combiner-to-pdf/",
+      "contentKey": "image-combiner-to-pdf",
+      "title": "Combine Images to PDF Online Free",
+      "description": "Combine two or more images into one PDF, free and online: add your pictures, combine them side by side, stacked or in a grid, and download the PDF. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/image-combiner-to-pdf/",
+      "navLabel": "Images to PDF",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/combine-images-vertically/",
+      "contentKey": "combine-images-vertically",
+      "title": "Combine Images Vertically Online Free",
+      "description": "Stack two or more images vertically into one tall picture, free and online: add your pictures, pick the stacked layout, set the spacing and download. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/combine-images-vertically/",
+      "navLabel": "Combine vertically",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/combine-images-side-by-side/",
+      "contentKey": "combine-images-side-by-side",
+      "title": "Combine Images Side by Side Online Free",
+      "description": "Put two or more images side by side into one wide picture, free and online: add your pictures, pick the side-by-side layout, set the spacing and download. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/combine-images-side-by-side/",
+      "navLabel": "Combine side by side",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
     }
   ],
   "nav": [
@@ -863,6 +938,31 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "How to combine images",
+          "href": "/how-to-combine-images/"
+        },
+        {
+          "label": "Images to PDF",
+          "href": "/image-combiner-to-pdf/"
+        },
+        {
+          "label": "Combine vertically",
+          "href": "/combine-images-vertically/"
+        },
+        {
+          "label": "Combine side by side",
+          "href": "/combine-images-side-by-side/"
         }
       ]
     },

@@ -29,14 +29,14 @@ export function ContactForm() {
     }
     setFieldErrors(errors);
     if (errors.email || errors.message) {
-      setSendState("idle");
+      setSendState("error");
       setNote("Check the marked fields and send again.");
       return;
     }
     setSendState("working");
     setNote("Sending your message…");
     try {
-      const response = await fetch("/api/contact", {
+      const response = await fetch("/api/_site/contact", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email: trimmedEmail, message: trimmedMessage }),
@@ -58,6 +58,7 @@ export function ContactForm() {
       data-shipsite-contact="contact-form"
       data-capability="contact-form"
       data-operation="text-transform"
+      data-state={sendState}
       onSubmit={(event) => void handleSubmit(event)}
       noValidate
     >
@@ -102,7 +103,7 @@ export function ContactForm() {
           Send message
         </button>
       </div>
-      <p className="status-line" data-shipsite-status={sendState} data-state={sendState} role="status" aria-live="polite">
+      <p className="status-line" data-tool-output data-shipsite-status={sendState} data-state={sendState} role="status" aria-live="polite">
         {note}
       </p>
     </form>

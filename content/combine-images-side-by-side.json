@@ -1,0 +1,87 @@
+{
+  "title": "Combine Images Side by Side Online Free",
+  "description": "Join two or more images left to right into one picture, online and free — in your browser, no upload, no account, no watermark.",
+  "h1": "Combine Images Side by Side Online Free",
+  "heroText": "Drop two or more pictures into Image Combiner, choose \"Side by side\", and download one wide image with them joined left to right. It runs in your browser, it is free, and nothing is uploaded.",
+  "ctas": [
+    { "label": "Combine images side by side", "href": "/", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "How to put images side by side",
+      "body": "Three short steps on the home page.",
+      "steps": [
+        {
+          "title": "1. Add your images",
+          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4. They stay on your device; the tool reads them in the browser."
+        },
+        {
+          "title": "2. Choose \"Side by side\"",
+          "body": "The images join left to right in the order you added them, each at its own height. Set the gap between them, an optional border and a background colour."
+        },
+        {
+          "title": "3. Combine and download",
+          "body": "Press Combine images and download the wide picture as a PNG, a JPG or a one-page PDF."
+        }
+      ]
+    },
+    {
+      "id": "good-for",
+      "title": "What side-by-side combining is good for",
+      "body": "Anything the reader compares at a glance, left to right.",
+      "items": [
+        {
+          "title": "Before and after",
+          "body": "A repair, a renovation, a retouch — two states of the same subject in one image, with nothing to flip between."
+        },
+        {
+          "title": "Product angles",
+          "body": "Front, side and back of one item in a single picture for a listing or a catalogue."
+        },
+        {
+          "title": "Comparisons",
+          "body": "Two screenshots or two options placed side by side so the differences are visible in one look."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Getting a clean side-by-side pair",
+      "body": "Two settings do most of the work.",
+      "items": [
+        {
+          "title": "Match the heights",
+          "body": "Each image keeps its own resolution, so pictures of different heights give an uneven top and bottom edge. Cropping them to the same height first gives the straightest result."
+        },
+        {
+          "title": "Separate with a gap",
+          "body": "A 12-pixel gap and a background colour that matches the destination make the join read as deliberate, not accidental."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many images can I join at once?",
+      "answer": "Up to 4 in one job, left to right in the order you added them."
+    },
+    {
+      "question": "Can I stack them top to bottom instead?",
+      "answer": "Yes — choose \"Stacked vertically\" in the same tool, or \"Grid\" for rows and columns."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Yes — no account, no watermark, no limit on jobs."
+    },
+    {
+      "question": "Are the images uploaded?",
+      "answer": "No. The combining happens in your browser; the files never leave your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Combine Images Side by Side Online Free"
+  }
+}

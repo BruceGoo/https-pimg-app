@@ -23,6 +23,15 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
+function saveDataUrl(dataUrl: string, filename: string) {
+  const link = document.createElement("a");
+  link.href = dataUrl;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+}
+
 export function ImageCombiner() {
   const [images, setImages] = useState<SourceImage[]>([]);
   const [layout, setLayout] = useState<Layout>("horizontal");
@@ -33,6 +42,7 @@ export function ImageCombiner() {
   const [note, setNote] = useState("");
   const [result, setResult] = useState<CombinedResult | null>(null);
   const [dragOver, setDragOver] = useState(false);
+  const [exporting, setExporting] = useState<"" | "pdf">("");
   const inputRef = useRef<HTMLInputElement>(null);
   const objectUrls = useRef<string[]>([]);
   const batchRef = useRef(0);
@@ -184,12 +194,48 @@ export function ImageCombiner() {
 
   function download() {
     if (!result) return;
-    const link = document.createElement("a");
-    link.href = result.url;
-    link.download = "combined-image.png";
-    document.body.appendChild(link);
-    link.click();
-    link.remove();
+    saveDataUrl(result.url, "combined-image.png");
+  }
+
+  async function downloadJpg() {
+    if (!result) return;
+    try {
+      const image = await loadImage(result.url);
+      const canvas = document.createElement("canvas");
+      canvas.width = result.width;
+      canvas.height = result.height;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) throw new Error("canvas-unavailable");
+      ctx.fillStyle = background;
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(image, 0, 0);
+      saveDataUrl(canvas.toDataURL("image/jpeg", 0.92), "combined-image.jpg");
+    } catch {
+      setNote("The JPG could not be made on this device — download the PNG instead.");
+    }
+  }
+
+  async function downloadPdf() {
+    if (!result) return;
+    setExporting("pdf");
+    try {
+      const { jsPDF } = await import("jspdf");
+      // A PDF page tops out at 14400 units; keep long combined images inside it.
+      const scale = Math.min(1, 14000 / Math.max(result.width, result.height));
+      const pdf = new jsPDF({
+        unit: "px",
+        format: [result.width * scale, result.height * scale],
+        orientation: result.width >= result.height ? "landscape" : "portrait",
+        compress: true,
+      });
+      pdf.addImage(result.url, "PNG", 0, 0, result.width * scale, result.height * scale);
+      pdf.save("combined-image.pdf");
+      setNote("PDF saved.");
+    } catch {
+      setNote("The PDF could not be made on this device — download the PNG instead.");
+    } finally {
+      setExporting("");
+    }
   }
 
   function reset() {
@@ -301,6 +347,12 @@ export function ImageCombiner() {
           data-jtbd-action="png-export"
         >
           Download PNG
+        </button>
+        <button type="button" className="button-secondary" onClick={() => void downloadJpg()} disabled={!result}>
+          Download JPG
+        </button>
+        <button type="button" className="button-secondary" onClick={() => void downloadPdf()} disabled={!result}>
+          {exporting === "pdf" ? "Making PDF…" : "Download PDF"}
         </button>
       </div>
     </section>

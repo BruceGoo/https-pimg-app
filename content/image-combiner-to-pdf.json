@@ -1,0 +1,95 @@
+{
+  "title": "Combine Images to PDF Online Free",
+  "description": "Combine two or more images into one PDF page, online and free — in your browser, with no upload, no account and no watermark.",
+  "h1": "Combine Images to PDF Online Free",
+  "heroText": "Drop two or more pictures into Image Combiner, choose how they sit together, and download the combined image as a one-page PDF. It runs in your browser, it is free, and your files are never uploaded.",
+  "ctas": [
+    { "label": "Combine images to PDF", "href": "/", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How to make a PDF from your images",
+      "body": "The whole job takes under a minute.",
+      "steps": [
+        {
+          "title": "1. Add your images",
+          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4 in one job. Nothing is uploaded; the files are read in your browser."
+        },
+        {
+          "title": "2. Combine them",
+          "body": "Choose side by side, stacked vertically or a grid, set the spacing, border and background colour, then press Combine images."
+        },
+        {
+          "title": "3. Download the PDF",
+          "body": "Press Download PDF. You get one PDF page sized to the combined image, ready to print or attach."
+        }
+      ]
+    },
+    {
+      "id": "what-you-get",
+      "title": "What you get",
+      "body": "One PDF page that contains your combined image, laid out exactly as you arranged it.",
+      "items": [
+        {
+          "title": "One page, your layout",
+          "body": "The PDF's page matches the combined image's proportions — nothing is cropped, scaled oddly or squeezed onto a fixed page size."
+        },
+        {
+          "title": "Free, and watermark-free",
+          "body": "No account, no charge, no stamp on the result. Run as many jobs as you need."
+        },
+        {
+          "title": "Private by design",
+          "body": "The PDF is built in your browser from images that never left your device."
+        }
+      ]
+    },
+    {
+      "id": "when-to-use",
+      "title": "When a PDF is the right output",
+      "body": "A PDF keeps its page size no matter where it is opened, which makes it the format to reach for when the image is going somewhere formal.",
+      "items": [
+        {
+          "title": "Printing",
+          "body": "A photo set or a before-and-after pair prints predictably from a PDF."
+        },
+        {
+          "title": "Sending",
+          "body": "Attachments that must look the same on every device — a submission, a report, an email to a client."
+        },
+        {
+          "title": "Keeping a set together",
+          "body": "One file instead of four: the images arrive in one page, in the order you combined them."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is it really free?",
+      "answer": "Yes — no account, no watermark and no limit on how many PDFs you make."
+    },
+    {
+      "question": "Does the PDF have one page per image?",
+      "answer": "No. You get one page containing the images combined into a single picture, in the layout you chose. That keeps the set in one view and prints as one sheet."
+    },
+    {
+      "question": "How many images can go into one PDF?",
+      "answer": "Up to 4 per job, in any of the three layouts."
+    },
+    {
+      "question": "Are my images uploaded to a server?",
+      "answer": "No. The combining and the PDF both happen in your browser; your files never leave your device."
+    },
+    {
+      "question": "Can I get the same result as PNG or JPG too?",
+      "answer": "Yes — the same combined image can be downloaded as a PNG or a JPG from the same result."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Combine Images to PDF Online Free"
+  }
+}

@@ -1,0 +1,92 @@
+{
+  "title": "How to Combine Images in 3 Steps",
+  "description": "Combine two or more images into one in three steps: drop in your files, choose a layout, download. Free, in your browser, nothing uploaded.",
+  "h1": "How to Combine Images in 3 Steps",
+  "heroText": "Combining images takes three steps and about a minute: drop your pictures into Image Combiner, pick how they sit together, download the finished file. Free, and nothing is uploaded.",
+  "ctas": [
+    { "label": "Combine your images now", "href": "/", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "three-steps",
+      "title": "The three steps",
+      "body": "Everything happens on the home page, in one screen.",
+      "steps": [
+        {
+          "title": "Step 1 — Add your images",
+          "body": "Drag and drop your JPG, PNG or WebP files onto the drop box, or click it and choose them. Two images are enough to start; one job takes up to 4. The files stay on your device — they are read in the browser, never uploaded."
+        },
+        {
+          "title": "Step 2 — Choose the layout",
+          "body": "Pick how the images sit together: side by side, stacked vertically, or a grid that arranges them in rows and columns. Then set the gap between images, an optional border, and the background colour."
+        },
+        {
+          "title": "Step 3 — Combine and download",
+          "body": "Press Combine images. The result appears right below, and you download it as a PNG, a JPG, or a one-page PDF."
+        }
+      ]
+    },
+    {
+      "id": "choosing-a-layout",
+      "title": "Choosing the right layout",
+      "body": "Each layout suits a different job.",
+      "items": [
+        {
+          "title": "Side by side",
+          "body": "Best for before-and-after comparisons and anything the reader scans left to right — two screenshots, two product angles."
+        },
+        {
+          "title": "Stacked vertically",
+          "body": "Best for tall subjects and social feeds: screenshots of a conversation, steps of a recipe, a series of photos read top to bottom."
+        },
+        {
+          "title": "Grid",
+          "body": "Best for sets of similar size — a contact sheet of four pictures, a small gallery in one file."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Three tips for a cleaner result",
+      "body": "Small settings make the difference between a collage that looks thrown together and one that looks finished.",
+      "items": [
+        {
+          "title": "Match sizes before you combine",
+          "body": "The layout keeps each image at its own resolution, so pictures of very different sizes will sit unevenly. Cropping them to similar proportions first gives the tidiest result."
+        },
+        {
+          "title": "Give the images room",
+          "body": "A gap of 12 or more pixels, a small border and a background that matches where the image will be used make the joins read as deliberate."
+        },
+        {
+          "title": "Pick the format for the job",
+          "body": "PNG for screenshots and anything with sharp edges; JPG for photographs where a smaller file matters; PDF when the image is going to print."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many images can I combine at once?",
+      "answer": "Up to 4 in one job, in any layout. To make a larger set, combine 4, then run the tool again with the result."
+    },
+    {
+      "question": "In what order do the images appear?",
+      "body": "",
+      "answer": "In the order you added them. If the order matters, add the files one at a time in the order you want them to appear."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Yes — no account, no watermark, no limit on how many jobs you run."
+    },
+    {
+      "question": "Do my images get uploaded?",
+      "answer": "No. The combining runs in your browser; the files never leave your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "HowTo",
+    "name": "How to Combine Images in 3 Steps"
+  }
+}

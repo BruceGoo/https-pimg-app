@@ -1,0 +1,90 @@
+import { CopyProse } from "./Copy";
+import { SiteFooter, SiteNav } from "./SiteChrome";
+import { resolveHref } from "../../lib/content";
+import type { PageSection } from "../../lib/content";
+import type { NativeRouteProps } from "./registry";
+
+// Shared interior for the site's guide and use-case pages (/about/,
+// /how-to-combine-images/, /image-combiner-to-pdf/, /combine-images-vertically/,
+// /combine-images-side-by-side/): sections in copy order (steps, item lists,
+// tables), the FAQ, and one short closing block whose action leads back to the
+// home tool. Every claim these pages make is backed by the tool on the home
+// route: JPG/PNG/WebP in, up to 4 images on the free core, side-by-side /
+// stacked / grid layouts, PNG, JPG and PDF exports, nothing uploaded.
+function renderSection(section: PageSection) {
+  return (
+    <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
+      <h2 id={`${section.id}-title`}>{section.title}</h2>
+      <CopyProse text={section.body ?? ""} />
+      {section.steps?.length ? (
+        <ol>
+          {section.steps.map((step) => (
+            <li key={step.title}>
+              <h3>{step.title}</h3>
+              <CopyProse text={step.body ?? ""} />
+            </li>
+          ))}
+        </ol>
+      ) : null}
+      {section.items?.length ? (
+        <div className="prose-list">
+          {section.items.map((item) => (
+            <section key={item.title}>
+              <h3>{item.title}</h3>
+              <CopyProse text={item.body ?? ""} />
+            </section>
+          ))}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
+export function GuidePage({ content, config }: NativeRouteProps) {
+  const primaryCtas = (content.ctas ?? []).filter((cta) => cta.primary);
+  return (
+    <>
+      <SiteNav config={config} />
+      <main id="main">
+        <div className="container">
+          <header className="page-intro">
+            <h1>{content.h1}</h1>
+            <CopyProse text={content.heroText ?? ""} />
+          </header>
+          {primaryCtas.length ? (
+            <p className="cta-row">
+              {primaryCtas.map((cta) => (
+                <a key={cta.label} className="button-primary" href={resolveHref(cta.href, config.routes)}>
+                  {cta.label}
+                </a>
+              ))}
+            </p>
+          ) : null}
+          {(content.sections ?? []).map(renderSection)}
+          {content.faq?.length ? (
+            <section id="faq" aria-labelledby="faq-title">
+              <h2 id="faq-title">Frequently asked questions</h2>
+              {content.faq.map((item) => (
+                <div key={item.question}>
+                  <h3>{item.question}</h3>
+                  <CopyProse text={item.answer} />
+                </div>
+              ))}
+            </section>
+          ) : null}
+          <section className="page-intro" id="start" aria-labelledby="start-title">
+            <h2 id="start-title">Combine your images now</h2>
+            <p>
+              Open Image Combiner, drop in two or more pictures, set the layout and download the finished
+              file — free, and never a byte leaves your browser.
+            </p>
+            <p className="cta-row">
+              <a className="button-primary" href="/">Open Image Combiner</a>
+            </p>
+          </section>
+        </div>
+      </main>
+      <SiteFooter config={config} />
+    </>
+  );
+}

@@ -14,7 +14,9 @@ export async function siteContact(request, env) {
   const path = typeof parsed.value.path === "string" && parsed.value.path ? parsed.value.path.slice(0, 512) : "/";
   const payload = parsed.value.payload && typeof parsed.value.payload === "object" && !Array.isArray(parsed.value.payload)
     ? parsed.value.payload
-    : {};
+    : // The contact form posts its fields at the top level (email, message);
+      // keep every field except the route path so nothing a visitor wrote is dropped.
+      Object.fromEntries(Object.entries(parsed.value).filter(([key]) => key !== "path"));
   const ip = clientIp(request);
   const windowStart = new Date(Date.now() - CONTACT_RATE_WINDOW_MS).toISOString();
   const recent = await env.DB

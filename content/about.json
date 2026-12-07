@@ -1,0 +1,102 @@
+{
+  "title": "About Image Combiner",
+  "description": "What Image Combiner does: two or more images joined into one in your browser — side by side, stacked or in a grid — exported as PNG, JPG or PDF, with nothing uploaded.",
+  "h1": "About Image Combiner",
+  "heroText": "Image Combiner is a free browser tool that joins two or more pictures into one — side by side, stacked vertically or in a grid — and hands you the finished file as a PNG, JPG or PDF. Nothing is uploaded: the combining happens on your own device.",
+  "ctas": [
+    { "label": "Open Image Combiner", "href": "/", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What Image Combiner is",
+      "body": "One job, done well: you give it two or more pictures, it lays them out on one canvas and gives you a single image file back.",
+      "items": [
+        {
+          "title": "What it does",
+          "body": "Combines JPG, PNG or WebP pictures into one image — side by side, stacked vertically or in a grid — with adjustable spacing, an optional border and a background colour you choose."
+        },
+        {
+          "title": "What it costs",
+          "body": "Nothing. There is no account to make and no watermark on the result. A free job takes up to 4 images."
+        },
+        {
+          "title": "Where your images go",
+          "body": "Nowhere. The tool runs entirely in your browser — your pictures are never uploaded to a server, so they cannot be stored, read or leaked."
+        }
+      ]
+    },
+    {
+      "id": "what-it-does",
+      "title": "What the tool does today",
+      "body": "Everything below works right now, in the browser, on the home page.",
+      "items": [
+        {
+          "title": "Three layouts",
+          "body": "Side by side, stacked vertically, or a grid that arranges your images in rows and columns automatically."
+        },
+        {
+          "title": "Finishing controls",
+          "body": "Set the gap between images, add a border of any width, and pick the background colour that shows behind and between them."
+        },
+        {
+          "title": "Three export formats",
+          "body": "Download the combined image as a PNG (lossless), a JPG (smaller file), or a one-page PDF ready to print or share."
+        },
+        {
+          "title": "Up to 4 images per job",
+          "body": "Two is enough to start. Need a different set? Start over and drop in new files — there is no limit on how many jobs you run."
+        }
+      ]
+    },
+    {
+      "id": "how-it-works",
+      "title": "How it works under the hood",
+      "body": "When you drop in images, the tool reads each file on your device, draws every picture onto one HTML canvas in the layout you chose, and encodes that canvas into the file you download. The finished image is built pixel by pixel in your browser's own memory — no server sees any step of it.",
+      "items": [
+        {
+          "title": "Original quality in, one canvas out",
+          "body": "Each picture keeps its own resolution; the canvas grows to fit the layout, so nothing is stretched or squashed."
+        }
+      ]
+    },
+    {
+      "id": "who-its-for",
+      "title": "Who it is for",
+      "body": "Anyone who needs two pictures to become one and does not want to learn an editor to do it: before-and-after shots for a listing, screenshots for a report, photo sets for an email, product angles for a shop page.",
+      "items": [
+        {
+          "title": "A deliberate trade-off",
+          "body": "Image Combiner does not crop, filter or retouch. It combines images — and it does that in seconds, with no upload and no sign-up standing in the way."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account?",
+      "answer": "No. Open the tool, drop in your images and download the result. Nothing to sign up for."
+    },
+    {
+      "question": "Are my images uploaded anywhere?",
+      "answer": "No. The combining runs in your browser. Your files never leave your device."
+    },
+    {
+      "question": "How many images can I combine at once?",
+      "answer": "Up to 4 in one job, in any of the three layouts. Run the tool again for another set — there is no job limit."
+    },
+    {
+      "question": "What formats can I download?",
+      "answer": "PNG, JPG, or a one-page PDF that contains the combined image."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. The tool is built to work at phone width as well as on a desktop — same steps, same formats."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "About Image Combiner"
+  }
+}

@@ -1,0 +1,87 @@
+{
+  "title": "Combine Images Vertically Online Free",
+  "description": "Stack two or more images top to bottom into one tall picture, online and free — in your browser, no upload, no account, no watermark.",
+  "h1": "Combine Images Vertically Online Free",
+  "heroText": "Drop two or more pictures into Image Combiner, choose \"Stacked vertically\", and download one tall image with them joined top to bottom. It runs in your browser, it is free, and nothing is uploaded.",
+  "ctas": [
+    { "label": "Stack your images vertically", "href": "/", "primary": true }
+  ],
+  "sections": [
+    {
+      "id": "steps",
+      "title": "How to stack images vertically",
+      "body": "Three short steps on the home page.",
+      "steps": [
+        {
+          "title": "1. Add your images",
+          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4. They stay on your device; the tool reads them in the browser."
+        },
+        {
+          "title": "2. Choose \"Stacked vertically\"",
+          "body": "The images join top to bottom in the order you added them, each at its own width. Set the gap between them, an optional border and a background colour."
+        },
+        {
+          "title": "3. Combine and download",
+          "body": "Press Combine images and download the tall picture as a PNG, a JPG or a one-page PDF."
+        }
+      ]
+    },
+    {
+      "id": "good-for",
+      "title": "What vertical stacking is good for",
+      "body": "Anything read top to bottom on a tall canvas.",
+      "items": [
+        {
+          "title": "Long screenshots",
+          "body": "A conversation, a settings page or a form split across several captures, joined back into one scroll."
+        },
+        {
+          "title": "Steps and instructions",
+          "body": "Recipe stages, assembly steps or a walkthrough, in order, in one image."
+        },
+        {
+          "title": "Social posts",
+          "body": "Tall formats suit feeds that scroll — combine 2 to 4 pictures into one file sized for the feed."
+        }
+      ]
+    },
+    {
+      "id": "tips",
+      "title": "Getting a clean vertical stack",
+      "body": "Two settings do most of the work.",
+      "items": [
+        {
+          "title": "Match the widths",
+          "body": "Each image keeps its own resolution, so pictures of different widths give an uneven stack edge. Cropping them to the same width first gives the straightest result."
+        },
+        {
+          "title": "Separate with a gap",
+          "body": "A 12-pixel gap and a background colour that matches the destination make each image read on its own instead of bleeding into the next."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How many images can I stack at once?",
+      "answer": "Up to 4 in one job. For a taller stack, combine 4, then run the tool again with the result."
+    },
+    {
+      "question": "What order do the images stack in?",
+      "answer": "The order you added them — first file at the top. Add them one at a time if the order matters."
+    },
+    {
+      "question": "Is it free?",
+      "answer": "Yes — no account, no watermark, no limit on jobs."
+    },
+    {
+      "question": "Are the images uploaded?",
+      "answer": "No. The stacking happens in your browser; the files never leave your device."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Combine Images Vertically Online Free"
+  }
+}
