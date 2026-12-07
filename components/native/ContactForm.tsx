@@ -98,7 +98,7 @@ export function ContactForm() {
         ) : null}
       </div>
       <div className="tool-actions">
-        <button type="submit" className="button-primary" disabled={sendState === "working"}>
+        <button type="submit" className="button-primary" disabled={sendState === "working"} data-jtbd-action="contact-form">
           Send message
         </button>
       </div>

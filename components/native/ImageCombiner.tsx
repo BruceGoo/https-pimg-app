@@ -298,6 +298,7 @@ export function ImageCombiner() {
           disabled={!result}
           data-capability="png-export"
           data-operation="file-transform"
+          data-jtbd-action="png-export"
         >
           Download PNG
         </button>

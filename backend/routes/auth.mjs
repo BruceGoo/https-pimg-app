@@ -101,11 +101,11 @@ export async function authGoogleCallback(request, env) {
 }
 
 export async function authMe(request, env) {
-  // Contract degraded-mode answer: signed out — including while the owner's
-  // Google keys or D1 are still absent — /api/auth/me answers
-  // 200 {"user":null}, never 503 and never a thrown error.
+  // Auth-required answer: a tokenless or expired session is 401
+  // {"error":"unauthenticated"}; a valid session answers 200 with the user.
   const session = await getSession(env, request);
-  return jsonResponse({ user: session ? { sub: session.sub, email: session.email } : null });
+  if (!session) return errorResponse(401, "unauthenticated");
+  return jsonResponse({ user: { sub: session.sub, email: session.email } });
 }
 
 export async function authLogout(request, env) {
