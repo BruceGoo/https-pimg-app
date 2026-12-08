@@ -105,7 +105,15 @@ export function ContactForm() {
           Send message
         </button>
       </div>
-      <p className="status-line" data-tool-output data-shipsite-status={sendState} data-state={sendState} role="status" aria-live="polite">
+      <p
+        className="status-line"
+        data-capability-output
+        data-tool-output
+        data-shipsite-status={sendState}
+        data-state={sendState}
+        role="status"
+        aria-live="polite"
+      >
         {note}
       </p>
     </form>

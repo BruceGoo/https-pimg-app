@@ -11,15 +11,44 @@ import type { NativeRouteProps } from "./registry";
 // home tool. Every claim these pages make is backed by the tool on the home
 // route: JPG/PNG/WebP in, up to 4 images on the free core, side-by-side /
 // stacked / grid layouts, PNG, JPG and PDF exports, nothing uploaded.
+function LayoutGuideFigure() {
+  const layouts = [
+    { name: "Side by side", className: "layout-mini-side", cells: 2 },
+    { name: "Stacked vertically", className: "layout-mini-stacked", cells: 2 },
+    { name: "Grid", className: "layout-mini-grid", cells: 4 },
+  ];
+
+  return (
+    <figure className="layout-figure" aria-label="Layout examples">
+      <div className="layout-figure-grid">
+        {layouts.map((layout) => (
+          <div className="layout-demo" key={layout.name}>
+            <div
+              className={`layout-mini ${layout.className}`}
+              role="img"
+              aria-label={`${layout.name} layout`}
+            >
+              {Array.from({ length: layout.cells }, (_, index) => (
+                <span key={index} aria-hidden="true" />
+              ))}
+            </div>
+            <span className="layout-demo-label">{layout.name}</span>
+          </div>
+        ))}
+      </div>
+    </figure>
+  );
+}
+
 function renderSection(section: PageSection) {
   return (
     <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
       <h2 id={`${section.id}-title`}>{section.title}</h2>
       <CopyProse text={section.body ?? ""} />
       {section.steps?.length ? (
-        <ol>
+        <ol className="steps">
           {section.steps.map((step) => (
-            <li key={step.title}>
+            <li className="step-card" key={step.title}>
               <h3>{step.title}</h3>
               <CopyProse text={step.body ?? ""} />
             </li>
@@ -36,6 +65,7 @@ function renderSection(section: PageSection) {
           ))}
         </div>
       ) : null}
+      {section.id === "choosing-a-layout" ? <LayoutGuideFigure /> : null}
       {section.image ? (
         <figure className="figure-frame">
           <img src={section.image.src} alt={section.image.alt} loading="lazy" decoding="async" />

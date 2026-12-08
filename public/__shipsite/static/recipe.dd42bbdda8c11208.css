@@ -52,9 +52,19 @@ a.quiet{text-decoration:underline;color:var(--text-muted);}
 .split{display:grid;grid-template-columns:5fr 7fr;gap:var(--space-5);align-items:start;}
 .split-7-5{grid-template-columns:7fr 5fr;}
 .prose-list{display:grid;gap:var(--space-4);margin:var(--space-4) 0 0;padding-left:0;}
-.steps{display:grid;gap:var(--space-4);margin:var(--space-4) 0 0;padding-left:1.5em;}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);margin:var(--space-4) 0 0;padding:0;list-style:none;}
+.step-card{min-width:0;background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);padding:var(--space-4);}
 .prose-list p,.steps p{margin:0;}
 .prose-list h3,.steps h3,.faq-list h3{margin:0 0 4px;}
+.layout-figure{margin:var(--space-5) 0 0;padding:var(--space-4);background:var(--surface);border:2px solid var(--border);border-radius:var(--radius);}
+.layout-figure-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-4);}
+.layout-demo{display:grid;gap:var(--space-3);justify-items:center;min-width:0;}
+.layout-demo-label{font-weight:600;text-align:center;}
+.layout-mini{display:grid;gap:var(--space-2);width:100%;height:150px;padding:var(--space-3);background:var(--surface-deep);border-radius:var(--radius-small);}
+.layout-mini span{display:block;min-width:0;min-height:0;background:var(--accent);border-radius:var(--radius-small);}
+.layout-mini-side{grid-template-columns:repeat(2,minmax(0,1fr));}
+.layout-mini-stacked{grid-template-rows:repeat(2,minmax(0,1fr));width:min(55%,150px);}
+.layout-mini-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));}
 .figure-frame{margin:0;border:2px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);}
 .figure-frame img{display:block;width:100%;height:auto;}
 .hero-figure{max-width:480px;}
@@ -88,4 +98,5 @@ textarea.field{min-height:140px;resize:vertical;}
 .faq-list{display:grid;gap:var(--space-4);}
 .faq-list p{margin:0;}
 .visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0;}
-@media(max-width:900px){.split,.plan-grid{grid-template-columns:1fr;}}
+@media(max-width:900px){.split,.plan-grid,.steps,.layout-figure-grid{grid-template-columns:1fr;}
+.layout-mini-stacked{width:min(40%,150px);}}
