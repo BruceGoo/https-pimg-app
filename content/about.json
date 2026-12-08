@@ -52,6 +52,10 @@
     {
       "id": "how-it-works",
       "title": "How it works under the hood",
+      "image": {
+        "src": "/images/sorting-photo-prints.png",
+        "alt": "Printed photos laid out in a neat grid on a table"
+      },
       "body": "When you drop in images, the tool reads each file on your device, draws every picture onto one HTML canvas in the layout you chose, and encodes that canvas into the file you download. The finished image is built pixel by pixel in your browser's own memory — no server sees any step of it.",
       "items": [
         {

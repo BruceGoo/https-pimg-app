@@ -7,7 +7,7 @@ import { useEffect, useRef, useState } from "react";
 // launch. The tool surface and its Combine images action carry the site's
 // png-export capability contract; the status line exposes the canonical
 // idle/processing/success/error states to visitors and automation.
-type Layout = "horizontal" | "vertical" | "grid";
+type Layout = "side-by-side" | "vertical" | "grid";
 type Phase = "empty" | "selected" | "processing" | "success" | "validation_error" | "runtime_error" | "reset";
 type SourceImage = { id: string; name: string; url: string; width: number; height: number };
 type CombinedResult = { url: string; width: number; height: number };
@@ -35,7 +35,7 @@ function saveDataUrl(dataUrl: string, filename: string) {
 
 export function ImageCombiner() {
   const [images, setImages] = useState<SourceImage[]>([]);
-  const [layout, setLayout] = useState<Layout>("horizontal");
+  const [layout, setLayout] = useState<Layout>("side-by-side");
   const [spacing, setSpacing] = useState(12);
   const [frame, setFrame] = useState(0);
   const [background, setBackground] = useState("#ffffff");
@@ -121,9 +121,9 @@ export function ImageCombiner() {
   }
 
   async function combine() {
-    if (images.length < 2) {
+    if (!images.length) {
       setPhase("validation_error");
-      setNote("Add at least two images to combine.");
+      setNote("Add an image to combine — drop it in above, then press Combine.");
       return;
     }
     setPhase("processing");
@@ -143,7 +143,7 @@ export function ImageCombiner() {
       }
       let innerWidth = 0;
       let innerHeight = 0;
-      if (layout === "horizontal") {
+      if (layout === "side-by-side") {
         const height = Math.min(...decoded.map((image) => image.naturalHeight));
         innerWidth = decoded.reduce((sum, image) => sum + Math.round(image.naturalWidth * (height / image.naturalHeight)), 0) + gap * (decoded.length - 1);
         innerHeight = height;
@@ -164,7 +164,7 @@ export function ImageCombiner() {
       if (!context) throw new Error("canvas-unavailable");
       context.fillStyle = background;
       context.fillRect(0, 0, canvas.width, canvas.height);
-      if (layout === "horizontal") {
+      if (layout === "side-by-side") {
         let x = pad;
         decoded.forEach((image) => {
           const width = Math.round(image.naturalWidth * (innerHeight / image.naturalHeight));
@@ -193,7 +193,8 @@ export function ImageCombiner() {
       const url = canvas.toDataURL("image/png");
       setResult({ url, width: canvas.width, height: canvas.height });
       setPhase("success");
-      setNote("Combined image ready — download it below.");
+      const layoutPhrase = layout === "side-by-side" ? "side by side" : layout === "vertical" ? "stacked vertically" : "as a grid";
+      setNote(`Combined ${images.length} image${images.length === 1 ? "" : "s"} ${layoutPhrase} — download it below.`);
     } catch {
       setPhase("runtime_error");
       setNote("This job could not finish on this device, usually because the images are too large for its memory. Try fewer or smaller images.");
@@ -293,6 +294,7 @@ export function ImageCombiner() {
       <input
         ref={inputRef}
         type="file"
+        data-tool-input="images"
         accept={ACCEPTED_MIME_TYPES.join(",")}
         multiple
         hidden
@@ -316,8 +318,8 @@ export function ImageCombiner() {
       <div className="tool-controls">
         <label>
           Layout
-          <select className="field" value={layout} onChange={(event) => setLayout(event.target.value as Layout)}>
-            <option value="horizontal">Side by side</option>
+          <select className="field" data-tool-input="layout" value={layout} onChange={(event) => setLayout(event.target.value as Layout)}>
+            <option value="side-by-side">Side by side</option>
             <option value="vertical">Stacked vertically</option>
             <option value="grid">Grid</option>
           </select>
@@ -368,7 +370,7 @@ export function ImageCombiner() {
       <div className="tool-actions">
         <button
           type="button"
-          className="button-primary"
+          className="button-secondary"
           onClick={download}
           disabled={!result}
         >

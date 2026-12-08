@@ -36,6 +36,11 @@ function renderSection(section: PageSection) {
           ))}
         </div>
       ) : null}
+      {section.image ? (
+        <figure className="figure-frame">
+          <img src={section.image.src} alt={section.image.alt} loading="lazy" decoding="async" />
+        </figure>
+      ) : null}
     </section>
   );
 }
