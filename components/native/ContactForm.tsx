@@ -42,6 +42,8 @@ export function ContactForm() {
         body: JSON.stringify({ email: trimmedEmail, message: trimmedMessage }),
       });
       if (!response.ok) throw new Error("contact-post-failed");
+      const result = (await response.json().catch(() => null)) as { ok?: unknown } | null;
+      if (result?.ok !== true) throw new Error("contact-post-rejected");
       setSendState("success");
       setNote("Your message was sent — every one is read and answered personally.");
       setEmail("");

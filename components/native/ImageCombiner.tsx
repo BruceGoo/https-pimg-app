@@ -3,9 +3,10 @@
 import { useEffect, useRef, useState } from "react";
 
 // The combiner tool: the working surface of the home route. Everything runs in
-// the visitor's browser — no byte of an image is uploaded (free-first launch,
-// no checkout anywhere). The export control carries the site's png-export
-// capability contract; the tool reports its requiredStates on data-tool-state.
+// the visitor's browser — no byte of an image is uploaded during the free-first
+// launch. The tool surface and its Combine images action carry the site's
+// png-export capability contract; the status line exposes the canonical
+// idle/processing/success/error states to visitors and automation.
 type Layout = "horizontal" | "vertical" | "grid";
 type Phase = "empty" | "selected" | "processing" | "success" | "validation_error" | "runtime_error" | "reset";
 type SourceImage = { id: string; name: string; url: string; width: number; height: number };
@@ -46,6 +47,13 @@ export function ImageCombiner() {
   const inputRef = useRef<HTMLInputElement>(null);
   const objectUrls = useRef<string[]>([]);
   const batchRef = useRef(0);
+  const toolState = phase === "processing"
+    ? "processing"
+    : phase === "success"
+      ? "success"
+      : phase === "validation_error" || phase === "runtime_error"
+        ? "error"
+        : "idle";
 
   useEffect(() => {
     const urls = objectUrls;
@@ -248,7 +256,14 @@ export function ImageCombiner() {
   }
 
   return (
-    <section className="card tool-card" aria-label="Combine images" data-tool-state={phase}>
+    <section
+      className="card tool-card"
+      aria-label="Combine images"
+      data-capability="png-export"
+      data-operation="file-transform"
+      data-tool-state={toolState}
+      data-state={toolState}
+    >
       <div
         className={`dropzone${dragOver ? " is-over" : ""}`}
         role="button"
@@ -321,14 +336,28 @@ export function ImageCombiner() {
         </label>
       </div>
       <div className="tool-actions">
-        <button type="button" className="button-primary" onClick={() => void combine()} disabled={phase === "processing"}>
+        <button
+          type="button"
+          className="button-primary"
+          onClick={() => void combine()}
+          disabled={phase === "processing"}
+          data-jtbd-action="png-export"
+          data-tool-primary
+        >
           Combine images
         </button>
         <button type="button" className="button-secondary" onClick={reset}>
           Start over
         </button>
       </div>
-      <p className="status-line" data-state={phase} role="status" aria-live="polite">
+      <p
+        className="status-line"
+        role="status"
+        aria-live="polite"
+        data-tool-output
+        data-tool-state={toolState}
+        data-state={toolState}
+      >
         {note}
       </p>
       {result ? (
@@ -342,9 +371,6 @@ export function ImageCombiner() {
           className="button-primary"
           onClick={download}
           disabled={!result}
-          data-capability="png-export"
-          data-operation="file-transform"
-          data-jtbd-action="png-export"
         >
           Download PNG
         </button>

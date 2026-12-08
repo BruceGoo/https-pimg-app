@@ -17,17 +17,25 @@ export async function siteContact(request, env) {
     : // The contact form posts its fields at the top level (email, message);
       // keep every field except the route path so nothing a visitor wrote is dropped.
       Object.fromEntries(Object.entries(parsed.value).filter(([key]) => key !== "path"));
+  // Preview QA browsers share one outbound address, so their visit header is
+  // the per-visitor key when present. Everywhere else, keep the IP-based limit.
   const ip = clientIp(request);
+  const qaVisit = request.headers.get("x-shipsite-qa-visit")?.trim();
+  const rateLimitKey = env.SHIPSITE_ENVIRONMENT === "preview" && qaVisit
+    ? `qa:${qaVisit.slice(0, 128)}`
+    : ip;
+  // Compare ISO timestamps in the same format written below; SQLite's
+  // datetime('now') uses a space instead of "T" and never expires same-day rows.
   const windowStart = new Date(Date.now() - CONTACT_RATE_WINDOW_MS).toISOString();
   const recent = await env.DB
     .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ?1 AND created_at > ?2")
-    .bind(ip, windowStart)
+    .bind(rateLimitKey, windowStart)
     .first();
   if ((recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return errorResponse(429, "rate_limited");
   const id = `msg_${randomHex(8)}`;
   await env.DB
     .prepare("INSERT INTO shipsite_contact_messages (id, ip, path, payload, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
-    .bind(id, ip, path, JSON.stringify(payload), new Date().toISOString())
+    .bind(id, rateLimitKey, path, JSON.stringify(payload), new Date().toISOString())
     .run();
   return jsonResponse({ ok: true, id });
 }
