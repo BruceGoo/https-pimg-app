@@ -175,7 +175,7 @@
       "path": "/how-to-combine-images/",
       "contentKey": "how-to-combine-images",
       "title": "How to Combine Images in 3 Steps",
-      "description": "Combine two or more images into one in three steps: add your pictures, choose a layout, download the finished file. Free, in your browser, nothing uploaded.",
+      "description": "Combine images in three simple steps, choose a side-by-side, vertical, or grid layout, and download PNG, JPG, or PDF. Free and processed in your browser.",
       "index": true,
       "canonical": "/how-to-combine-images/",
       "navLabel": "How to combine images",
@@ -994,8 +994,7 @@
     "reason": "no_domain",
     "deferred": [
       "own_domain",
-      "google_sign_in",
-      "payment_platform"
+      "google_sign_in"
     ]
   }
 }

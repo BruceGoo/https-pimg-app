@@ -24,9 +24,21 @@ export async function siteContact(request, env) {
   const rateLimitKey = env.SHIPSITE_ENVIRONMENT === "preview" && qaVisit
     ? `qa:${qaVisit.slice(0, 128)}`
     : ip;
+  const payloadJson = JSON.stringify(payload);
   // Compare ISO timestamps in the same format written below; SQLite's
   // datetime('now') uses a space instead of "T" and never expires same-day rows.
   const windowStart = new Date(Date.now() - CONTACT_RATE_WINDOW_MS).toISOString();
+
+  // A double click or browser retry is not another message. Acknowledge the
+  // identical copy already accepted instead of counting it again and turning
+  // a successful delivery into a visible error. The limit still applies to
+  // every distinct message from the same source.
+  const duplicate = await env.DB
+    .prepare("SELECT id FROM shipsite_contact_messages WHERE ip = ?1 AND path = ?2 AND payload = ?3 AND created_at > ?4 ORDER BY created_at DESC LIMIT 1")
+    .bind(rateLimitKey, path, payloadJson, windowStart)
+    .first();
+  if (duplicate?.id) return jsonResponse({ ok: true, id: duplicate.id, duplicate: true });
+
   const recent = await env.DB
     .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ?1 AND created_at > ?2")
     .bind(rateLimitKey, windowStart)
@@ -35,7 +47,7 @@ export async function siteContact(request, env) {
   const id = `msg_${randomHex(8)}`;
   await env.DB
     .prepare("INSERT INTO shipsite_contact_messages (id, ip, path, payload, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
-    .bind(id, rateLimitKey, path, JSON.stringify(payload), new Date().toISOString())
+    .bind(id, rateLimitKey, path, payloadJson, new Date().toISOString())
     .run();
   return jsonResponse({ ok: true, id });
 }

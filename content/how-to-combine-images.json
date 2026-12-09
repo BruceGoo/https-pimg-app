@@ -1,92 +1,108 @@
 {
   "title": "How to Combine Images in 3 Steps",
-  "description": "Combine two or more images into one in three steps: drop in your files, choose a layout, download. Free, in your browser, nothing uploaded.",
+  "description": "Combine images in three simple steps, choose a side-by-side, vertical, or grid layout, and download PNG, JPG, or PDF. Free and processed in your browser.",
   "h1": "How to Combine Images in 3 Steps",
-  "heroText": "Combining images takes three steps and about a minute: drop your pictures into Image Combiner, pick how they sit together, download the finished file. Free, and nothing is uploaded.",
+  "heroText": "Combining images is simple: add your pictures, choose a layout, and download the result. Image Combiner is free, runs locally in your browser, and never uploads your images.",
   "ctas": [
-    { "label": "Combine your images now", "href": "/", "primary": true }
+    { "label": "Start combining images", "href": "/", "primary": true }
   ],
   "sections": [
     {
       "id": "three-steps",
       "title": "The three steps",
-      "body": "Everything happens on the home page, in one screen.",
+      "body": "No account is needed. Each job can include up to 4 images, and everything stays on your device.",
       "steps": [
         {
           "title": "Step 1 — Add your images",
-          "body": "Drag and drop your JPG, PNG or WebP files onto the drop box, or click it and choose them. Two images are enough to start; one job takes up to 4. The files stay on your device — they are read in the browser, never uploaded."
+          "body": "Drag JPG, PNG, or WebP files into the upload area, or click to browse. Add them one at a time when their order matters."
         },
         {
-          "title": "Step 2 — Choose the layout",
-          "body": "Pick how the images sit together: side by side, stacked vertically, or a grid that arranges them in rows and columns. Then set the gap between images, an optional border, and the background colour."
+          "title": "Step 2 — Choose a layout",
+          "body": "Select Side by side, Stacked vertically, or Grid. Adjust the spacing, border, and background colour if you need them."
         },
         {
           "title": "Step 3 — Combine and download",
-          "body": "Press Combine images. The result appears right below, and you download it as a PNG, a JPG, or a one-page PDF."
+          "body": "Press Combine images, check the result, then save it as PNG, JPG, or a one-page PDF. There is no watermark."
         }
+      ],
+      "ctas": [
+        { "label": "Try these steps in Image Combiner", "href": "/", "primary": true }
       ]
     },
     {
       "id": "choosing-a-layout",
-      "title": "Choosing the right layout",
-      "body": "Each layout suits a different job.",
+      "title": "Which layout should you choose?",
+      "body": "Match the arrangement to the way people will read the finished image.",
       "items": [
         {
-          "title": "Side by side",
-          "body": "Best for before-and-after comparisons and anything the reader scans left to right — two screenshots, two product angles."
+          "title": "Side by side: compare left to right",
+          "body": "Best for before-and-after pictures, product angles, and screenshot comparisons. Images are scaled to a common height without changing their proportions."
         },
         {
-          "title": "Stacked vertically",
-          "body": "Best for tall subjects and social feeds: screenshots of a conversation, steps of a recipe, a series of photos read top to bottom."
+          "title": "Vertical: tell a top-to-bottom story",
+          "body": "Best for instructions, long captures, and sequences. Images are scaled to a common width and stacked in the order they were added."
         },
         {
-          "title": "Grid",
-          "body": "Best for sets of similar size — a contact sheet of four pictures, a small gallery in one file."
+          "title": "Grid: show a compact collection",
+          "body": "Best for three or four photos in one overview. Each image fits inside its cell without cropping; the background colour fills any extra space."
         }
       ]
     },
     {
-      "id": "tips",
-      "title": "Three tips for a cleaner result",
-      "body": "Small settings make the difference between a collage that looks thrown together and one that looks finished.",
-      "items": [
-        {
-          "title": "Match sizes before you combine",
-          "body": "The layout keeps each image at its own resolution, so pictures of very different sizes will sit unevenly. Cropping them to similar proportions first gives the tidiest result."
-        },
-        {
-          "title": "Give the images room",
-          "body": "A gap of 12 or more pixels, a small border and a background that matches where the image will be used make the joins read as deliberate."
-        },
-        {
-          "title": "Pick the format for the job",
-          "body": "PNG for screenshots and anything with sharp edges; JPG for photographs where a smaller file matters; PDF when the image is going to print."
-        }
-      ]
+      "id": "format-guide",
+      "title": "Input and output formats",
+      "body": "You can mix supported input formats in one job. Your original files are not changed.",
+      "table": {
+        "caption": "Supported inputs and the three export choices",
+        "columns": ["Stage", "Formats and behaviour"],
+        "rows": [
+          {
+            "cells": [
+              "Input: JPG, PNG, or WebP",
+              "Add any combination of these formats, up to 4 images per job. Convert HEIC, GIF, SVG, and other unsupported formats before adding them."
+            ]
+          },
+          {
+            "cells": [
+              "Image output: PNG or JPG",
+              "Choose PNG for lossless graphics, screenshots, and text. JPG uses compression and is a practical choice for photos when a smaller file matters."
+            ]
+          },
+          {
+            "cells": [
+              "Document output: one-page PDF",
+              "PDF export places the complete combined image on one page sized to its proportions. It does not create a separate page for each source image."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
     {
-      "question": "How many images can I combine at once?",
-      "answer": "Up to 4 in one job, in any layout. To make a larger set, combine 4, then run the tool again with the result."
+      "question": "Why won't my image open?",
+      "answer": "The tool accepts JPG, PNG, and WebP files. Re-export an unsupported or damaged file in one of those formats, then add it again. Files open locally; they are not uploaded."
     },
     {
-      "question": "In what order do the images appear?",
-      "body": "",
-      "answer": "In the order you added them. If the order matters, add the files one at a time in the order you want them to appear."
+      "question": "Can I combine more than 4 images?",
+      "answer": "One job accepts up to 4 images. For a larger set, download a combined result and use it in a new job with the remaining images."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes — no account, no watermark, no limit on how many jobs you run."
+      "question": "Why are my images in the wrong order?",
+      "answer": "The tool uses the order in which files are added. Remove the images and add them one at a time in the exact order you want."
     },
     {
-      "question": "Do my images get uploaded?",
-      "answer": "No. The combining runs in your browser; the files never leave your device."
+      "question": "Why is there empty space in a grid?",
+      "answer": "Grid layout fits each image without cropping, so different aspect ratios can leave background visible. Change the background colour or reduce the spacing to suit the result."
+    },
+    {
+      "question": "What should I try if combining fails?",
+      "answer": "Very large images can exceed your device's available memory. Select Start over, then try fewer images or smaller versions of the files."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "HowTo",
+    "@type": "Article",
     "name": "How to Combine Images in 3 Steps"
   }
 }

@@ -40,15 +40,33 @@ function LayoutGuideFigure() {
   );
 }
 
-function renderSection(section: PageSection) {
+function renderSection(section: PageSection, config: NativeRouteProps["config"]) {
   return (
     <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
       <h2 id={`${section.id}-title`}>{section.title}</h2>
       <CopyProse text={section.body ?? ""} />
+      {section.table ? (
+        <table className="format-table">
+          {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+          <thead>
+            <tr>{section.table.columns.map((column) => <th key={column} scope="col">{column}</th>)}</tr>
+          </thead>
+          <tbody>
+            {section.table.rows.map((row, rowIndex) => (
+              <tr key={`${section.id}-row-${rowIndex}`}>
+                {row.cells.map((cell, cellIndex) => cellIndex === 0
+                  ? <th key={`${cell}-${cellIndex}`} scope="row">{cell}</th>
+                  : <td key={`${cell}-${cellIndex}`}>{cell}</td>)}
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ) : null}
       {section.steps?.length ? (
         <ol className="steps">
-          {section.steps.map((step) => (
+          {section.steps.map((step, index) => (
             <li className="step-card" key={step.title}>
+              <span className="step-number" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
               <h3>{step.title}</h3>
               <CopyProse text={step.body ?? ""} />
             </li>
@@ -71,6 +89,19 @@ function renderSection(section: PageSection) {
           <img src={section.image.src} alt={section.image.alt} loading="lazy" decoding="async" />
         </figure>
       ) : null}
+      {section.ctas?.length ? (
+        <p className="cta-row">
+          {section.ctas.map((cta) => (
+            <a
+              key={cta.label}
+              className={cta.primary ? "button-primary" : "button-secondary"}
+              href={resolveHref(cta.href, config.routes)}
+            >
+              {cta.label}
+            </a>
+          ))}
+        </p>
+      ) : null}
     </section>
   );
 }
@@ -80,7 +111,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteNav config={config} />
-      <main id="main">
+      <main id="main" className="guide-main">
         <div className="container">
           <header className="page-intro">
             <h1>{content.h1}</h1>
@@ -95,7 +126,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
               ))}
             </p>
           ) : null}
-          {(content.sections ?? []).map(renderSection)}
+          {(content.sections ?? []).map((section) => renderSection(section, config))}
           {content.faq?.length ? (
             <section id="faq" aria-labelledby="faq-title">
               <h2 id="faq-title">Frequently asked questions</h2>
