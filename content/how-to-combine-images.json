@@ -52,20 +52,30 @@
       "id": "format-guide",
       "title": "Input and output formats",
       "body": "You can mix supported input formats in one job. Your original files are not changed.",
-      "items": [
-        {
-          "title": "Input: JPG, PNG, or WebP",
-          "body": "Add any combination of these formats, up to 4 images per job. Convert HEIC, GIF, SVG, and other unsupported formats before adding them."
-        },
-        {
-          "title": "Image output: PNG or JPG",
-          "body": "Choose PNG for lossless graphics, screenshots, and text. JPG uses compression and is a practical choice for photos when a smaller file matters."
-        },
-        {
-          "title": "Document output: one-page PDF",
-          "body": "PDF export places the complete combined image on one page sized to its proportions. It does not create a separate page for each source image."
-        }
-      ]
+      "table": {
+        "caption": "Supported inputs and the three export choices",
+        "columns": ["Stage", "Formats and behaviour"],
+        "rows": [
+          {
+            "cells": [
+              "Input: JPG, PNG, or WebP",
+              "Add any combination of these formats, up to 4 images per job. Convert HEIC, GIF, SVG, and other unsupported formats before adding them."
+            ]
+          },
+          {
+            "cells": [
+              "Image output: PNG or JPG",
+              "Choose PNG for lossless graphics, screenshots, and text. JPG uses compression and is a practical choice for photos when a smaller file matters."
+            ]
+          },
+          {
+            "cells": [
+              "Document output: one-page PDF",
+              "PDF export places the complete combined image on one page sized to its proportions. It does not create a separate page for each source image."
+            ]
+          }
+        ]
+      }
     }
   ],
   "faq": [
