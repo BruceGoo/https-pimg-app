@@ -1,87 +1,128 @@
 {
-  "title": "Combine Images Vertically Online Free",
-  "description": "Stack two or more images top to bottom into one tall picture, online and free — in your browser, no upload, no account, no watermark.",
-  "h1": "Combine Images Vertically Online Free",
-  "heroText": "Drop two or more pictures into Image Combiner, choose \"Stacked vertically\", and download one tall image with them joined top to bottom. It runs in your browser, it is free, and nothing is uploaded.",
+  "title": "Image Combiner Vertical — Combine Images Vertically Free",
+  "description": "Use this image combiner vertical tool to combine images vertically and stitch photos top to bottom. Free in your browser, with no upload, account or watermark.",
+  "h1": "Image Combiner Vertical",
+  "heroText": "Combine images vertically and stitch photos into one tall picture, top to bottom. The tool runs in your browser, so your pictures stay on your device.",
   "ctas": [
-    { "label": "Stack your images vertically", "href": "/", "primary": true }
+    {
+      "label": "Use the vertical image combiner",
+      "href": "/",
+      "primary": true
+    }
   ],
   "sections": [
     {
+      "id": "vertical-tool",
+      "title": "Use the vertical image combiner",
+      "body": "Start with the vertical image combiner: add two or more JPG, PNG or WebP pictures, choose “Stacked vertically”, then combine and export your result. Nothing is uploaded.",
+      "ctas": [
+        {
+          "label": "Open the vertical image combiner",
+          "href": "/",
+          "primary": true
+        }
+      ]
+    },
+    {
       "id": "steps",
-      "title": "How to stack images vertically",
-      "body": "Three short steps on the home page.",
+      "title": "Combine images vertically in three steps",
+      "body": "The same free Image Combiner tool handles the whole job, from your original pictures to the finished file.",
       "steps": [
         {
           "title": "1. Add your images",
-          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4. They stay on your device; the tool reads them in the browser."
+          "body": "Drag up to 4 JPG, PNG or WebP files into the drop box. They stay on your device; the tool reads them in your browser."
         },
         {
-          "title": "2. Choose \"Stacked vertically\"",
-          "body": "The images join top to bottom in the order you added them, each at its own width. Set the gap between them, an optional border and a background colour."
+          "title": "2. Choose “Stacked vertically”",
+          "body": "The images join top to bottom in the order you added them. Set the gap between them, an optional border and a background colour."
         },
         {
           "title": "3. Combine and download",
-          "body": "Press Combine images and download the tall picture as a PNG, a JPG or a one-page PDF."
+          "body": "Press Combine images, check the result and download the tall picture as a PNG, a JPG or a one-page PDF."
         }
       ]
     },
     {
-      "id": "good-for",
-      "title": "What vertical stacking is good for",
-      "body": "Anything read top to bottom on a tall canvas.",
+      "id": "image-order",
+      "title": "Check the image order before uploading",
+      "body": "Vertical stacking follows the order in which you add the files: the first image is at the top and the last is at the bottom. Add them one at a time when the sequence matters.",
       "items": [
         {
           "title": "Long screenshots",
-          "body": "A conversation, a settings page or a form split across several captures, joined back into one scroll."
+          "body": "For a conversation, settings page or form split across captures, add the earliest screen first so the joined image reads as one continuous scroll."
         },
         {
           "title": "Steps and instructions",
-          "body": "Recipe stages, assembly steps or a walkthrough, in order, in one image."
-        },
-        {
-          "title": "Social posts",
-          "body": "Tall formats suit feeds that scroll — combine 2 to 4 pictures into one file sized for the feed."
+          "body": "For recipe stages, assembly steps or a walkthrough, check the sequence before combining so every step appears in the right place."
         }
       ]
     },
     {
-      "id": "tips",
-      "title": "Getting a clean vertical stack",
-      "body": "Two settings do most of the work.",
+      "id": "widths-and-orientation",
+      "title": "Handle different widths and orientations",
+      "body": "Each image keeps its own resolution. Pictures of different widths create an uneven stack edge, while portrait and landscape images can make some sections look much narrower than others.",
       "items": [
         {
-          "title": "Match the widths",
-          "body": "Each image keeps its own resolution, so pictures of different widths give an uneven stack edge. Cropping them to the same width first gives the straightest result."
+          "title": "Match widths for a straight edge",
+          "body": "Crop pictures to the same width before you stitch photos together when you want the cleanest, most even result."
         },
         {
-          "title": "Separate with a gap",
-          "body": "A 12-pixel gap and a background colour that matches the destination make each image read on its own instead of bleeding into the next."
+          "title": "Use a gap to separate mixed images",
+          "body": "A 12-pixel gap and a background colour that matches the destination help each image read on its own instead of bleeding into the next."
+        }
+      ]
+    },
+    {
+      "id": "export-check",
+      "title": "Check the result before you export",
+      "body": "Use the result preview to check the top-to-bottom order, spacing and overall shape before downloading. If something looks wrong, adjust the originals or the layout settings and combine the images again.",
+      "items": [
+        {
+          "title": "Choose PNG, JPG or PDF",
+          "body": "PNG is lossless and suits screenshots, JPG usually makes a smaller file for photos, and PDF places the whole combined image on one page."
+        },
+        {
+          "title": "Open the downloaded file",
+          "body": "Check the saved file at its full size, especially small text and the joins between images, before you share or print it."
         }
       ]
     }
   ],
   "faq": [
     {
-      "question": "How many images can I stack at once?",
-      "answer": "Up to 4 in one job. For a taller stack, combine 4, then run the tool again with the result."
+      "question": "Can I combine images vertically for free?",
+      "answer": "Yes. Add your images, choose Stacked vertically and combine them in your browser. There is no account, upload or watermark."
     },
     {
-      "question": "What order do the images stack in?",
-      "answer": "The order you added them — first file at the top. Add them one at a time if the order matters."
+      "question": "Which image appears at the top?",
+      "answer": "The first image you add appears at the top, and the rest follow in the order you added them. Add files one at a time when their sequence matters."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes — no account, no watermark, no limit on jobs."
+      "question": "Can I combine portrait and landscape images vertically?",
+      "answer": "Yes. Check the preview carefully because mixed widths and orientations can make some sections look narrower. Matching the source widths or adding a gap can make the result easier to read."
     },
     {
-      "question": "Are the images uploaded?",
-      "answer": "No. The stacking happens in your browser; the files never leave your device."
+      "question": "Can I download the vertical combination as a PDF?",
+      "answer": "Yes. After combining the images, choose Download PDF to save the whole result on one page. PNG and JPG downloads are also available."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "name": "Combine Images Vertically Online Free"
+    "headline": "Image Combiner Vertical",
+    "description": "Use this image combiner vertical tool to combine images vertically and stitch photos top to bottom. Free in your browser, with no upload, account or watermark.",
+    "datePublished": "2026-11-29",
+    "dateModified": "2026-12-10",
+    "author": { "@type": "Organization", "name": "Image Combiner", "url": "https://pimg.app/" },
+    "mainEntityOfPage": "https://pimg.app/combine-images-vertically/",
+    "about": [
+      { "@type": "Thing", "name": "Combine images vertically" },
+      { "@type": "Thing", "name": "Stitch photos" }
+    ],
+    "step": [
+      { "@type": "HowToStep", "position": 1, "name": "Add your images", "text": "Add up to four JPG, PNG or WebP files in the order you want them to appear from top to bottom." },
+      { "@type": "HowToStep", "position": 2, "name": "Choose Stacked vertically", "text": "Set the gap, optional border and background colour, then press Combine images." },
+      { "@type": "HowToStep", "position": 3, "name": "Check and download", "text": "Check the result preview and download the combined picture as a PNG, a JPG or a one-page PDF." }
+    ]
   }
 }
