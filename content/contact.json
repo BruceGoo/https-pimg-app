@@ -1,0 +1,38 @@
+{
+  "title": "Contact Image Combiner",
+  "description": "Write to Image Combiner through the contact form: a result that looks wrong, a missing feature, billing, or a privacy or deletion request.",
+  "h1": "Contact",
+  "heroText": "Write through the form on this page — messages reach the site's owner directly, and every one gets a personal answer.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Three kinds of message are most useful, and each comes with what helps us act on it.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you combined (how many images and roughly their sizes), what you got, and what you expected. That is usually enough to reproduce it."
+        },
+        {
+          "title": "A missing feature or a billing question",
+          "body": "Describe the job you were trying to finish. For a charge, add the date and the amount."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want done. Images are never stored, so most requests are answered on the spot."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "Copyright disputes, takedown demands and legal advice. Your images stay on your device and are never stored here, so there is normally nothing on our side to remove or hand over. Before you write, try reloading the page — most hiccups end when you start the job again. You can head back to [Image Combiner](/) and run it in seconds."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "name": "Contact Image Combiner"
+  }
+}

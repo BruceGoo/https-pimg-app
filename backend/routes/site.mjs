@@ -1,0 +1,66 @@
+// The site's own instrumentation routes (/api/_site/*). They are declared
+// routes, so they always answer 2xx/4xx JSON — never 404 and never a throw.
+import { jsonResponse, errorResponse, readJsonObjectBody, randomHex, clientIp } from "../http.mjs";
+
+const CONTACT_RATE_LIMIT = 5;
+const CONTACT_RATE_WINDOW_MS = 10 * 60 * 1000;
+const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
+
+export async function siteContact(request, env) {
+  if (request.method !== "POST") return errorResponse(405, "method_not_allowed");
+  if (!env.DB) return errorResponse(503, "db_not_connected");
+  const parsed = await readJsonObjectBody(request);
+  if (!parsed.ok) return parsed.response;
+  const path = typeof parsed.value.path === "string" && parsed.value.path ? parsed.value.path.slice(0, 512) : "/";
+  const payload = parsed.value.payload && typeof parsed.value.payload === "object" && !Array.isArray(parsed.value.payload)
+    ? parsed.value.payload
+    : // The contact form posts its fields at the top level (email, message);
+      // keep every field except the route path so nothing a visitor wrote is dropped.
+      Object.fromEntries(Object.entries(parsed.value).filter(([key]) => key !== "path"));
+  // Preview QA browsers share one outbound address, so their visit header is
+  // the per-visitor key when present. Everywhere else, keep the IP-based limit.
+  const ip = clientIp(request);
+  const qaVisit = request.headers.get("x-shipsite-qa-visit")?.trim();
+  const rateLimitKey = env.SHIPSITE_ENVIRONMENT === "preview" && qaVisit
+    ? `qa:${qaVisit.slice(0, 128)}`
+    : ip;
+  // Compare ISO timestamps in the same format written below; SQLite's
+  // datetime('now') uses a space instead of "T" and never expires same-day rows.
+  const windowStart = new Date(Date.now() - CONTACT_RATE_WINDOW_MS).toISOString();
+  const recent = await env.DB
+    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ?1 AND created_at > ?2")
+    .bind(rateLimitKey, windowStart)
+    .first();
+  if ((recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return errorResponse(429, "rate_limited");
+  const id = `msg_${randomHex(8)}`;
+  await env.DB
+    .prepare("INSERT INTO shipsite_contact_messages (id, ip, path, payload, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+    .bind(id, rateLimitKey, path, JSON.stringify(payload), new Date().toISOString())
+    .run();
+  return jsonResponse({ ok: true, id });
+}
+
+export async function siteEvents(request, env) {
+  if (request.method !== "POST") return errorResponse(405, "method_not_allowed");
+  if (!env.DB) return errorResponse(503, "db_not_connected");
+  const parsed = await readJsonObjectBody(request);
+  if (!parsed.ok) return parsed.response;
+  const name = parsed.value.name;
+  if (typeof name !== "string" || !EVENT_NAME_PATTERN.test(name)) {
+    return errorResponse(422, "event_name_invalid");
+  }
+  const path = typeof parsed.value.path === "string" && parsed.value.path ? parsed.value.path.slice(0, 512) : "/";
+  const props = parsed.value.props && typeof parsed.value.props === "object" && !Array.isArray(parsed.value.props)
+    ? parsed.value.props
+    : {};
+  const occurredAt =
+    typeof parsed.value.occurred_at === "string" && !Number.isNaN(Date.parse(parsed.value.occurred_at))
+      ? new Date(Date.parse(parsed.value.occurred_at)).toISOString()
+      : new Date().toISOString();
+  const id = `evt_${randomHex(8)}`;
+  await env.DB
+    .prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+    .bind(id, name, path, JSON.stringify(props), occurredAt)
+    .run();
+  return jsonResponse({ ok: true, id }, 202);
+}

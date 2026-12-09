@@ -1,0 +1,1001 @@
+{
+  "title": "Image Combiner — Combine Images Online Free",
+  "description": "Combine two or more images into one in your browser. Side by side, vertical, grid or PDF. Free, no sign-up, no watermark, images never leave your device.",
+  "brandName": "Image Combiner",
+  "domain": "https-pimg-app.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Image Combiner — Combine Images Online Free",
+      "description": "Combine two or more images into one, free and online. Side-by-side, vertical or grid layouts, JPG, PNG and PDF export. No watermark, no sign-up.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Image Combiner",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "626907bab08c745e270dd7853532795f9e7dd6ccdefb0b74e76d3d7b0cfdd380",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:2adc4ae16885890b1ea0f694216c5bbfceee8d38882ebb51ee25833bb57ddc37",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Image Combiner",
+      "description": "Write to Image Combiner through the contact form: a result that looks wrong, a missing feature, billing, or a privacy or deletion request.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a71e4ab6f581989b9c48145ed25ff9fd85bbe74a86d07c2904296d1f9240d006",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:8dd7903045fdec8efa58388649547d5329c34f02048f6eb5133eed019cc186de",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy — Image Combiner",
+      "description": "How Image Combiner handles data: images are combined in your browser and never uploaded; no cookies, no accounts, no device storage.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d21ae69226831bb0e867c1afe6b6e41d88ed63588a70b8821ec05613282dcb91",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:ef30664b144b52aa8c2d8ca76fb6b7734a79c6fcab12c11700ac648b8a1a45f3",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service — Image Combiner",
+      "description": "The terms for using Image Combiner: acceptable use, your rights to your images, warranty and liability boundaries, and how the service can change.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "9d8559028a0ac58b9b964315f1a7476a6b0b318017b14b58f57ccbaf4e630b21",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:bd9b1f55c4a53643a3bdf17120fe7c39331d342ba874b4873c96a244e5933a68",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Image Combiner Pricing — Free Core, Pro at $2.49/mo",
+      "description": "The core job is free. Pro adds 30 images per job and 12000 px exports for $2.49 a month or $24.90 billed yearly. No watermark on any plan.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Image Combiner Pricing — Free Core, Pro at $2.49/mo",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "d51b723afcd2bb9227bc1c1885247208d1b88d33f88f8b1a39fee32808d91864",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:e56f43562560288e7c240a59d53c9b4612c77a39beffe4721eb4fd95c95fa07b",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-11-30"
+    },
+    {
+      "path": "/about/",
+      "contentKey": "about",
+      "title": "About Image Combiner",
+      "description": "What Image Combiner does: two or more pictures joined into one in your browser — side by side, stacked or in a grid — exported as PNG, JPG or PDF, with nothing uploaded.",
+      "index": true,
+      "canonical": "/about/",
+      "navLabel": "About",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/how-to-combine-images/",
+      "contentKey": "how-to-combine-images",
+      "title": "How to Combine Images in 3 Steps",
+      "description": "Combine two or more images into one in three steps: add your pictures, choose a layout, download the finished file. Free, in your browser, nothing uploaded.",
+      "index": true,
+      "canonical": "/how-to-combine-images/",
+      "navLabel": "How to combine images",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/image-combiner-to-pdf/",
+      "contentKey": "image-combiner-to-pdf",
+      "title": "Combine Images to PDF Online Free",
+      "description": "Combine two or more images into one PDF, free and online: add your pictures, combine them side by side, stacked or in a grid, and download the PDF. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/image-combiner-to-pdf/",
+      "navLabel": "Images to PDF",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/combine-images-vertically/",
+      "contentKey": "combine-images-vertically",
+      "title": "Combine Images Vertically Online Free",
+      "description": "Stack two or more images vertically into one tall picture, free and online: add your pictures, pick the stacked layout, set the spacing and download. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/combine-images-vertically/",
+      "navLabel": "Combine vertically",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/combine-images-side-by-side/",
+      "contentKey": "combine-images-side-by-side",
+      "title": "Combine Images Side by Side Online Free",
+      "description": "Put two or more images side by side into one wide picture, free and online: add your pictures, pick the side-by-side layout, set the spacing and download. Nothing is uploaded.",
+      "index": true,
+      "canonical": "/combine-images-side-by-side/",
+      "navLabel": "Combine side by side",
+      "routeArchetype": "article_guide",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": null,
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Image Combiner",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#191512",
+    "surface": "#241e19",
+    "text": "#f2ece4",
+    "accent": "#f5a31c",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "A bench layout: one quiet headline column and one dominant w",
+    "navigationModel": "The header carries the brand, Pricing and Contact grouped ri",
+    "heroComposition": "Headline and one lede left, the working tool card right occu",
+    "radiusFamily": "Gently rounded bench corners: 10px on cards, 6px on controls",
+    "buttonGeometry": "Filled rectangles with 6px corners, 44px minimum height; one",
+    "surfaceTreatment": "Cards are one tone step of warm charcoal above the ground, n",
+    "backgroundTexture": "None: the ground is a flat deep warm charcoal, like a darkro",
+    "dataDisplay": "Comparison data sits in plain tables with amber seam-row acc",
+    "iconLanguage": "Simple 1.5px-stroke glyphs in the text colour, drawn in code",
+    "sectionSequence": [
+      "tool",
+      "about-the-tool"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "The combined result rises into place in 280ms",
+      "The drop zone lights its amber border while a file drags ove",
+      "Pressed states deepen rather than pale"
+    ],
+    "typeScale": 1.35,
+    "headingWeight": 650,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1200,
+    "colors": {
+      "background": "#191512",
+      "surface": "#241e19",
+      "text": "#f2ece4",
+      "accent": "#f5a31c",
+      "secondary": "#c9bba9",
+      "gradient": {
+        "angle": 180,
+        "from": "#332613",
+        "to": "#5b4015"
+      },
+      "font": "'Instrument Sans', sans-serif",
+      "headingFont": "'Familjen Grotesk', sans-serif"
+    },
+    "variantDefaults": {
+      "hero": "One display headline with one lede line; no eyebrow, no badg",
+      "button": "Conventional filled/outlined boxes per the components sectio",
+      "input": "The text input field family: visible 1.5px border, 44px heig",
+      "select": "The select (dropdown) uses the field family with a CSS-drawn",
+      "upload": "The upload area is a bordered drop zone with a Choose images",
+      "slider": "The slider uses accent-color #f5a31c, a visible thumb, and i"
+    },
+    "aestheticDirection": "darkroom bench",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.1,
+        "section": 1.25
+      },
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 0.8,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
+      }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "The join happens in your browser.",
+      "lede": "Combine images side by side, stacked or in a grid — free, no watermark, and nothing ever leaves your device."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "tool",
+          "emphasis": "lead",
+          "capability": "contact-form"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "hero",
+                  "emphasis": "lead"
+                },
+                {
+                  "type": "media",
+                  "variant": "a single small framed photograph of printed photo prints, se",
+                  "source": "about-the-tool"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "about-the-tool"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "gallery",
+                  "variant": "two quiet photographs of the photo-print world, stacked with"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "what-to-write"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "limits",
+                    "emphasis": "quiet"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "emphasis": "lead"
+          },
+          {
+            "type": "cards",
+            "variant": "two plan cards side by side, Free and Pro, Pro highlighted,",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "variant": "one feature comparison table, mobilePresentation cards",
+            "source": "compare"
+          },
+          {
+            "type": "prose",
+            "source": "trust",
+            "emphasis": "quiet"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "images",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "collected"
+          },
+          {
+            "type": "prose",
+            "source": "storage"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "prose",
+            "source": "changes"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "prose",
+            "source": "use",
+            "emphasis": "lead"
+          },
+          {
+            "type": "prose",
+            "source": "rights"
+          },
+          {
+            "type": "prose",
+            "source": "warranty"
+          },
+          {
+            "type": "prose",
+            "source": "liability"
+          },
+          {
+            "type": "prose",
+            "source": "ending"
+          },
+          {
+            "type": "prose",
+            "source": "law"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "tool",
+            "emphasis": "lead",
+            "capability": "contact-form"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "hero",
+                    "emphasis": "lead"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "a single small framed photograph of printed photo prints, se",
+                    "source": "about-the-tool"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "about-the-tool"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "gallery",
+                    "variant": "two quiet photographs of the photo-print world, stacked with"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [
+    {
+      "id": "contact-form",
+      "title": "Send a message",
+      "summary": "The visitor writes to the site owner through the contact form; the message is trimmed and handed to the site's contact handler.",
+      "operation": "text-transform",
+      "params": {
+        "pipeline": [
+          "trim"
+        ],
+        "sourceInput": "message"
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The message and email go to the site owner's contact inbox only.",
+      "inputs": [
+        {
+          "id": "email",
+          "kind": "text",
+          "label": "Your email",
+          "required": true
+        },
+        {
+          "id": "message",
+          "kind": "text",
+          "label": "Message",
+          "required": true
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "text",
+          "label": "Confirmation"
+        }
+      ],
+      "states": {
+        "idle": "The form sits ready with empty fields",
+        "working": "A quiet line says the message is being sent",
+        "success": "A success line confirms the message was sent",
+        "error": "An error line asks the visitor to try again",
+        "empty": "Empty required fields are marked and the form stays usable"
+      },
+      "validation": [
+        {
+          "id": "email-format",
+          "rule": "a valid email address",
+          "message": "Enter an email address we can reply to"
+        },
+        {
+          "id": "message-length",
+          "rule": "at least 10 characters",
+          "message": "Tell us a little more so we can help"
+        }
+      ],
+      "limits": {},
+      "telemetry": [
+        "contact-submit"
+      ]
+    },
+    {
+      "id": "png-export",
+      "title": "Export the combined image",
+      "summary": "Re-encodes the combined canvas the tool rendered as a PNG file the visitor downloads — the download half of the combiner's job.",
+      "operation": "file-transform",
+      "params": {
+        "targetMimeType": "image/png",
+        "targetExtension": "png",
+        "maxInputBytes": 26214400,
+        "acceptMimeTypes": [
+          "image/png",
+          "image/jpeg",
+          "image/webp"
+        ]
+      },
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "The export happens entirely in the visitor's browser; no byte leaves the page.",
+      "inputs": [
+        {
+          "id": "combined-canvas",
+          "kind": "file",
+          "label": "Combined canvas",
+          "required": true,
+          "accept": [
+            "image/png",
+            "image/jpeg",
+            "image/webp"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "kind": "file",
+          "label": "Combined image PNG",
+          "downloadName": "{name}.png",
+          "mimeType": "image/png"
+        }
+      ],
+      "states": {
+        "idle": "No combined canvas yet; the export control waits beside the preview",
+        "working": "A brief encoding moment, already fast",
+        "success": "The file lands in the visitor's downloads",
+        "error": "An error line names the format problem",
+        "empty": "Nothing to export before the tool has produced a result"
+      },
+      "validation": [
+        {
+          "id": "has-canvas",
+          "rule": "a combined canvas exists",
+          "message": "Combine your images first"
+        }
+      ],
+      "limits": {
+        "maxInputBytes": 26214400,
+        "notes": "Runs on the visitor's device; the export is a canvas re-encode, no upload."
+      },
+      "telemetry": [
+        "export"
+      ]
+    }
+  ],
+  "toolSpecs": [],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [
+      "file-transform"
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "e4a93146f4c05dd97780dbfde99b40ff883d65324535c341495d172b4439d82b",
+  "assetPlan": [
+    {
+      "path": "/images/prints-on-the-bench.png",
+      "subject": "Printed photographs laid out edge to edge on a dark table",
+      "purpose": "",
+      "alt": "Printed photographs laid out edge to edge on a dark table",
+      "source": "https://images.pexels.com/photos/7014941/pexels-photo-7014941.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-camera-with-printed-photos-7014941/",
+      "license": "pexels-license",
+      "attribution": "George Milton via Pexels",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Set as a small quiet framed figure with a 2px border in the palette's border tone, sitting under the lede — never competing with the tool card",
+      "shape": "A shallow landscape rectangle with gently rounded corners"
+    },
+    {
+      "path": "/images/sorting-photo-prints.png",
+      "subject": "Hands sorting printed photographs on a desk",
+      "purpose": "",
+      "alt": "Hands sorting printed photographs on a desk",
+      "source": "https://images.pexels.com/photos/7014432/pexels-photo-7014432.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/faceless-photographer-picking-photos-at-table-in-room-7014432/",
+      "license": "pexels-license",
+      "attribution": "George Milton via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/",
+      "sectionId": "about-the-tool",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "A figure with a one-sentence caption, set beside the prose column at a true two-column grid",
+      "shape": "Landscape rectangle, rounded corners"
+    },
+    {
+      "path": "/images/photo-prints-stack.png",
+      "subject": "A small stack of printed photo prints",
+      "purpose": "",
+      "alt": "A small stack of printed photo prints",
+      "source": "https://images.pexels.com/photos/9219062/pexels-photo-9219062.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photos-in-hand-9219062/",
+      "license": "pexels-license",
+      "attribution": "PNW Production via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Stacked under the section figure with a caption, same frame treatment",
+      "shape": "Square-ish rectangle, rounded corners"
+    },
+    {
+      "path": "/images/pinned-photo-wall.png",
+      "subject": "Photo prints pinned to a wall in a grid",
+      "purpose": "",
+      "alt": "Photo prints pinned to a wall in a grid",
+      "source": "https://images.pexels.com/photos/13699201/pexels-photo-13699201.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/printed-out-photos-on-wall-13699201/",
+      "license": "pexels-license",
+      "attribution": "Amar Preciado via Pexels",
+      "kind": "decorative",
+      "role": "gallery-media",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Same frame treatment, closing the gallery column",
+      "shape": "Landscape rectangle, rounded corners"
+    },
+    {
+      "path": "/images/photos-and-laptop-desk.png",
+      "subject": "Printed photos and an open laptop on a work desk",
+      "purpose": "",
+      "alt": "Printed photos and an open laptop on a work desk",
+      "source": "https://images.pexels.com/photos/16254609/pexels-photo-16254609.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/a-laptop-standing-on-a-desk-displaying-an-illustration-16254609/",
+      "license": "pexels-license",
+      "attribution": "Lisa Fotios via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/pricing/",
+      "sectionId": "trust",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small side figure next to the trust prose, never above the plan cards",
+      "shape": "Landscape rectangle, rounded corners"
+    },
+    {
+      "path": "/images/writing-note-desk.png",
+      "subject": "A hand writing a note at a desk",
+      "purpose": "",
+      "alt": "A hand writing a note at a desk",
+      "source": "https://images.pexels.com/photos/37860169/pexels-photo-37860169.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/student-taking-notes-in-buenos-aires-classroom-37860169/",
+      "license": "pexels-license",
+      "attribution": "jessica olivella via Pexels",
+      "kind": "decorative",
+      "role": "section-media",
+      "route": "/contact/",
+      "sectionId": "what-to-write",
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null,
+      "treatment": "Small figure under the what-to-write prose, same frame family",
+      "shape": "Landscape rectangle, rounded corners"
+    },
+    {
+      "path": "/images/entities/pricing-images-per-job.svg",
+      "subject": "Images per job",
+      "purpose": "",
+      "alt": "Images per job",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-images-per-job",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-long-edge.svg",
+      "subject": "Export, long edge",
+      "purpose": "",
+      "alt": "Export, long edge",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-long-edge",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/pricing-price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "pricing-price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#191512;--surface:#241e19;--surface-raised:#2e2721;--surface-deep:#1d1814;--text:#f2ece4;--text-muted:#c9bba9;--accent:#f5a31c;--accent-ink:#241a08;--border:#7a6c5d;--radius:10px;--radius-small:6px;--space-1:4px;--space-2:8px;--space-3:16px;--space-4:24px;--space-5:40px;--space-6:64px;--font-display:'Familjen Grotesk',sans-serif;--font-body:'Instrument Sans',sans-serif;}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);font-size:17px;line-height:1.55;}\nbody{margin:0;}\nh1,h2,h3{font-family:var(--font-display);font-weight:650;line-height:1.12;letter-spacing:-0.01em;text-wrap:balance;}\nh1{font-size:clamp(2.4rem,4.5vw,3.6rem);}h2{font-size:clamp(1.6rem,2.6vw,2.1rem);}h3{font-size:1.25rem;}\np,li,figcaption{text-wrap:pretty;}\na{color:var(--accent);}\n.container{max-width:1200px;margin-inline:auto;padding-inline:clamp(16px,4vw,32px);}\n.reading{max-width:72ch;}\n.card{background:var(--surface);border-radius:var(--radius);padding:var(--space-5);}\n.button-primary{background:var(--accent);color:var(--accent-ink);font-weight:600;border:none;border-radius:var(--radius-small);padding:12px 24px;min-height:44px;cursor:pointer;transition:background .12s ease;}\n.button-primary:hover{background:#ffb63e;}\n.button-primary:active{background:#d98c0f;}\n.button-primary[aria-disabled=true]{opacity:.45;cursor:not-allowed;}\n.button-secondary{background:var(--surface-raised);color:var(--text);border:2px solid var(--border);border-radius:var(--radius-small);padding:12px 24px;min-height:44px;cursor:pointer;transition:border-color .12s ease,background .12s ease;}\n.button-secondary:hover{border-color:var(--accent);}\n.button-secondary:active{background:var(--surface-deep);}\na.button-primary,a.button-secondary{text-decoration:none;display:inline-flex;align-items:center;}\n.select-wrap{position:relative;display:inline-block;}\n.select-wrap::after{content:\"\";position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:1.5px solid var(--text-muted);border-bottom:1.5px solid var(--text-muted);transform:translateY(-70%) rotate(45deg);pointer-events:none;}\n.dropzone{border:2px dashed var(--border);border-radius:var(--radius);padding:var(--space-5);text-align:center;cursor:pointer;transition:border-color .12s ease,background .12s ease;}\n.dropzone:hover,.dropzone.is-over{border-color:var(--accent);background:var(--surface-raised);}\n.dropzone:active{background:var(--surface-deep);}\n.field{background:var(--background);color:var(--text);border:2px solid var(--border);border-radius:var(--radius-small);padding:10px 12px;min-height:44px;font:inherit;transition:border-color .12s ease;}\n.field:hover{border-color:var(--text-muted);}\nselect.field{appearance:none;padding-right:34px;}\n.field:focus-visible,.button-primary:focus-visible,.button-secondary:focus-visible,.dropzone:focus-visible,.seam-thumb:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}\n.seam-thumb{background:var(--surface-raised);border:2px solid var(--border);border-radius:var(--radius-small);padding:var(--space-2);cursor:pointer;transition:border-color .12s ease,background .12s ease;}\n.seam-thumb:hover{border-color:var(--accent);}\n.seam-thumb:active{background:var(--surface-deep);}\n.seam-thumb[aria-pressed=true]{border-color:var(--accent);background:var(--surface-raised);}\n.seam-thumb svg{display:block;}\na.quiet{text-decoration:underline;color:var(--text-muted);}\n.result-appear{animation:rise .28s cubic-bezier(.3,0,.2,1) both;}\n@keyframes rise{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}\n@media(prefers-reduced-motion:reduce){.result-appear{animation:none;}}\n@media(max-width:900px){.tool-row{display:block;}.tool-row>*{width:100%;margin-bottom:var(--space-4);}.hero-figure{display:none;}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "contact-form",
+      "png-export"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/prints-on-the-bench.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Image Combiner",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        },
+        {
+          "label": "About",
+          "href": "/about/"
+        }
+      ]
+    },
+    {
+      "title": "Guides",
+      "links": [
+        {
+          "label": "How to combine images",
+          "href": "/how-to-combine-images/"
+        },
+        {
+          "label": "Images to PDF",
+          "href": "/image-combiner-to-pdf/"
+        },
+        {
+          "label": "Combine vertically",
+          "href": "/combine-images-vertically/"
+        },
+        {
+          "label": "Combine side by side",
+          "href": "/combine-images-side-by-side/"
+        }
+      ]
+    },
+    {
+      "title": "Support",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Image Combiner is an independent tool run by its owner and is not affiliated with Pixlr, Kapwing, PineTools or PhotoJoiner. Images are combined in your browser and never uploaded. Pro is $2.49 a month or $24.90 billed yearly.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
+}
