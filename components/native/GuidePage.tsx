@@ -56,7 +56,7 @@ function renderSection(section: PageSection, config: NativeRouteProps["config"])
               <tr key={`${section.id}-row-${rowIndex}`}>
                 {row.cells.map((cell, cellIndex) => cellIndex === 0
                   ? <th key={`${cell}-${cellIndex}`} scope="row">{cell}</th>
-                  : <td key={`${cell}-${cellIndex}`}>{cell}</td>)}
+                  : <td key={`${cell}-${cellIndex}`}><CopyProse text={cell} /></td>)}
               </tr>
             ))}
           </tbody>

@@ -36,11 +36,11 @@
       "items": [
         {
           "title": "Side by side: compare left to right",
-          "body": "Best for before-and-after pictures, product angles, and screenshot comparisons. Images are scaled to a common height without changing their proportions."
+          "body": "[Side by side image combiner](/combine-images-side-by-side/): best for before-and-after pictures, product angles, and screenshot comparisons. Images are scaled to a common height without changing their proportions."
         },
         {
           "title": "Vertical: tell a top-to-bottom story",
-          "body": "Best for instructions, long captures, and sequences. Images are scaled to a common width and stacked in the order they were added."
+          "body": "[Vertical image combiner](/combine-images-vertically/): best for instructions, long captures, and sequences. Images are scaled to a common width and stacked in the order they were added."
         },
         {
           "title": "Grid: show a compact collection",
@@ -71,7 +71,7 @@
           {
             "cells": [
               "Document output: one-page PDF",
-              "PDF export places the complete combined image on one page sized to its proportions. It does not create a separate page for each source image."
+              "PDF export places the complete combined image on one page sized to its proportions. It does not create a separate page for each source image. Learn more in the [image combiner to PDF guide](/image-combiner-to-pdf/)."
             ]
           }
         ]

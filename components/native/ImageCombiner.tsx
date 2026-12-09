@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { trackSiteEvent } from "../../lib/site-events";
 
 // The combiner tool: the working surface of the home route. Everything runs in
 // the visitor's browser — no byte of an image is uploaded during the free-first
@@ -24,13 +25,18 @@ function loadImage(url: string): Promise<HTMLImageElement> {
   });
 }
 
-function saveDataUrl(dataUrl: string, filename: string) {
-  const link = document.createElement("a");
-  link.href = dataUrl;
-  link.download = filename;
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
+function saveDataUrl(dataUrl: string, filename: string): boolean {
+  try {
+    const link = document.createElement("a");
+    link.href = dataUrl;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    return true;
+  } catch {
+    return false;
+  }
 }
 
 export function ImageCombiner() {
@@ -99,6 +105,7 @@ export function ImageCombiner() {
     }
     if (loaded.length) {
       setImages((prev) => [...prev, ...loaded].slice(0, MAX_IMAGES));
+      trackSiteEvent("images_added", { count: loaded.length });
       setPhase("selected");
       setNote(failures ? `${failures} file${failures === 1 ? " was" : "s were"} not readable as an image and were skipped.` : "");
     } else {
@@ -128,6 +135,7 @@ export function ImageCombiner() {
     }
     setPhase("processing");
     setNote("Combining your images…");
+    trackSiteEvent("combine_started", { layout, image_count: images.length });
     try {
       const decoded = await Promise.all(images.map((source) => loadImage(source.url)));
       const gap = spacing;
@@ -193,6 +201,7 @@ export function ImageCombiner() {
       const url = canvas.toDataURL("image/png");
       setResult({ url, width: canvas.width, height: canvas.height });
       setPhase("success");
+      trackSiteEvent("combine_succeeded", { layout, image_count: images.length });
       const layoutPhrase = layout === "side-by-side" ? "side by side" : layout === "vertical" ? "stacked vertically" : "as a grid";
       setNote(`Combined ${images.length} image${images.length === 1 ? "" : "s"} ${layoutPhrase} — download it below.`);
     } catch {
@@ -203,7 +212,11 @@ export function ImageCombiner() {
 
   function download() {
     if (!result) return;
-    saveDataUrl(result.url, "combined-image.png");
+    if (saveDataUrl(result.url, "combined-image.png")) {
+      trackSiteEvent("png_export");
+    } else {
+      setNote("The PNG could not be downloaded on this device. Please try again.");
+    }
   }
 
   async function downloadJpg() {
@@ -218,7 +231,11 @@ export function ImageCombiner() {
       ctx.fillStyle = background;
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(image, 0, 0);
-      saveDataUrl(canvas.toDataURL("image/jpeg", 0.92), "combined-image.jpg");
+      if (saveDataUrl(canvas.toDataURL("image/jpeg", 0.92), "combined-image.jpg")) {
+        trackSiteEvent("jpg_export");
+      } else {
+        throw new Error("jpg-download-failed");
+      }
     } catch {
       setNote("The JPG could not be made on this device — download the PNG instead.");
     }
@@ -239,6 +256,7 @@ export function ImageCombiner() {
       });
       pdf.addImage(result.url, "PNG", 0, 0, result.width * scale, result.height * scale);
       pdf.save("combined-image.pdf");
+      trackSiteEvent("pdf_export");
       setNote("PDF saved.");
     } catch {
       setNote("The PDF could not be made on this device — download the PNG instead.");

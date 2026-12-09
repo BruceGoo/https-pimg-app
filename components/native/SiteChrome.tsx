@@ -1,4 +1,5 @@
 import { CopyProse } from "./Copy";
+import { SiteEvents } from "./SiteEvents";
 import type { SiteConfig } from "../../lib/site-config";
 
 // The site's own chrome: skip link, header navigation and footer. It ships no
@@ -10,6 +11,7 @@ export function SiteNav({ config }: { config: SiteConfig }) {
   return (
     <>
       <a className="skip-link" href="#main">Skip to content</a>
+      <SiteEvents />
       <header className="site-header">
         <div className="container site-header-row">
           <a className="brand" href="/">{config.brandName}</a>
