@@ -21,11 +21,14 @@ export function ContactForm() {
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
     const errors: { email?: string; message?: string } = {};
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+    // Match the email input's own validation: a local part and a domain are
+    // enough (HTML also accepts local domains). Do not reject a short, genuine
+    // message before it can reach the contact handler.
+    if (!/^[^\s@]+@[^\s@]+$/.test(trimmedEmail)) {
       errors.email = "Enter an email address we can reply to";
     }
-    if (trimmedMessage.length < 10) {
-      errors.message = "Tell us a little more so we can help";
+    if (!trimmedMessage) {
+      errors.message = "Write a message so we can help";
     }
     setFieldErrors(errors);
     if (errors.email || errors.message) {
