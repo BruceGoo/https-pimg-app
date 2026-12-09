@@ -40,7 +40,7 @@ function LayoutGuideFigure() {
   );
 }
 
-function renderSection(section: PageSection) {
+function renderSection(section: PageSection, config: NativeRouteProps["config"]) {
   return (
     <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
       <h2 id={`${section.id}-title`}>{section.title}</h2>
@@ -71,6 +71,19 @@ function renderSection(section: PageSection) {
           <img src={section.image.src} alt={section.image.alt} loading="lazy" decoding="async" />
         </figure>
       ) : null}
+      {section.ctas?.length ? (
+        <p className="cta-row">
+          {section.ctas.map((cta) => (
+            <a
+              key={cta.label}
+              className={cta.primary ? "button-primary" : "button-secondary"}
+              href={resolveHref(cta.href, config.routes)}
+            >
+              {cta.label}
+            </a>
+          ))}
+        </p>
+      ) : null}
     </section>
   );
 }
@@ -95,7 +108,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
               ))}
             </p>
           ) : null}
-          {(content.sections ?? []).map(renderSection)}
+          {(content.sections ?? []).map((section) => renderSection(section, config))}
           {content.faq?.length ? (
             <section id="faq" aria-labelledby="faq-title">
               <h2 id="faq-title">Frequently asked questions</h2>
