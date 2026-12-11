@@ -108,6 +108,16 @@ export function HomePage({ content, config }: NativeRouteProps) {
               </div>
             </section>
           ) : null}
+          <section className="page-intro" id="start" aria-labelledby="home-start-title">
+            <h2 id="home-start-title">Combine your images now</h2>
+            <p>
+              Drop two or more pictures into Image Combiner, choose a layout and download the finished
+              file — free, and nothing leaves your browser.
+            </p>
+            <p className="cta-row">
+              <a className="button-primary" href="#tool">Combine images</a>
+            </p>
+          </section>
         </div>
       </main>
       <SiteFooter config={config} />
