@@ -73,6 +73,7 @@ export function ContactForm() {
           name="email"
           type="email"
           className="field"
+          data-tool-input="email"
           autoComplete="email"
           required
           value={email}
@@ -90,6 +91,7 @@ export function ContactForm() {
           id="contact-message"
           name="message"
           className="field"
+          data-tool-input="message"
           rows={6}
           required
           value={message}
