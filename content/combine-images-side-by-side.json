@@ -8,27 +8,13 @@
   ],
   "sections": [
     {
-      "id": "steps",
-      "title": "How to put images side by side",
-      "body": "Three short steps on the home page.",
-      "steps": [
-        {
-          "title": "1. Add your images",
-          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4. They stay on your device; the tool reads them in the browser."
-        },
-        {
-          "title": "2. Choose \"Side by side\"",
-          "body": "The images join left to right in the order you added them, each at its own height. Set the gap between them, an optional border and a background colour."
-        },
-        {
-          "title": "3. Combine and download",
-          "body": "Press Combine images and download the wide picture as a PNG, a JPG or a one-page PDF."
-        }
-      ]
+      "id": "side-by-side-long-image",
+      "title": "Combine photos side by side into one long image",
+      "body": "Image Combiner joins two or more pictures left to right into a single wide image — one long strip you download straight from the browser. Each picture keeps its own resolution, the files never leave your device, and the finished image carries no watermark."
     },
     {
-      "id": "good-for",
-      "title": "What side-by-side combining is good for",
+      "id": "use-cases",
+      "title": "When to use it: comparison images and product strips",
       "body": "Anything the reader compares at a glance, left to right.",
       "items": [
         {
@@ -46,9 +32,28 @@
       ]
     },
     {
-      "id": "tips",
-      "title": "Getting a clean side-by-side pair",
-      "body": "Two settings do most of the work.",
+      "id": "how-three-steps",
+      "title": "Three steps: add images, choose side by side, download",
+      "body": "The whole job runs on the home page's free tool.",
+      "steps": [
+        {
+          "title": "1. Add your images",
+          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4. They stay on your device; the tool reads them in the browser."
+        },
+        {
+          "title": "2. Choose \"Side by side\"",
+          "body": "The images join left to right in the order you added them, each at its own height. Set the gap between them, an optional border and a background colour."
+        },
+        {
+          "title": "3. Combine and download",
+          "body": "Press Combine images and download the wide picture as a PNG, a JPG or a one-page PDF."
+        }
+      ]
+    },
+    {
+      "id": "spacing-border-background",
+      "title": "How to set spacing, borders and the background colour",
+      "body": "Two or three settings do most of the work of making the join read as deliberate.",
       "items": [
         {
           "title": "Match the heights",
@@ -57,28 +62,43 @@
         {
           "title": "Separate with a gap",
           "body": "A 12-pixel gap and a background colour that matches the destination make the join read as deliberate, not accidental."
+        },
+        {
+          "title": "Add an optional border",
+          "body": "A border frames the finished strip and separates it from the page it lands on; set its width and colour beside the layout controls."
+        }
+      ]
+    },
+    {
+      "id": "export-format",
+      "title": "Choosing the export format after combining",
+      "body": "Press Combine images, check the preview, then download the wide picture in the format the destination needs: PNG is lossless and suits screenshots and text, JPG usually makes a smaller file for photos, and PDF places the whole strip on a single page for printing or sharing."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Short answers to the questions visitors ask most.",
+      "items": [
+        {
+          "title": "How many images can I join at once?",
+          "body": "Up to 4 in one job, left to right in the order you added them."
+        },
+        {
+          "title": "Can I stack them top to bottom instead?",
+          "body": "Yes — choose \"Stacked vertically\" in the same tool, or \"Grid\" for rows and columns."
+        },
+        {
+          "title": "Is it free?",
+          "body": "Yes — no account, no watermark, no limit on jobs."
+        },
+        {
+          "title": "Are the images uploaded?",
+          "body": "No. The combining happens in your browser; the files never leave your device."
         }
       ]
     }
   ],
-  "faq": [
-    {
-      "question": "How many images can I join at once?",
-      "answer": "Up to 4 in one job, left to right in the order you added them."
-    },
-    {
-      "question": "Can I stack them top to bottom instead?",
-      "answer": "Yes — choose \"Stacked vertically\" in the same tool, or \"Grid\" for rows and columns."
-    },
-    {
-      "question": "Is it free?",
-      "answer": "Yes — no account, no watermark, no limit on jobs."
-    },
-    {
-      "question": "Are the images uploaded?",
-      "answer": "No. The combining happens in your browser; the files never leave your device."
-    }
-  ],
+  "faq": [],
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",

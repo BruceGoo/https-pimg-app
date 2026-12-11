@@ -204,8 +204,8 @@
     {
       "path": "/combine-images-vertically/",
       "contentKey": "combine-images-vertically",
-      "title": "Image Combiner Vertical — Combine Images Vertically Free",
-      "description": "Use this image combiner vertical tool to combine images vertically and stitch photos top to bottom. Free in your browser, with no upload, account or watermark.",
+      "title": "Combine Images Vertically — Stack Photos Online Free",
+      "description": "Stack photos or screenshots into one tall image, right in your browser. Free, no watermark, no sign-up; export JPG, PNG or PDF.",
       "index": true,
       "canonical": "/combine-images-vertically/",
       "navLabel": "Combine vertically",
@@ -214,7 +214,7 @@
       "representativeScreenId": null,
       "designIrHash": null,
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-12"
     },
     {
       "path": "/combine-images-side-by-side/",

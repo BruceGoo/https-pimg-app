@@ -1,11 +1,11 @@
 {
-  "title": "Image Combiner Vertical — Combine Images Vertically Free",
-  "description": "Use this image combiner vertical tool to combine images vertically and stitch photos top to bottom. Free in your browser, with no upload, account or watermark.",
-  "h1": "Image Combiner Vertical",
-  "heroText": "Combine images vertically and stitch photos into one tall picture, top to bottom. The tool runs in your browser, so your pictures stay on your device.",
+  "title": "Combine Images Vertically — Stack Photos Online Free",
+  "description": "Stack photos or screenshots into one tall image, right in your browser. Free, no watermark, no sign-up; export JPG, PNG or PDF.",
+  "h1": "Combine Images Vertically Online Free",
+  "heroText": "Stack photos or screenshots into one tall image, top to bottom. Add two or more pictures to Image Combiner, choose “Stacked vertically”, and download the finished file as JPG, PNG or PDF. It runs in your browser, it is free, and nothing is uploaded.",
   "ctas": [
     {
-      "label": "Use the vertical image combiner",
+      "label": "Combine images vertically",
       "href": "/",
       "primary": true
     }
@@ -13,11 +13,11 @@
   "sections": [
     {
       "id": "vertical-tool",
-      "title": "Use the vertical image combiner",
-      "body": "Start with the vertical image combiner: add two or more JPG, PNG or WebP pictures, choose “Stacked vertically”, then combine and export your result. Nothing is uploaded.",
+      "title": "Stack images vertically, right in your browser",
+      "body": "Add two or more JPG, PNG or WebP pictures, choose “Stacked vertically”, then combine and download your result. The tool runs entirely in your browser, so your pictures stay on your device — no upload, no account, no watermark.",
       "ctas": [
         {
-          "label": "Open the vertical image combiner",
+          "label": "Combine images vertically",
           "href": "/",
           "primary": true
         }
@@ -64,7 +64,7 @@
       "items": [
         {
           "title": "Match widths for a straight edge",
-          "body": "Crop pictures to the same width before you stitch photos together when you want the cleanest, most even result."
+          "body": "Crop pictures to the same width before you stack them together when you want the cleanest, most even result."
         },
         {
           "title": "Use a gap to separate mixed images",
@@ -109,15 +109,14 @@
   "schema": {
     "@context": "https://schema.org",
     "@type": "Article",
-    "headline": "Image Combiner Vertical",
-    "description": "Use this image combiner vertical tool to combine images vertically and stitch photos top to bottom. Free in your browser, with no upload, account or watermark.",
+    "headline": "Combine Images Vertically Online Free",
+    "description": "Stack photos or screenshots into one tall image, right in your browser. Free, no watermark, no sign-up; export JPG, PNG or PDF.",
     "datePublished": "2026-11-29",
-    "dateModified": "2026-12-10",
-    "author": { "@type": "Organization", "name": "Image Combiner", "url": "https://pimg.app/" },
-    "mainEntityOfPage": "https://pimg.app/combine-images-vertically/",
+    "dateModified": "2026-12-12",
+    "author": { "@type": "Organization", "name": "Image Combiner" },
     "about": [
       { "@type": "Thing", "name": "Combine images vertically" },
-      { "@type": "Thing", "name": "Stitch photos" }
+      { "@type": "Thing", "name": "Stack photos" }
     ],
     "step": [
       { "@type": "HowToStep", "position": 1, "name": "Add your images", "text": "Add up to four JPG, PNG or WebP files in the order you want them to appear from top to bottom." },
