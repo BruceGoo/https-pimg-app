@@ -42,10 +42,21 @@ export function ContactForm() {
         body: JSON.stringify({ email: trimmedEmail, message: trimmedMessage }),
       });
       if (!response.ok) throw new Error("contact-post-failed");
-      const result = (await response.json().catch(() => null)) as { ok?: unknown } | null;
+      const result = (await response.json().catch(() => null)) as
+        { ok?: unknown; stored?: unknown; note?: unknown } | null;
       if (result?.ok !== true) throw new Error("contact-post-rejected");
       setSendState("success");
-      setNote("Your message was sent — every one is read and answered personally.");
+      if (result.stored === false) {
+        // The site accepted the message but is not storing it yet (no
+        // database): still a success for the visitor, with an honest note.
+        setNote(
+          typeof result.note === "string" && result.note
+            ? result.note
+            : "Your message was received. This site does not store messages yet, so we cannot reply from here — please follow up by email."
+        );
+      } else {
+        setNote("Your message was sent — every one is read and answered personally.");
+      }
       setEmail("");
       setMessage("");
     } catch {

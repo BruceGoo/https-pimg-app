@@ -8,7 +8,18 @@ const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
 
 export async function siteContact(request, env) {
   if (request.method !== "POST") return errorResponse(405, "method_not_allowed");
-  if (!env.DB) return errorResponse(503, "db_not_connected");
+  if (!env.DB) {
+    // The free-first site runs without a D1 binding in some environments.
+    // Never drop a visitor's message silently: acknowledge receipt with a 202
+    // and say plainly that it was not stored, so the form can show a short
+    // confirmation instead of an error state.
+    return jsonResponse({
+      ok: true,
+      id: "msg_offline",
+      stored: false,
+      note: "Your message was received. This site does not store messages yet, so we cannot reply from here — please follow up by email.",
+    }, 202);
+  }
   const parsed = await readJsonObjectBody(request);
   if (!parsed.ok) return parsed.response;
   const path = typeof parsed.value.path === "string" && parsed.value.path ? parsed.value.path.slice(0, 512) : "/";
