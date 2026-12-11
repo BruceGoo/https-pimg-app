@@ -17,8 +17,17 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  paywallLimitTitle: "A free job takes up to 4 images",
+  paywallResultTitle: "Go bigger with Pro",
+  paywallBulletBatch: "Batch combine up to 30 images per job",
+  paywallBulletExport: "High-resolution export up to 12000 px",
+  paywallBulletEverythingFree: "Everything in Free",
+  paywallCta: "Get Pro — $2.49/month",
+  paywallTerms: "then the regular price",
+  paywallLimitWorkaround: "Remove one to add another",
+  paywallRefundCancel:
+    "Checkout by Stripe: the plan runs to the end of the paid period, and a refund ends the plan it paid for.",
+  paywallResults: "{count} images combined here in the last 7 days.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

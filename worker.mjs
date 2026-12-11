@@ -112,6 +112,20 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// The owner asked for the site to live in a subdirectory of their domain
+// (gongapps.cn/image-combiner/). The build bakes that base path into every
+// absolute link from NEXT_PUBLIC_SITE_URL's own path; the worker speaks the
+// same base path when it dispatches the API, and sends a workers.dev visitor
+// of the production build to the domain (the preview never redirects).
+function siteBasePath(env) {
+  try {
+    const path = new URL(env.NEXT_PUBLIC_SITE_URL ?? "").pathname.replace(/\/+$/, "");
+    return path === "/" ? "" : path;
+  } catch {
+    return "";
+  }
+}
+
 export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
@@ -119,11 +133,38 @@ export default {
     // The site's own API surface (backend/api.mjs) answers every /api request
     // before the asset layer sees it, so a declared route can never fall
     // through to the 404 page and API paths are never slash-redirected.
-    const apiResponse = await handleApiRequest(request, env);
+    const basePath = siteBasePath(env);
+    let apiRequest = request;
+    // Production answers its workers.dev host with a redirect to the site's
+    // own address (NEXT_PUBLIC_SITE_URL); the preview never redirects.
+    const siteUrl = env.SHIPSITE_ENVIRONMENT === "preview" ? "" : env.NEXT_PUBLIC_SITE_URL ?? "";
+    try {
+      const host = new URL(request.url).hostname;
+      const target = siteUrl ? new URL(siteUrl) : null;
+      if (target && host.endsWith(".workers.dev") && target.hostname !== host) {
+        const url = new URL(request.url);
+        url.protocol = target.protocol;
+        url.hostname = target.hostname;
+        url.port = "";
+        return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: url.toString(), "Cache-Control": "public, max-age=3600" } });
+      }
+    } catch {
+      // A malformed site URL is never allowed to break serving.
+    }
+    if (basePath) {
+      const url = new URL(request.url);
+      if (url.pathname === basePath || url.pathname.startsWith(basePath + "/")) {
+        url.pathname = url.pathname.slice(basePath.length) || "/";
+        apiRequest = new Request(url.toString(), request);
+      }
+    }
+    const apiResponse = await handleApiRequest(apiRequest, env);
     if (apiResponse) return apiResponse;
-    const response = await env.ASSETS.fetch(request);
+    // Assets are exported at root paths; a subdirectory visitor's URL carries
+    // the base path, so the assets layer sees the stripped request.
+    const response = await env.ASSETS.fetch(apiRequest);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(new URL(apiRequest.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox

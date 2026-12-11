@@ -9,7 +9,7 @@
 import { errorResponse } from "./http.mjs";
 import { authGoogleStart, authGoogleCallback, authMe, authLogout } from "./routes/auth.mjs";
 import { payPlan, payCheckout, paySubscription, payWebhook, payPortal } from "./routes/pay.mjs";
-import { siteContact, siteEvents } from "./routes/site.mjs";
+import { siteContact, siteEvents, siteEventsStats } from "./routes/site.mjs";
 
 const API_PREFIX = "/api/";
 
@@ -19,8 +19,10 @@ const GET_ROUTES = {
   "/auth/google/callback": authGoogleCallback,
   "/auth/me": authMe,
   "/pay/plan": payPlan,
+  "/pay/checkout": payCheckout,
   "/pay/subscription": paySubscription,
   "/pay/portal": payPortal,
+  "/_site/events": siteEventsStats,
 };
 
 const POST_ROUTES = {

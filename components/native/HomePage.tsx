@@ -2,6 +2,7 @@ import { CopyProse } from "./Copy";
 import { SiteFooter, SiteNav } from "./SiteChrome";
 import { ImageCombiner } from "./ImageCombiner";
 import type { NativeRouteProps } from "./registry";
+import { uiStringsFor } from "../../lib/ui-strings";
 
 type CopySection = {
   id?: string;
@@ -26,7 +27,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
       <SiteNav config={config} />
       <main id="main">
         <div className="container">
-          <ImageCombiner />
+          <ImageCombiner strings={uiStringsFor(config.language)} />
           <div className="page-intro">
             <h1>{content.h1}</h1>
             <CopyProse text={content.heroText ?? ""} />

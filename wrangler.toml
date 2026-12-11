@@ -48,6 +48,14 @@ database_name = "imgcombiner-contact-preview"
 database_id = "7763bcd9-bbf9-4514-8d2c-88d254f11a4d"
 migrations_dir = "backend/migrations"
 
+# The owner asked for this site to live under a subdirectory of their own
+# domain (gongapps.cn/image-combiner/). These routes take only that subtree;
+# the apex, www and every path of the owner's hub site stay untouched.
+routes = [
+  { pattern = "gongapps.cn/image-combiner", zone_name = "gongapps.cn" },
+  { pattern = "gongapps.cn/image-combiner/*", zone_name = "gongapps.cn" }
+]
+
 [env.production]
 name = "shipsite-site-prj-013b4505-919-https-pimg-app"
 workers_dev = true
@@ -71,5 +79,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-013b4505-919-https-pimg-app.shipsite-preview.dev"
+# The owner asked for the site under gongapps.cn/image-combiner/; the build
+# derives its base path from this URL's path at build time.
+NEXT_PUBLIC_SITE_URL = "https://gongapps.cn/image-combiner"
 SHIPSITE_ENVIRONMENT = "production"

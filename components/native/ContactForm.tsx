@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { withBasePath } from "../../lib/base-path";
 
 // The contact form: the site's contact-form capability surface. The message
 // is trimmed in the browser and posted to the site's contact handler; every
@@ -36,7 +37,7 @@ export function ContactForm() {
     setSendState("working");
     setNote("Sending your message…");
     try {
-      const response = await fetch("/api/_site/contact", {
+      const response = await fetch(withBasePath("/api/_site/contact"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email: trimmedEmail, message: trimmedMessage }),

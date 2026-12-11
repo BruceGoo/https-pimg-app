@@ -52,6 +52,21 @@ export async function siteContact(request, env) {
   return jsonResponse({ ok: true, id });
 }
 
+// Beside the offer (owner ask): the real result count of the last 7 days,
+// summed from the result events' own image counts. No number is invented —
+// a missing store answers 503 and the page leaves the line out.
+export async function siteEventsStats(request, env) {
+  if (!env.DB) return errorResponse(503, "db_not_connected");
+  const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+  const row = await env.DB
+    .prepare(
+      "SELECT COALESCE(SUM(CAST(json_extract(props, '$.images') AS INTEGER)), 0) AS n FROM shipsite_events WHERE name = 'result' AND occurred_at > ?1"
+    )
+    .bind(since)
+    .first();
+  return jsonResponse({ ok: true, results7d: row ? row.n : 0 });
+}
+
 export async function siteEvents(request, env) {
   if (request.method !== "POST") return errorResponse(405, "method_not_allowed");
   if (!env.DB) return errorResponse(503, "db_not_connected");

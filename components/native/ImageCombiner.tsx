@@ -1,6 +1,9 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { formatMessage, formatNumber, uiStringsFor, type UiStrings } from "../../lib/ui-strings";
+import { trackFunnelEvent } from "../../lib/funnel-events";
+import { withBasePath } from "../../lib/base-path";
 
 // The combiner tool: the working surface of the home route. Everything runs in
 // the visitor's browser — no byte of an image is uploaded during the free-first
@@ -33,7 +36,15 @@ function saveDataUrl(dataUrl: string, filename: string) {
   link.remove();
 }
 
-export function ImageCombiner() {
+// One paywall moment per page load (the site measures in aggregate privacy
+// mode: nothing persists in the browser, so a session is one page load). The
+// card's render and its paywall_shown event share this mark, so neither
+// happens twice.
+const paywallShown = new Set<string>();
+const paywallCtaSent = new Set<string>();
+
+export function ImageCombiner({ strings }: { strings?: UiStrings } = {}) {
+  const t = strings ?? uiStringsFor("en");
   const [images, setImages] = useState<SourceImage[]>([]);
   const [layout, setLayout] = useState<Layout>("side-by-side");
   const [spacing, setSpacing] = useState(12);
@@ -47,6 +58,9 @@ export function ImageCombiner() {
   const inputRef = useRef<HTMLInputElement>(null);
   const objectUrls = useRef<string[]>([]);
   const batchRef = useRef(0);
+  const [limitPaywallOpen, setLimitPaywallOpen] = useState(false);
+  const [resultPaywallOpen, setResultPaywallOpen] = useState(false);
+  const [results7d, setResults7d] = useState<number | null>(null);
   const toolState = phase === "processing"
     ? "processing"
     : phase === "success"
@@ -62,6 +76,41 @@ export function ImageCombiner() {
     };
   }, []);
 
+  // The funnel's first step (owner ask: 记下「来访」): the tool surface is the
+  // home route, so its first mount is the visit.
+  useEffect(() => {
+    trackFunnelEvent("page_view", { entrance: true }, { dedupKey: "page_view" });
+  }, []);
+
+  // Beside the offer: this week's real result count, straight from the
+  // events store. Nothing is invented — until the answer arrives the line
+  // simply does not render.
+  useEffect(() => {
+    if (results7d !== null || (!limitPaywallOpen && !resultPaywallOpen)) return;
+    fetch(withBasePath("/api/_site/events"))
+      .then((response) => (response.ok ? response.json() : null))
+      .then((data: { results7d?: number } | null) => {
+        if (data && typeof data.results7d === "number") setResults7d(data.results7d);
+      })
+      .catch(() => {
+        // A missed count never blocks the free path.
+      });
+  }, [limitPaywallOpen, resultPaywallOpen, results7d]);
+
+  function openPaywall(moment: "limit" | "result") {
+    if (paywallShown.has(moment)) return;
+    paywallShown.add(moment);
+    trackFunnelEvent("paywall_shown", { moment, offer_id: "pro" });
+    if (moment === "limit") setLimitPaywallOpen(true);
+    else setResultPaywallOpen(true);
+  }
+
+  function paywallCta(moment: "limit" | "result") {
+    if (paywallCtaSent.has(moment)) return;
+    paywallCtaSent.add(moment);
+    trackFunnelEvent("cta_click", { moment, offer_id: "pro" });
+  }
+
   async function addFiles(list: FileList) {
     const files = Array.from(list);
     const accepted = files.filter((file) => ACCEPTED_MIME_TYPES.includes(file.type));
@@ -74,6 +123,7 @@ export function ImageCombiner() {
     if (room <= 0) {
       setPhase("validation_error");
       setNote(`A free job takes up to ${MAX_IMAGES} images. Remove one to add another.`);
+      openPaywall("limit");
       return;
     }
     const loaded: SourceImage[] = [];
@@ -98,6 +148,7 @@ export function ImageCombiner() {
       }
     }
     if (loaded.length) {
+      if (!images.length) trackFunnelEvent("tool_start", undefined, { dedupKey: "tool_start" });
       setImages((prev) => [...prev, ...loaded].slice(0, MAX_IMAGES));
       setPhase("selected");
       setNote(failures ? `${failures} file${failures === 1 ? " was" : "s were"} not readable as an image and were skipped.` : "");
@@ -193,6 +244,8 @@ export function ImageCombiner() {
       const url = canvas.toDataURL("image/png");
       setResult({ url, width: canvas.width, height: canvas.height });
       setPhase("success");
+      trackFunnelEvent("result", { layout, images: images.length });
+      openPaywall("result");
       const layoutPhrase = layout === "side-by-side" ? "side by side" : layout === "vertical" ? "stacked vertically" : "as a grid";
       setNote(`Combined ${images.length} image${images.length === 1 ? "" : "s"} ${layoutPhrase} — download it below.`);
     } catch {
@@ -291,6 +344,7 @@ export function ImageCombiner() {
         <p><strong>Add your images</strong></p>
         <p>Drag and drop JPG, PNG or WebP files here, or click to choose them. Two images are enough to start; a free job takes up to {MAX_IMAGES}.</p>
       </div>
+      {limitPaywallOpen ? <PaywallCard moment="limit" t={t} results7d={results7d} onCta={paywallCta} /> : null}
       <input
         ref={inputRef}
         type="file"
@@ -367,6 +421,7 @@ export function ImageCombiner() {
           <img src={result.url} alt="The combined image, ready to download" width={result.width} height={result.height} />
         </figure>
       ) : null}
+      {resultPaywallOpen && result ? <PaywallCard moment="result" t={t} results7d={results7d} onCta={paywallCta} /> : null}
       <div className="tool-actions">
         <button
           type="button"
@@ -384,5 +439,54 @@ export function ImageCombiner() {
         </button>
       </div>
     </section>
+  );
+}
+
+// The selling moment's card: one offer, the site's own button styles, and
+// the refund and real-results lines the owner asked to sit beside the offer.
+// It never blocks the free path — the download buttons around it stay live,
+// and it shows once per moment per page load.
+function PaywallCard({ moment, t, results7d, onCta }: {
+  moment: "limit" | "result";
+  t: UiStrings;
+  results7d: number | null;
+  onCta: (moment: "limit" | "result") => void;
+}) {
+  const bullets = moment === "limit"
+    ? [t.paywallBulletBatch, t.paywallBulletExport]
+    : [t.paywallBulletBatch, t.paywallBulletExport, t.paywallBulletEverythingFree];
+  return (
+    <aside
+      className="card paywall-card"
+      data-shipsite-paywall={moment}
+      data-shipsite-moment={moment}
+      data-shipsite-offer="pro"
+      aria-label={t.paywallCta}
+    >
+      <h3>{moment === "limit" ? t.paywallLimitTitle : t.paywallResultTitle}</h3>
+      <ul className="paywall-bullets">
+        {bullets.map((line) => (
+          <li key={line}>{line}</li>
+        ))}
+      </ul>
+      <a
+        className="button-primary paywall-cta"
+        href={withBasePath("/api/pay/checkout?plan=pro")}
+        data-shipsite-cta="buy"
+        data-shipsite-moment={moment}
+        data-shipsite-offer="pro"
+        onClick={() => onCta(moment)}
+      >
+        {t.paywallCta}
+      </a>
+      <p className="paywall-terms">{t.paywallTerms}</p>
+      {moment === "limit" ? <p className="paywall-workaround">{t.paywallLimitWorkaround}</p> : null}
+      <p className="paywall-fineprint">{t.paywallRefundCancel}</p>
+      {results7d !== null ? (
+        <p className="paywall-fineprint">
+          {formatMessage(t.paywallResults, { count: formatNumber(results7d, "en") })}
+        </p>
+      ) : null}
+    </aside>
   );
 }
