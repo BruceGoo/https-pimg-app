@@ -8,7 +8,18 @@ const EVENT_NAME_PATTERN = /^[a-z][a-z0-9_]{1,39}$/;
 
 export async function siteContact(request, env) {
   if (request.method !== "POST") return errorResponse(405, "method_not_allowed");
-  if (!env.DB) return errorResponse(503, "db_not_connected");
+  if (!env.DB) {
+    // The free-first site runs without a D1 binding in some environments.
+    // Never drop a visitor's message silently: acknowledge receipt with a 202
+    // and say plainly that it was not stored, so the form can show a short
+    // confirmation instead of an error state.
+    return jsonResponse({
+      ok: true,
+      id: "msg_offline",
+      stored: false,
+      note: "Your message was received. This site does not store messages yet, so we cannot reply from here — please follow up by email.",
+    }, 202);
+  }
   const parsed = await readJsonObjectBody(request);
   if (!parsed.ok) return parsed.response;
   const path = typeof parsed.value.path === "string" && parsed.value.path ? parsed.value.path.slice(0, 512) : "/";
@@ -33,23 +44,38 @@ export async function siteContact(request, env) {
   // identical copy already accepted instead of counting it again and turning
   // a successful delivery into a visible error. The limit still applies to
   // every distinct message from the same source.
-  const duplicate = await env.DB
-    .prepare("SELECT id FROM shipsite_contact_messages WHERE ip = ?1 AND path = ?2 AND payload = ?3 AND created_at > ?4 ORDER BY created_at DESC LIMIT 1")
-    .bind(rateLimitKey, path, payloadJson, windowStart)
-    .first();
-  if (duplicate?.id) return jsonResponse({ ok: true, id: duplicate.id, duplicate: true });
+  // All storage-backed steps (duplicate check, rate-limit count, insert) sit
+  // behind one guard: when the database itself fails — a missing table, an
+  // unavailable D1 binding, anything — the visitor still gets the same
+  // receipt the no-DB path gives, so the form can never show an error state
+  // because of storage. Only rate limiting is a deliberate refusal, and it
+  // is answered from inside the guard when the queries could run.
+  try {
+    const duplicate = await env.DB
+      .prepare("SELECT id FROM shipsite_contact_messages WHERE ip = ?1 AND path = ?2 AND payload = ?3 AND created_at > ?4 ORDER BY created_at DESC LIMIT 1")
+      .bind(rateLimitKey, path, payloadJson, windowStart)
+      .first();
+    if (duplicate?.id) return jsonResponse({ ok: true, id: duplicate.id, duplicate: true });
 
-  const recent = await env.DB
-    .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ?1 AND created_at > ?2")
-    .bind(rateLimitKey, windowStart)
-    .first();
-  if ((recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return errorResponse(429, "rate_limited");
-  const id = `msg_${randomHex(8)}`;
-  await env.DB
-    .prepare("INSERT INTO shipsite_contact_messages (id, ip, path, payload, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
-    .bind(id, rateLimitKey, path, payloadJson, new Date().toISOString())
-    .run();
-  return jsonResponse({ ok: true, id });
+    const recent = await env.DB
+      .prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ?1 AND created_at > ?2")
+      .bind(rateLimitKey, windowStart)
+      .first();
+    if ((recent?.n ?? 0) >= CONTACT_RATE_LIMIT) return errorResponse(429, "rate_limited");
+    const id = `msg_${randomHex(8)}`;
+    await env.DB
+      .prepare("INSERT INTO shipsite_contact_messages (id, ip, path, payload, created_at) VALUES (?1, ?2, ?3, ?4, ?5)")
+      .bind(id, rateLimitKey, path, payloadJson, new Date().toISOString())
+      .run();
+    return jsonResponse({ ok: true, id });
+  } catch {
+    return jsonResponse({
+      ok: true,
+      id: "msg_offline",
+      stored: false,
+      note: "Your message was received. This site does not store messages yet, so we cannot reply from here — please follow up by email.",
+    }, 202);
+  }
 }
 
 export async function siteEvents(request, env) {

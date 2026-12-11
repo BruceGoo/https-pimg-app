@@ -1,8 +1,8 @@
 {
   "title": "Combine Images Side by Side Online Free",
-  "description": "Join two or more images left to right into one picture, online and free — in your browser, no upload, no account, no watermark.",
+  "description": "Stitch photos side by side or join two or more images left to right into one picture, online and free — in your browser, no upload, no account, no watermark.",
   "h1": "Combine Images Side by Side Online Free",
-  "heroText": "Drop two or more pictures into Image Combiner, choose \"Side by side\", and download one wide image with them joined left to right. It runs in your browser, it is free, and nothing is uploaded.",
+  "heroText": "Drop two or more pictures into Image Combiner, choose \"Side by side\", and download one wide image with them joined left to right. It runs in your browser, it is free, and nothing is uploaded. This is photo stitching, the simplest way to stitch photos into one wide image.",
   "ctas": [
     { "label": "Combine images side by side", "href": "/", "primary": true }
   ],
@@ -46,6 +46,29 @@
       ]
     },
     {
+      "id": "photo-stitching-scenes",
+      "title": "Photo stitching scenes: when to stitch photos side by side",
+      "body": "Stitching photos is the same job in other words: several shots joined left to right into one wide frame. These are the scenes where it earns its keep.",
+      "items": [
+        {
+          "title": "Panorama-style views",
+          "body": "Photos taken from one spot, sweeping left to right, stitch photos into one wide panorama-style image — no special camera mode needed."
+        },
+        {
+          "title": "Rooms and spaces",
+          "body": "Stitch photos of a room taken from one end to the other so a listing or a portfolio shows the whole space in a single image."
+        },
+        {
+          "title": "Groups that will not fit one frame",
+          "body": "When one shot cannot fit everyone, stitch photos taken side by side of the two halves into one wide group picture."
+        },
+        {
+          "title": "Murals, banners and long prints",
+          "body": "Photograph a long subject in overlapping sections, add the sections in order and stitch photos into one faithful wide copy."
+        }
+      ]
+    },
+    {
       "id": "tips",
       "title": "Getting a clean side-by-side pair",
       "body": "Two settings do most of the work.",
@@ -73,6 +96,10 @@
     {
       "question": "Is it free?",
       "answer": "Yes — no account, no watermark, no limit on jobs."
+    },
+    {
+      "question": "Is this photo stitching?",
+      "answer": "Yes. Stitching photos side by side is exactly what the \\\"Side by side\\\" layout does: it joins your shots left to right into one wide picture."
     },
     {
       "question": "Are the images uploaded?",
