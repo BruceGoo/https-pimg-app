@@ -265,6 +265,7 @@ export function ImageCombiner() {
 
   return (
     <section
+      id="tool"
       className="card tool-card"
       aria-label="Combine images"
       data-capability="png-export"
