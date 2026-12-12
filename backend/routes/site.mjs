@@ -102,3 +102,28 @@ export async function siteEvents(request, env) {
     .run();
   return jsonResponse({ ok: true, id }, 202);
 }
+
+// GET /api/_site/stats — the site's real measurement numbers: event counts by
+// name over the last 7 days plus the all-time total. The trust line beside the
+// pricing offer reads the real result count from here (owner ask: show the
+// real number, never an invented one), and the conversion check reads the
+// funnel steps the same way.
+export async function siteStats(request, env) {
+  if (request.method !== "GET") return errorResponse(405, "method_not_allowed");
+  if (!env.DB) return errorResponse(503, "db_not_connected");
+  try {
+    const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
+    const { results } = await env.DB
+      .prepare("SELECT name, COUNT(*) AS n FROM shipsite_events WHERE occurred_at > ?1 GROUP BY name")
+      .bind(since)
+      .all();
+    const counts = {};
+    for (const row of results ?? []) counts[row.name] = row.n;
+    const total = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_events").first();
+    return jsonResponse({ ok: true, window_days: 7, counts, total_events: total?.n ?? 0 });
+  } catch {
+    // Storage trouble must not take the trust line down: answer with an honest
+    // empty window and let the caller decide what to show.
+    return jsonResponse({ ok: false, window_days: 7, counts: {}, total_events: 0 }, 200);
+  }
+}

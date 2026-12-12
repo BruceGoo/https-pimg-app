@@ -112,18 +112,90 @@ export function cacheControlFor(pathname, status) {
   return (status === 200 || status === 304) && (pathname.startsWith("/_next/static/") || pathname.startsWith("/__shipsite/static/")) ? "public, max-age=31536000, immutable" : null;
 }
 
+// Subdirectory deploys. The owner serves the site under a path on their own
+// domain (gongapps.cn/image-combiner, owner request 2026-12-11):
+// NEXT_PUBLIC_SITE_URL carries that path, the build prefixes every emitted
+// URL with it, and the Worker strips that prefix off before /api routing, the
+// cached-asset check, the CSP route key and the asset layer (which answers
+// from the export root, where the files actually sit).
+export function basePathFor(env) {
+  const configured = String(env.NEXT_PUBLIC_SITE_URL ?? "").trim();
+  if (!configured) return "";
+  try {
+    const path = new URL(configured).pathname.replace(/\/+$/, "");
+    return path.startsWith("/") ? path : "";
+  } catch {
+    return "";
+  }
+}
+
+// The request path without the deploy prefix (unchanged when there is none).
+export function stripBasePath(pathname, base) {
+  if (!base) return pathname;
+  if (pathname === base) return "/";
+  return pathname.startsWith(`${base}/`) ? pathname.slice(base.length) : pathname;
+}
+
+// A production worker keeps its workers.dev address, which sits outside the
+// site's published address once the owner's domain serves it; it sends the
+// visitor on instead of serving a second, conflicting copy. The preview never
+// redirects. The site is published under the URL's own path, so the request
+// path maps onto it.
+export function siteHostRedirectFor(requestUrl, env, base) {
+  if (String(env.SHIPSITE_ENVIRONMENT ?? "").toLowerCase() !== "production") return null;
+  let site;
+  try { site = new URL(String(env.NEXT_PUBLIC_SITE_URL ?? "").trim()); } catch { return null; }
+  let url;
+  try { url = new URL(requestUrl); } catch { return null; }
+  if (!url.hostname.toLowerCase().endsWith(".workers.dev") || site.origin === url.origin) return null;
+  const path = stripBasePath(url.pathname, base);
+  const siteBase = site.pathname.replace(/\/+$/, "");
+  return `${site.origin}${siteBase}${path === "/" ? "/" : path}${url.search}${url.hash}`;
+}
+
 export default {
   async fetch(request, env) {
+    const base = basePathFor(env);
+    const siteRedirect = siteHostRedirectFor(request.url, env, base);
+    if (siteRedirect) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: siteRedirect, "Cache-Control": "public, max-age=3600" } });
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     // The site's own API surface (backend/api.mjs) answers every /api request
     // before the asset layer sees it, so a declared route can never fall
-    // through to the 404 page and API paths are never slash-redirected.
-    const apiResponse = await handleApiRequest(request, env);
+    // through to the 404 page and API paths are never slash-redirected. A
+    // subdirectory deploy strips the site's path prefix off /api requests
+    // first: the browser sends them under the prefix (only that path reaches
+    // this worker), while the API surface does not know it.
+    let apiRequest = request;
+    if (base) {
+      const requestUrl = new URL(request.url);
+      const stripped = stripBasePath(requestUrl.pathname, base);
+      if (stripped !== requestUrl.pathname) {
+        apiRequest = new Request(`${requestUrl.origin}${stripped}${requestUrl.search}`, request);
+      }
+    }
+    const apiResponse = await handleApiRequest(apiRequest, env);
     if (apiResponse) return apiResponse;
-    const response = await env.ASSETS.fetch(request);
+    // The build emits pages and files at the export root (Next's basePath
+    // prefixes URLs, not the output layout), so the asset layer is asked for
+    // the request path without the prefix. A bare /image-combiner (no slash)
+    // goes on to the canonical slash form like any other page path.
+    const requestPathname = new URL(request.url).pathname;
+    const assetPath = stripBasePath(requestPathname, base);
+    if (base && assetPath === "/" && requestPathname !== `${base}/`) {
+      const redirectUrl = new URL(request.url);
+      redirectUrl.pathname = `${base}/`;
+      return new Response(null, {
+        status: permanentRedirectStatus(307),
+        headers: { Location: redirectUrl.toString(), "Cache-Control": "public, max-age=3600" },
+      });
+    }
+    const assetRequest = assetPath !== requestPathname
+      ? new Request(`${new URL(request.url).origin}${assetPath}${new URL(request.url).search}`, request)
+      : request;
+    const response = await env.ASSETS.fetch(assetRequest);
     const headers = new Headers(response.headers);
-    const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
+    const cacheControl = cacheControlFor(stripBasePath(new URL(request.url).pathname, base), response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);
     // The assets layer answers a miss (404) with no Content-Type header at
     // all. Paired with the nosniff header this worker always sets, firefox
@@ -147,7 +219,7 @@ export default {
       const manifest = await loadCspManifest(env, request.url);
       // Unknown paths serve the exported 404 page, so its hashes are the
       // right ones for every 404 response regardless of the requested path.
-      const routeKey = response.status === 404 ? "/404" : cspRouteKey(new URL(request.url).pathname);
+      const routeKey = response.status === 404 ? "/404" : cspRouteKey(stripBasePath(new URL(request.url).pathname, base));
       const hashes = manifest?.routes?.[routeKey];
       if (Array.isArray(hashes)) {
         const hosts = Array.isArray(manifest.hosts) ? manifest.hosts : [];

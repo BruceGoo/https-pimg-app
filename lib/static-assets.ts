@@ -1,4 +1,5 @@
 import rawManifest from "./static-assets.json";
+import { withBasePath } from "./base-path";
 
 // The site's recipe (components/native/recipe-styles.ts), served as a cached
 // file instead of inline text. scripts/emit-static-assets.mjs writes it
@@ -29,5 +30,9 @@ export function staticAssetHash(text: string): string {
 export function staticAssetHref(text: string | null | undefined): string | null {
   if (!text) return null;
   const href = manifest[staticAssetHash(text)];
-  return typeof href === "string" && href.startsWith("/__shipsite/static/") ? href : null;
+  if (typeof href !== "string" || !href.startsWith("/__shipsite/static/")) return null;
+  // The site deploys under a subdirectory when NEXT_PUBLIC_SITE_URL carries
+  // one; every other emitted href follows the same prefix, and the Worker
+  // strips it back off before the asset layer answers.
+  return withBasePath(href);
 }
