@@ -14,9 +14,9 @@ import type { NativeRouteProps } from "./registry";
 // stacked / grid layouts, PNG, JPG and PDF exports, nothing uploaded.
 function LayoutGuideFigure() {
   const layouts = [
-    { name: "Side by side", className: "layout-mini-side", cells: 2 },
-    { name: "Stacked vertically", className: "layout-mini-stacked", cells: 2 },
-    { name: "Grid", className: "layout-mini-grid", cells: 4 },
+    { name: "Side by side", className: "layout-mini-side", cells: ["Image 1", "Image 2"] },
+    { name: "Stacked vertically", className: "layout-mini-stacked", cells: ["Image 1", "Image 2"] },
+    { name: "Grid", className: "layout-mini-grid", cells: ["Image 1", "Image 2", "Image 3", "Image 4"] },
   ];
 
   return (
@@ -29,14 +29,35 @@ function LayoutGuideFigure() {
               role="img"
               aria-label={`${layout.name} layout`}
             >
-              {Array.from({ length: layout.cells }, (_, index) => (
-                <span key={index} aria-hidden="true" />
+              {layout.cells.map((label, index) => (
+                <span key={index} aria-hidden="true">{label}</span>
               ))}
             </div>
             <span className="layout-demo-label">{layout.name}</span>
           </div>
         ))}
       </div>
+    </figure>
+  );
+}
+
+function StitchGuideFigure() {
+  return (
+    <figure className="order-figure">
+      <div
+        className="stitch-diagram"
+        role="img"
+        aria-label="Diagram of side-by-side combining: photos shot from the front, the side and the back joined left to right into one wide image"
+      >
+        <div className="stitch-shots" aria-hidden="true">
+          <span className="stitch-shot">Front</span>
+          <span className="stitch-shot">Side</span>
+          <span className="stitch-shot">Back</span>
+        </div>
+        <span className="stitch-arrow" aria-hidden="true">↓</span>
+        <span className="stitch-result" aria-hidden="true">One wide image</span>
+      </div>
+      <figcaption>Each shot keeps its own height; a gap and a background colour make the join read as deliberate.</figcaption>
     </figure>
   );
 }
@@ -145,6 +166,7 @@ function renderSection(section: PageSection, config: NativeRouteProps["config"])
         </div>
       ) : null}
       {section.id === "choosing-a-layout" ? <LayoutGuideFigure /> : null}
+      {section.id === "photo-stitching-scenes" ? <StitchGuideFigure /> : null}
       {section.id === "image-order" ? <OrderGuideFigure /> : null}
       {section.id === "widths-and-orientation" ? <WidthsGuideFigure /> : null}
       {section.image ? (
