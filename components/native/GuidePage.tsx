@@ -62,7 +62,7 @@ function OrderGuideFigure() {
           </div>
         ))}
       </div>
-      <figcaption>Added order becomes top-to-bottom order.</figcaption>
+      <figcaption>The same first-to-last rule holds whether you combine two, three or four images.</figcaption>
     </figure>
   );
 }
@@ -77,9 +77,9 @@ function WidthsGuideFigure() {
             role="img"
             aria-label="Three stacked images of the same width, giving a straight edge on both sides"
           >
-            <span className="widths-bar widths-bar-a" aria-hidden="true" />
-            <span className="widths-bar widths-bar-b" aria-hidden="true" />
-            <span className="widths-bar widths-bar-c" aria-hidden="true" />
+            <span className="widths-bar widths-bar-a">100%</span>
+            <span className="widths-bar widths-bar-b">100%</span>
+            <span className="widths-bar widths-bar-c">100%</span>
           </div>
           <span className="layout-demo-label">Matched widths — a straight stack</span>
         </div>
@@ -89,9 +89,9 @@ function WidthsGuideFigure() {
             role="img"
             aria-label="Three stacked images of different widths, giving an uneven edge"
           >
-            <span className="widths-bar widths-bar-a" aria-hidden="true" />
-            <span className="widths-bar widths-bar-d" aria-hidden="true" />
-            <span className="widths-bar widths-bar-e" aria-hidden="true" />
+            <span className="widths-bar widths-bar-a">100%</span>
+            <span className="widths-bar widths-bar-d">64%</span>
+            <span className="widths-bar widths-bar-e">82%</span>
           </div>
           <span className="layout-demo-label">Mixed widths — an uneven edge</span>
         </div>
