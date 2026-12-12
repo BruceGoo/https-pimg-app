@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { funnel } from "../../lib/funnel-events";
 
 // The combiner tool: the working surface of the home route. Everything runs in
 // the visitor's browser — no byte of an image is uploaded during the free-first
@@ -126,6 +127,7 @@ export function ImageCombiner() {
       setNote("Add an image to combine — drop it in above, then press Combine.");
       return;
     }
+    funnel.taskStart({ layout, images: images.length });
     setPhase("processing");
     setNote("Combining your images…");
     try {
@@ -193,9 +195,11 @@ export function ImageCombiner() {
       const url = canvas.toDataURL("image/png");
       setResult({ url, width: canvas.width, height: canvas.height });
       setPhase("success");
+      funnel.taskComplete({ layout, images: images.length });
       const layoutPhrase = layout === "side-by-side" ? "side by side" : layout === "vertical" ? "stacked vertically" : "as a grid";
       setNote(`Combined ${images.length} image${images.length === 1 ? "" : "s"} ${layoutPhrase} — download it below.`);
     } catch {
+      funnel.taskError({ layout, images: images.length });
       setPhase("runtime_error");
       setNote("This job could not finish on this device, usually because the images are too large for its memory. Try fewer or smaller images.");
     }
@@ -204,6 +208,7 @@ export function ImageCombiner() {
   function download() {
     if (!result) return;
     saveDataUrl(result.url, "combined-image.png");
+    funnel.exportResult("png");
   }
 
   async function downloadJpg() {
@@ -219,6 +224,7 @@ export function ImageCombiner() {
       ctx.fillRect(0, 0, canvas.width, canvas.height);
       ctx.drawImage(image, 0, 0);
       saveDataUrl(canvas.toDataURL("image/jpeg", 0.92), "combined-image.jpg");
+      funnel.exportResult("jpg");
     } catch {
       setNote("The JPG could not be made on this device — download the PNG instead.");
     }
@@ -239,6 +245,7 @@ export function ImageCombiner() {
       });
       pdf.addImage(result.url, "PNG", 0, 0, result.width * scale, result.height * scale);
       pdf.save("combined-image.pdf");
+      funnel.exportResult("pdf");
       setNote("PDF saved.");
     } catch {
       setNote("The PDF could not be made on this device — download the PNG instead.");

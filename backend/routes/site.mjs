@@ -10,14 +10,14 @@ export async function siteContact(request, env) {
   if (request.method !== "POST") return errorResponse(405, "method_not_allowed");
   if (!env.DB) {
     // The free-first site runs without a D1 binding in some environments.
-    // Never drop a visitor's message silently: acknowledge receipt with a 202
-    // and say plainly that it was not stored, so the form can show a short
-    // confirmation instead of an error state.
+    // Never drop a visitor's message silently and never claim more than
+    // happened: acknowledge receipt with a 202 and say plainly that nothing
+    // was stored, so no one can read or answer it from here.
     return jsonResponse({
       ok: true,
       id: "msg_offline",
       stored: false,
-      note: "Your message was received. This site does not store messages yet, so we cannot reply from here — please follow up by email.",
+      note: "Your message reached the site's server, but this site is not storing messages yet, so no one can read or reply to it from here. Please try again later.",
     }, 202);
   }
   const parsed = await readJsonObjectBody(request);
@@ -73,14 +73,19 @@ export async function siteContact(request, env) {
       ok: true,
       id: "msg_offline",
       stored: false,
-      note: "Your message was received. This site does not store messages yet, so we cannot reply from here — please follow up by email.",
+      note: "Your message reached the site's server, but it could not be stored just now, so no one can read or reply to it from here. Please try again later.",
     }, 202);
   }
 }
 
 export async function siteEvents(request, env) {
   if (request.method !== "POST") return errorResponse(405, "method_not_allowed");
-  if (!env.DB) return errorResponse(503, "db_not_connected");
+  if (!env.DB) {
+    // Best-effort reporting: an environment without a D1 binding still answers
+    // an honest non-error receipt, so nothing on the page can depend on the
+    // event route and no probe ever sees a 5xx from instrumentation.
+    return jsonResponse({ ok: false, stored: false, note: "events_not_stored" }, 202);
+  }
   const parsed = await readJsonObjectBody(request);
   if (!parsed.ok) return parsed.response;
   const name = parsed.value.name;
@@ -110,7 +115,11 @@ export async function siteEvents(request, env) {
 // funnel steps the same way.
 export async function siteStats(request, env) {
   if (request.method !== "GET") return errorResponse(405, "method_not_allowed");
-  if (!env.DB) return errorResponse(503, "db_not_connected");
+  if (!env.DB) {
+    // Storage trouble must not take the trust line down: answer with an honest
+    // empty window and let the caller decide what to show.
+    return jsonResponse({ ok: false, window_days: 7, counts: {}, total_events: 0 }, 200);
+  }
   try {
     const since = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000).toISOString();
     const { results } = await env.DB
