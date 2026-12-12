@@ -40,6 +40,66 @@ function LayoutGuideFigure() {
   );
 }
 
+function OrderGuideFigure() {
+  const rows = [
+    { badge: "1", cell: "First image you add", pos: "Top of the stack" },
+    { badge: "2", cell: "Second image", pos: "Middle" },
+    { badge: "3", cell: "Last image you add", pos: "Bottom of the stack" },
+  ];
+  return (
+    <figure className="order-figure">
+      <div
+        className="order-stack"
+        role="img"
+        aria-label="Diagram of the stacking order: the first image added sits at the top of the combined picture, the last at the bottom"
+      >
+        {rows.map((row) => (
+          <div className="order-row" key={row.badge}>
+            <span className="order-badge" aria-hidden="true">{row.badge}</span>
+            <span className="order-cell">{row.cell}</span>
+            <span className="order-pos">{row.pos}</span>
+          </div>
+        ))}
+      </div>
+      <figcaption>Added order becomes top-to-bottom order.</figcaption>
+    </figure>
+  );
+}
+
+function WidthsGuideFigure() {
+  return (
+    <figure className="layout-figure">
+      <div className="layout-figure-grid-2">
+        <div className="layout-demo">
+          <div
+            className="widths-stack"
+            role="img"
+            aria-label="Three stacked images of the same width, giving a straight edge on both sides"
+          >
+            <span className="widths-bar widths-bar-a" aria-hidden="true" />
+            <span className="widths-bar widths-bar-b" aria-hidden="true" />
+            <span className="widths-bar widths-bar-c" aria-hidden="true" />
+          </div>
+          <span className="layout-demo-label">Matched widths — a straight stack</span>
+        </div>
+        <div className="layout-demo">
+          <div
+            className="widths-stack"
+            role="img"
+            aria-label="Three stacked images of different widths, giving an uneven edge"
+          >
+            <span className="widths-bar widths-bar-a" aria-hidden="true" />
+            <span className="widths-bar widths-bar-d" aria-hidden="true" />
+            <span className="widths-bar widths-bar-e" aria-hidden="true" />
+          </div>
+          <span className="layout-demo-label">Mixed widths — an uneven edge</span>
+        </div>
+      </div>
+      <figcaption>Crop to one width for a straight edge, or add a gap so each image reads on its own.</figcaption>
+    </figure>
+  );
+}
+
 function renderSection(section: PageSection, config: NativeRouteProps["config"]) {
   return (
     <section key={section.id} id={section.id} aria-labelledby={`${section.id}-title`}>
@@ -84,6 +144,8 @@ function renderSection(section: PageSection, config: NativeRouteProps["config"])
         </div>
       ) : null}
       {section.id === "choosing-a-layout" ? <LayoutGuideFigure /> : null}
+      {section.id === "image-order" ? <OrderGuideFigure /> : null}
+      {section.id === "widths-and-orientation" ? <WidthsGuideFigure /> : null}
       {section.image ? (
         <figure className="figure-frame">
           <img src={section.image.src} alt={section.image.alt} loading="lazy" decoding="async" />
