@@ -1,6 +1,7 @@
 import { CopyProse } from "./Copy";
 import { SiteFooter, SiteNav } from "./SiteChrome";
 import { ContactForm } from "./ContactForm";
+import { withBasePath } from "../../lib/base-path";
 import type { NativeRouteProps } from "./registry";
 
 type CopySection = {
@@ -42,7 +43,7 @@ export function ContactPage({ content, config }: NativeRouteProps) {
               </div>
               <figure className="figure-frame">
                 <img
-                  src="/images/writing-note-desk.png"
+                  src={withBasePath("/images/writing-note-desk.png")}
                   alt="A hand writing a note at a desk"
                   loading="lazy"
                   decoding="async"

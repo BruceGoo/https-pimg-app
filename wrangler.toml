@@ -51,6 +51,14 @@ migrations_dir = "backend/migrations"
 [env.production]
 name = "shipsite-site-prj-013b4505-919-https-pimg-app"
 workers_dev = true
+# The owner deploys the site under a subdirectory of their own domain
+# (gongapps.cn/image-combiner, owner request 2026-12-11); these patterns carry
+# only the site's own path — never the apex or www, which serve the owner's
+# existing hub. The production deploy attaches them.
+routes = [
+  { pattern = "gongapps.cn/image-combiner", zone_name = "gongapps.cn" },
+  { pattern = "gongapps.cn/image-combiner/*", zone_name = "gongapps.cn" },
+]
 
 [[env.production.d1_databases]]
 binding = "DB"
@@ -61,6 +69,12 @@ migrations_dir = "backend/migrations"
 [env.production.assets]
 directory = "dist"
 binding = "ASSETS"
+# The Worker runs before the asset layer here too, exactly as on the preview:
+# it strips the subdirectory prefix (gongapps.cn/image-combiner/...) off every
+# request, and the asset layer answers from the export root. Without
+# run_worker_first the asset layer answers first, finds no file under the
+# prefixed path and redirects, so every page 301s to itself (measured on
+# wrangler dev --env production --local, 2026-12-11).
 run_worker_first = true
 not_found_handling = "404-page"
 
@@ -71,5 +85,5 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-013b4505-919-https-pimg-app.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://gongapps.cn/image-combiner"
 SHIPSITE_ENVIRONMENT = "production"

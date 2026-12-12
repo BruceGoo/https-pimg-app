@@ -244,6 +244,20 @@ export function absoluteSiteUrl(path: string): string {
   } catch {
     if (!pathname.startsWith("/")) pathname = `/${pathname}`;
   }
+  // The site's address carries its deploy subdirectory when there is one
+  // (gongapps.cn/image-combiner, owner request): canonicals, sitemap entries,
+  // hreflang targets and og:image URLs must include it, so the configured URL
+  // is used as the whole base, not just its origin.
+  const configured = process.env.NEXT_PUBLIC_SITE_URL?.trim();
+  if (configured) {
+    try {
+      const site = new URL(configured);
+      const base = `${site.origin}${site.pathname.replace(/\/+$/, "")}`;
+      return `${base}${pathname}`;
+    } catch {
+      // Fall through to the contract-domain origin when the override is invalid.
+    }
+  }
   return new URL(pathname, `${siteOrigin()}/`).toString();
 }
 

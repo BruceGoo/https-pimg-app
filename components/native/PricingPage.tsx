@@ -1,11 +1,14 @@
 import { CopyProse } from "./Copy";
 import { SiteFooter, SiteNav } from "./SiteChrome";
 import type { NativeRouteProps } from "./registry";
+import { withBasePath } from "../../lib/base-path";
+import { WeeklyResults } from "./WeeklyResults";
 
 type PricingSection = {
   id?: string;
   title?: string;
   body?: string;
+  note?: string;
   items?: Array<{ title?: string; body?: string }>;
   table?: {
     caption?: string;
@@ -29,7 +32,8 @@ export function PricingPage({ content, config }: NativeRouteProps) {
   // "coming_soon" (nothing is for sale), never picked here, and never rendered
   // as a buy control anywhere on the page.
   const freeCta = ((content as { ctas?: CopyCta[] }).ctas ?? []).find(
-    (cta) => (cta.action === undefined || cta.action === "link") && cta.href,
+    (cta): cta is CopyCta & { href: string } =>
+      (cta.action === undefined || cta.action === "link") && Boolean(cta.href),
   );
   const columns = compare?.table?.columns ?? [];
   const rows = compare?.table?.rows ?? [];
@@ -44,7 +48,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
             <CopyProse text={content.heroText ?? ""} />
             {freeCta ? (
               <p>
-                <a className="button-secondary" href={freeCta.href}>{freeCta.label}</a>
+                <a className="button-secondary" href={withBasePath(freeCta.href)}>{freeCta.label}</a>
               </p>
             ) : null}
           </header>
@@ -62,12 +66,16 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                       {isPro ? (
                         <p className="coming-soon">Coming soon</p>
                       ) : freeCta ? (
-                        <a className="button-secondary" href={freeCta.href}>{freeCta.label}</a>
+                        <a className="button-secondary" href={withBasePath(freeCta.href)}>{freeCta.label}</a>
                       ) : null}
                     </div>
                   );
                 })}
               </div>
+              {/* Refund and cancellation beside the offer, and the real
+                  results this week beside it — both from the owner's ask. */}
+              {plans.note ? <div className="plan-note"><CopyProse text={plans.note} /></div> : null}
+              <WeeklyResults />
             </section>
           ) : null}
           {compare ? (
@@ -115,7 +123,7 @@ export function PricingPage({ content, config }: NativeRouteProps) {
                 <CopyProse text={trust.body ?? ""} />
                 <figure className="figure-frame">
                   <img
-                    src="/images/photos-and-laptop-desk.png"
+                    src={withBasePath("/images/photos-and-laptop-desk.png")}
                     alt="Printed photos and an open laptop on a work desk"
                     loading="lazy"
                     decoding="async"

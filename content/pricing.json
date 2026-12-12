@@ -44,7 +44,8 @@
           "title": "Pro yearly",
           "body": "The same Pro limits, billed yearly: $24.90 for 12 months, saving 17% against paying monthly."
         }
-      ]
+      ],
+      "note": "Nothing to cancel today: Pro is not on sale yet and the free tool needs no account or card. When Pro launches you can cancel any time — billing stops at the end of the period you have paid for, and mistaken or duplicate charges are refunded. Questions go through the contact page and get a direct answer."
     },
     {
       "id": "compare",
@@ -91,7 +92,7 @@
     {
       "id": "trust",
       "title": "Trust",
-      "body": "Secure checkout through Stripe. Cancel anytime."
+      "body": "No payment is taken today: the core tool is free and runs entirely in your browser, so nothing you do here is ever charged. When Pro launches, checkout runs through Stripe with cancel-any-time billing and a refund for any mistaken or duplicate charge."
     }
   ],
   "faq": [

@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { withBasePath } from "../../lib/base-path";
 
 // The site's one copy renderer. Frozen copy from content/ may carry
 // [label](/path/) markdown links; printed as a bare JSX expression those
@@ -15,7 +16,7 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     const href = match[2];
     const external = /^https?:\/\//i.test(href);
     nodes.push(
-      <a key={`${keyPrefix}-${match.index}`} href={href} {...(external ? { rel: "noopener noreferrer" } : {})}>
+      <a key={`${keyPrefix}-${match.index}`} href={withBasePath(href)} {...(external ? { rel: "noopener noreferrer" } : {})}>
         {match[1]}
       </a>,
     );

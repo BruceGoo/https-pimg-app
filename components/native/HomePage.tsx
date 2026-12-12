@@ -1,6 +1,7 @@
 import { CopyProse } from "./Copy";
 import { SiteFooter, SiteNav } from "./SiteChrome";
 import { ImageCombiner } from "./ImageCombiner";
+import { withBasePath } from "../../lib/base-path";
 import type { NativeRouteProps } from "./registry";
 
 type CopySection = {
@@ -32,7 +33,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
             <CopyProse text={content.heroText ?? ""} />
             <figure className="figure-frame hero-figure">
               <img
-                src="/images/prints-on-the-bench.png"
+                src={withBasePath("/images/prints-on-the-bench.png")}
                 alt="Printed photographs laid out edge to edge on a dark table"
                 loading="lazy"
                 decoding="async"
@@ -70,7 +71,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
               <div className="gallery">
                 <figure className="figure-frame">
                   <img
-                    src="/images/sorting-photo-prints.png"
+                    src={withBasePath("/images/sorting-photo-prints.png")}
                     alt="Hands sorting printed photographs on a desk"
                     loading="lazy"
                     decoding="async"
@@ -78,7 +79,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 </figure>
                 <figure className="figure-frame">
                   <img
-                    src="/images/photo-prints-stack.png"
+                    src={withBasePath("/images/photo-prints-stack.png")}
                     alt="A small stack of printed photo prints"
                     loading="lazy"
                     decoding="async"
@@ -86,7 +87,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
                 </figure>
                 <figure className="figure-frame">
                   <img
-                    src="/images/pinned-photo-wall.png"
+                    src={withBasePath("/images/pinned-photo-wall.png")}
                     alt="Photo prints pinned to a wall in a grid"
                     loading="lazy"
                     decoding="async"

@@ -1,6 +1,7 @@
 import { CopyProse } from "./Copy";
 import { SiteFooter, SiteNav } from "./SiteChrome";
 import { resolveHref } from "../../lib/content";
+import { withBasePath } from "../../lib/base-path";
 import type { PageSection } from "../../lib/content";
 import type { NativeRouteProps } from "./registry";
 
@@ -157,7 +158,7 @@ function renderSection(section: PageSection, config: NativeRouteProps["config"])
             <a
               key={cta.label}
               className={cta.primary ? "button-primary" : "button-secondary"}
-              href={resolveHref(cta.href, config.routes)}
+              href={withBasePath(resolveHref(cta.href, config.routes))}
             >
               {cta.label}
             </a>
@@ -182,7 +183,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
           {primaryCtas.length ? (
             <p className="cta-row">
               {primaryCtas.map((cta) => (
-                <a key={cta.label} className="button-primary" href={resolveHref(cta.href, config.routes)}>
+                <a key={cta.label} className="button-primary" href={withBasePath(resolveHref(cta.href, config.routes))}>
                   {cta.label}
                 </a>
               ))}
@@ -207,7 +208,7 @@ export function GuidePage({ content, config }: NativeRouteProps) {
               file — free, and never a byte leaves your browser.
             </p>
             <p className="cta-row">
-              <a className="button-primary" href="/">Open Image Combiner</a>
+              <a className="button-primary" href={withBasePath("/")}>Open Image Combiner</a>
             </p>
           </section>
         </div>
