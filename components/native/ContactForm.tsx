@@ -2,12 +2,13 @@
 
 import { useState } from "react";
 import type { FormEvent } from "react";
+import { withBasePath } from "../../lib/base-path";
 
 // The contact form: the site's contact-form capability surface. The message
 // is trimmed in the browser and posted to the site's contact handler; every
-// state (idle, working, success, error, empty-field validation) is announced
+// state (idle, working, success, retry, error, empty-field validation) is announced
 // on the status line the entry-point checks read.
-type SendState = "idle" | "working" | "success" | "error";
+type SendState = "idle" | "working" | "success" | "retry" | "error";
 
 export function ContactForm() {
   const [email, setEmail] = useState("");
@@ -16,8 +17,8 @@ export function ContactForm() {
   const [note, setNote] = useState("");
   const [fieldErrors, setFieldErrors] = useState<{ email?: string; message?: string }>({});
 
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
+  async function handleSubmit(event?: FormEvent<HTMLFormElement>) {
+    event?.preventDefault();
     const trimmedEmail = email.trim();
     const trimmedMessage = message.trim();
     const errors: { email?: string; message?: string } = {};
@@ -36,7 +37,7 @@ export function ContactForm() {
     setSendState("working");
     setNote("Sending your message…");
     try {
-      const response = await fetch("/api/_site/contact", {
+      const response = await fetch(withBasePath("/api/_site/contact"), {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ email: trimmedEmail, message: trimmedMessage }),
@@ -52,16 +53,22 @@ export function ContactForm() {
         setNote(
           typeof result.note === "string" && result.note
             ? result.note
-            : "Your message was received. This site does not store messages yet, so we cannot reply from here — please follow up by email."
+            : "Your message reached the site's server, but this site is not storing messages yet, so no one can read or reply to it from here. Please try again later."
         );
       } else {
         setNote("Your message was sent — every one is read and answered personally.");
+        setEmail("");
+        setMessage("");
       }
-      setEmail("");
-      setMessage("");
     } catch {
-      setSendState("error");
-      setNote("The message could not be sent just now. Please try again in a moment.");
+      // The backend could not be reached (no worker, offline environment, or a
+      // 5xx from a missing database binding). Stay honest: nothing was sent,
+      // the message stays in the form so one click retries it, and the page
+      // never blocks or spins on the failure.
+      setSendState("retry");
+      setNote(
+        "We couldn't send your message just now — the message service isn't answering. Nothing was lost: your message is still in the form below. Try again in a moment."
+      );
     }
   }
 
@@ -115,6 +122,11 @@ export function ContactForm() {
         <button type="submit" className="button-primary" disabled={sendState === "working"} data-jtbd-action="contact-form">
           Send message
         </button>
+        {sendState === "retry" ? (
+          <button type="button" className="button-secondary" onClick={() => void handleSubmit()}>
+            Try again
+          </button>
+        ) : null}
       </div>
       <p
         className="status-line"
