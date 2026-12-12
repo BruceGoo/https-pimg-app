@@ -19,6 +19,9 @@ type CopySection = {
 // renders through the shared copy renderer — never a bare expression.
 export function HomePage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as CopySection[];
+  // The approved copy calls this section "tool"; the DOM id stays with the
+  // combiner itself (ImageCombiner's section), so the page's closing action
+  // (href="#tool") lands on the tool the visitor came for.
   const toolSection = sections.find((section) => section.id === "tool");
   const about = sections.find((section) => section.id === "about-the-tool");
   const faq = content.faq ?? [];
@@ -45,7 +48,7 @@ export function HomePage({ content, config }: NativeRouteProps) {
             </figure>
           </div>
           {toolSection ? (
-            <section id={toolSection.id ?? "tool"} className="page-intro" aria-labelledby="home-steps">
+            <section id="how-it-works" className="page-intro" aria-labelledby="home-steps">
               <h2 id="home-steps">{toolSection.title}</h2>
               <CopyProse text={toolSection.body ?? ""} />
               <ol className="steps">
