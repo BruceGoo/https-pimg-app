@@ -22,15 +22,19 @@ export function HomePage({ content, config }: NativeRouteProps) {
   const toolSection = sections.find((section) => section.id === "tool");
   const about = sections.find((section) => section.id === "about-the-tool");
   const faq = content.faq ?? [];
+  const homeRoute = config.routes.find((route) => route.path === "/");
   return (
     <>
       <SiteNav config={config} />
       <main id="main">
-        <div className="container">
+        <div className="container home-flow">
           <ImageCombiner />
-          <div className="page-intro">
+          <div className="page-intro hero-intro">
             <h1>{content.h1}</h1>
             <CopyProse text={content.heroText ?? ""} />
+            {homeRoute?.lastModified ? (
+              <p className="updated-note">Last updated: {homeRoute.lastModified}</p>
+            ) : null}
             <figure className="figure-frame hero-figure">
               <img
                 src={withBasePath("/images/prints-on-the-bench.png")}
