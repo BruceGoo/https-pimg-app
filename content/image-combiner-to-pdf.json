@@ -2,7 +2,7 @@
   "title": "Combine Images to PDF Online Free",
   "description": "Combine two or more images into one PDF page, online and free — in your browser, with no upload, no account and no watermark.",
   "h1": "Combine Images to PDF Online Free",
-  "heroText": "Drop two or more pictures into Image Combiner, choose how they sit together, and download the combined image as a one-page PDF. It runs in your browser, it is free, and your files are never uploaded.",
+  "heroText": "Drop two or more pictures into Image Combiner, choose how they sit together, and download the result as a one-page PDF — free, in your browser, with no upload.",
   "ctas": [
     { "label": "Combine images to PDF", "href": "/", "primary": true }
   ],
@@ -10,11 +10,11 @@
     {
       "id": "how-it-works",
       "title": "How to make a PDF from your images",
-      "body": "The whole job takes under a minute.",
+      "body": "The straightforward way to combine images into one PDF: drop your JPG, PNG or WebP files in, then download the finished document. The Download PDF export makes a single-page PDF whose page size follows the combined image's proportions — the same result can also be saved as a PNG or a JPG.",
       "steps": [
         {
           "title": "1. Add your images",
-          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4 in one job. Nothing is uploaded; the files are read in your browser."
+          "body": "Drag your files into the drop box — up to 4 in one job. JPG, PNG or WebP, each is read in your browser and nothing is uploaded."
         },
         {
           "title": "2. Combine them",
@@ -22,7 +22,7 @@
         },
         {
           "title": "3. Download the PDF",
-          "body": "Press Download PDF. You get one PDF page sized to the combined image, ready to print or attach."
+          "body": "Press Download PDF: your JPG and PNG images become one PDF page sized to the combined image, ready to print or attach."
         }
       ]
     },
@@ -48,24 +48,29 @@
     {
       "id": "when-to-use",
       "title": "When a PDF is the right output",
-      "body": "A PDF keeps its page size no matter where it is opened, which makes it the format to reach for when the image is going somewhere formal.",
-      "items": [
-        {
-          "title": "Printing",
-          "body": "A photo set or a before-and-after pair prints predictably from a PDF."
-        },
-        {
-          "title": "Sending",
-          "body": "Attachments that must look the same on every device — a submission, a report, an email to a client."
-        },
-        {
-          "title": "Keeping a set together",
-          "body": "One file instead of four: the images arrive in one page, in the order you combined them."
-        }
-      ]
+      "body": "A PDF keeps its page size wherever it is opened — it prints as one sheet in the layout you chose, and one attachment looks identical everywhere. That is what makes it the format for a formal destination: a submission that must look the same on every device arrives as a PDF rather than four separate images."
+    },
+    {
+      "id": "print-details",
+      "title": "Print details: how an image-sized page fits A4 or Letter paper",
+      "body": "The PDF's page is sized to the combined image, not to a paper size — a wide side-by-side and a tall stack each get a page in their own proportions. To print, choose “Fit to page”: the browser scales the page onto A4 or Letter without cropping, and paper size, orientation and margins stay in the dialog's controls, so the same PDF prints correctly on either standard."
+    },
+    {
+      "id": "image-limit",
+      "title": "The honest limit: 4 images per job",
+      "body": "One job takes up to 4 images. For more, combine them in several jobs — two pairs, say — and send or print the resulting pages together. The tool says so at the drop box rather than failing quietly halfway through."
+    },
+    {
+      "id": "one-page-pdf",
+      "title": "Why one page: the whole combined image on a single sheet",
+      "body": "One page contains the whole combined picture in the layout you chose; the page's dimensions follow the image's proportions, so nothing is cropped or squeezed onto a fixed size. The set stays in one view and prints as one sheet."
     }
   ],
   "faq": [
+    {
+      "question": "Do my images leave my device when I make the PDF?",
+      "answer": "No. The PDF is built inside your browser from images that never leave your device — there is no upload step at any point in the job."
+    },
     {
       "question": "Is it really free?",
       "answer": "Yes — no account, no watermark and no limit on how many PDFs you make."
@@ -75,12 +80,8 @@
       "answer": "No. You get one page containing the images combined into a single picture, in the layout you chose. That keeps the set in one view and prints as one sheet."
     },
     {
-      "question": "How many images can go into one PDF?",
-      "answer": "Up to 4 per job, in any of the three layouts."
-    },
-    {
-      "question": "Are my images uploaded to a server?",
-      "answer": "No. The combining and the PDF both happen in your browser; your files never leave your device."
+      "question": "How many images can I combine into one PDF?",
+      "answer": "Up to 4 per job, in any of the three layouts; more need several jobs, each with its own single-page PDF."
     },
     {
       "question": "Can I get the same result as PNG or JPG too?",

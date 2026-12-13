@@ -10,21 +10,55 @@
     {
       "id": "steps",
       "title": "How to put images side by side",
-      "body": "Three short steps on the home page.",
+      "body": "Use the \"Side by side\" preset right on the tool page: stitch left to right, set the spacing, border and background, and export PNG, JPG or PDF — nothing is uploaded and there is no watermark. This side by side photo stitcher works entirely in your browser, so the wide picture is ready the moment you press Combine images.",
       "steps": [
         {
-          "title": "1. Add your images",
-          "body": "Drag your JPG, PNG or WebP files into the drop box — up to 4. They stay on your device; the tool reads them in the browser."
+          "title": "1. Add the photos to join",
+          "body": "Drag up to 4 JPG, PNG or WebP files into the drop box, leftmost photo first. They stay on your device; the browser reads each file locally."
         },
         {
-          "title": "2. Choose \"Side by side\"",
-          "body": "The images join left to right in the order you added them, each at its own height. Set the gap between them, an optional border and a background colour."
+          "title": "2. Set the side-by-side layout",
+          "body": "With \"Side by side\" chosen, the images join left to right in the order you added them. Set the gap between them, an optional border and a background colour."
         },
         {
-          "title": "3. Combine and download",
-          "body": "Press Combine images and download the wide picture as a PNG or a JPG (the one-page PDF export has its own guide at [combine images to PDF](/image-combiner-to-pdf/))."
+          "title": "3. Export the wide picture",
+          "body": "Press Combine images, check the preview, then export as PNG or JPG — or pick the one-page PDF export, which has its own guide at [combine images to PDF](/image-combiner-to-pdf/)."
         }
       ]
+    },
+    {
+      "id": "side-by-side-order",
+      "title": "Side-by-side order: the first image you add sits leftmost",
+      "body": "When you put two photos side by side, the first one you add becomes the left half and the second the right half; a third joins to their right, up to 4 images in one job. To merge images left to right in a deliberate order — a panorama sweep, comic panels, shots of a room from one end to the other — add the files one at a time and check each thumbnail as it appears. The row always follows add order, so a photo in the wrong slot has to be removed and added again; there is no drag-to-reorder after the fact."
+    },
+    {
+      "id": "tips",
+      "title": "Spacing and border: keep the row apart and tidy",
+      "body": "Two or three settings do most of the work on a horizontal row.",
+      "items": [
+        {
+          "title": "Match the heights",
+          "body": "The row uses one shared height — the shortest image's. Every other image is scaled down to it, keeping its proportions, so nothing is cropped, but a much taller photo ends up visibly narrower. Cropping your sources to a similar aspect ratio first gives the most even result."
+        },
+        {
+          "title": "Separate with a gap",
+          "body": "A 12-pixel gap and a background colour that matches the destination make the join read as deliberate, not accidental."
+        },
+        {
+          "title": "Frame it with an optional border",
+          "body": "The border draws a frame of background colour around the whole strip — handy when the row is headed for a white page or a listing and needs a clean edge."
+        }
+      ]
+    },
+    {
+      "id": "result-size",
+      "title": "The result size follows the layout — nothing is cropped or squeezed into a fixed size",
+      "body": "There is no output template here: the wide picture comes out as wide as your images make it — the sum of their scaled widths plus the gaps — at the row's shared height. A two-photo join of phone screenshots is simply two screens wide; a four-photo row is four. Every photo keeps its proportions, so nothing is cropped, letterboxed or forced into a square, and no watermark is added at any size. If the strip needs to be narrower, crop or resize the source images before adding them."
+    },
+    {
+      "id": "download-formats",
+      "title": "Download: PNG or JPG, with PDF as an option",
+      "body": "PNG saves the strip losslessly, which suits screenshots, text and graphics; JPG compresses and makes a smaller file for photos. The same combined image can also be exported as a one-page PDF for printing or a formal attachment — [combining images to PDF](/image-combiner-to-pdf/) covers that export."
     },
     {
       "id": "good-for",
@@ -67,21 +101,6 @@
           "body": "Photograph a long subject in overlapping sections, add the sections in order and stitch photos into one faithful wide copy."
         }
       ]
-    },
-    {
-      "id": "tips",
-      "title": "Getting a clean side-by-side pair",
-      "body": "Two settings do most of the work.",
-      "items": [
-        {
-          "title": "Match the heights",
-          "body": "Each image keeps its own resolution, so pictures of different heights give an uneven top and bottom edge. Cropping them to the same height first gives the straightest result."
-        },
-        {
-          "title": "Separate with a gap",
-          "body": "A 12-pixel gap and a background colour that matches the destination make the join read as deliberate, not accidental."
-        }
-      ]
     }
   ],
   "faq": [
@@ -94,16 +113,16 @@
       "answer": "Yes — choose \"Stacked vertically\" in the same tool, or \"Grid\" for rows and columns; [combining images vertically](/combine-images-vertically/) covers top-to-bottom stacking."
     },
     {
-      "question": "Is it free?",
-      "answer": "Yes — no account, no watermark, no limit on jobs."
+      "question": "Is this side-by-side stitcher free?",
+      "answer": "Yes — putting two photos side by side or merging a whole row costs nothing: no account, no watermark and no limit on jobs."
     },
     {
       "question": "Is this photo stitching?",
       "answer": "Yes. Stitching photos side by side is exactly what the \"Side by side\" layout does: it joins your shots left to right into one wide picture."
     },
     {
-      "question": "Are the images uploaded?",
-      "answer": "No. The combining happens in your browser; the files never leave your device."
+      "question": "Do my photos leave my device when I join them left to right?",
+      "answer": "No. The stitcher reads each file in your browser and draws the wide picture on your device — no upload at any step, and nothing is added over your photos."
     }
   ],
   "schema": {
