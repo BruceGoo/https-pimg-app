@@ -95,6 +95,10 @@ a.quiet{text-decoration:underline;color:var(--text-muted);}
 .tool-thumbs li{display:grid;gap:var(--space-1);justify-items:start;}
 .tool-thumbs img{width:72px;height:72px;object-fit:cover;border:2px solid var(--border);border-radius:var(--radius-small);display:block;}
 .tool-actions{display:flex;flex-wrap:wrap;gap:var(--space-3);}
+.tool-more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;border:2px solid var(--border);border-radius:var(--radius-small);padding:10px 14px;background:var(--surface-raised);}
+.tool-more>summary:hover{border-color:var(--accent);}
+.tool-more[open]{display:grid;gap:var(--space-3);}
+.tool-more:not([open])>:not(summary){display:none;}
 .status-line{min-height:1.5em;margin:0;}
 .status-line[data-state=success]{color:var(--accent);}
 .plan-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:var(--space-4);}.plan-card:last-child{grid-column:1/-1;}
