@@ -990,6 +990,7 @@
     }
   ],
   "footerNote": "Image Combiner is an independent tool run by its owner and is not affiliated with Pixlr, Kapwing, PineTools or PhotoJoiner. Images are combined in your browser and never uploaded. Pro is $2.49 a month or $24.90 billed yearly.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -997,6 +998,5 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "qAyOP2282jjVBbruFy98ZZKZ1Ue2ETL3dr7SElAmYkA"
 }

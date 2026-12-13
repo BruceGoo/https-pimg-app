@@ -359,7 +359,7 @@ export function ImageCombiner() {
         >
           Combine images
         </button>
-        <button type="button" className="button-secondary" onClick={reset}>
+        <button type="button" className="button-quiet" onClick={reset}>
           Start over
         </button>
       </div>
