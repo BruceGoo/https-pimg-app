@@ -332,18 +332,21 @@ export function ImageCombiner() {
             <option value="grid">Grid</option>
           </select>
         </label>
-        <label>
-          Spacing
-          <input type="range" min={0} max={64} value={spacing} onChange={(event) => setSpacing(Number(event.target.value))} />
-        </label>
-        <label>
-          Border
-          <input type="range" min={0} max={64} value={frame} onChange={(event) => setFrame(Number(event.target.value))} />
-        </label>
-        <label>
-          Background
-          <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} />
-        </label>
+        <details className="tool-more">
+          <summary>More options</summary>
+          <label>
+            Spacing
+            <input type="range" min={0} max={64} value={spacing} onChange={(event) => setSpacing(Number(event.target.value))} />
+          </label>
+          <label>
+            Border
+            <input type="range" min={0} max={64} value={frame} onChange={(event) => setFrame(Number(event.target.value))} />
+          </label>
+          <label>
+            Background
+            <input type="color" value={background} onChange={(event) => setBackground(event.target.value)} />
+          </label>
+        </details>
       </div>
       <div className="tool-actions">
         <button
@@ -384,12 +387,16 @@ export function ImageCombiner() {
         >
           Download PNG
         </button>
-        <button type="button" className="button-secondary" onClick={() => void downloadJpg()} disabled={!result}>
-          Download JPG
-        </button>
-        <button type="button" className="button-secondary" onClick={() => void downloadPdf()} disabled={!result}>
-          {exporting === "pdf" ? "Making PDF…" : "Download PDF"}
-        </button>
+        {result ? (
+          <>
+            <button type="button" className="button-secondary" onClick={() => void downloadJpg()}>
+              Download JPG
+            </button>
+            <button type="button" className="button-secondary" onClick={() => void downloadPdf()}>
+              {exporting === "pdf" ? "Making PDF…" : "Download PDF"}
+            </button>
+          </>
+        ) : null}
       </div>
     </section>
   );
