@@ -12,13 +12,26 @@ type CopySection = {
   steps?: Array<{ title?: string; body?: string }>;
 };
 
-// The composed home route (routeCompositions["/"]): the working tool lead,
-// then the hero with its framed figure (hidden on mobile per the design
-// contract), the tool steps, the about-the-tool prose beside its gallery, and
-// the FAQ. Every word comes from the approved copy in content/home.json and
-// renders through the shared copy renderer — never a bare expression.
+// The composed home route (routeCompositions["/"]): the hero intro (h1 and
+// the lede's first sentence, side by side on desktop) leads so the first
+// screen explains the tool above it without pushing it off 1440x900, then the
+// working tool itself, then the rest of the lede and the updated note below
+// the tool beside the hero figure as an interlude (hidden on mobile per the
+// design contract), the tool steps, the about-the-tool prose beside its
+// two-column gallery, and the FAQ. Every word comes from the approved copy
+// in content/home.json and renders through the shared copy renderer — never a
+// bare expression.
 export function HomePage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as CopySection[];
+  // The approved hero lede splits at its first sentence: the sentence that
+  // names the job leads beside the h1 above the tool on desktop (the first
+  // screen explains the tool without pushing it off 1440x900), and the rest
+  // — the limits-and-privacy sentence — joins the updated note below the
+  // tool. On mobile the whole lede and note stay above the tool, as before.
+  const heroText = content.heroText ?? "";
+  const leadEnd = heroText.indexOf(". ");
+  const heroLead = leadEnd === -1 ? heroText : heroText.slice(0, leadEnd + 1);
+  const heroRest = leadEnd === -1 ? "" : heroText.slice(leadEnd + 1).trim();
   // The approved copy calls this section "tool"; the DOM id stays with the
   // combiner itself (ImageCombiner's section), so the page's closing action
   // (href="#tool") lands on the tool the visitor came for.
@@ -31,22 +44,31 @@ export function HomePage({ content, config }: NativeRouteProps) {
       <SiteNav config={config} />
       <main id="main">
         <div className="container home-flow">
-          <ImageCombiner />
           <div className="page-intro hero-intro">
             <h1>{content.h1}</h1>
-            <CopyProse text={content.heroText ?? ""} />
+            <CopyProse text={heroLead} className="hero-lead" />
+            {heroRest ? <CopyProse text={heroRest} className="hero-rest" /> : null}
             {homeRoute?.lastModified ? (
               <p className="updated-note">Last updated: {homeRoute.lastModified}</p>
             ) : null}
-            <figure className="figure-frame hero-figure">
-              <img
-                src={withBasePath("/images/prints-on-the-bench.png")}
-                alt="Printed photographs laid out edge to edge on a dark table"
-                loading="lazy"
-                decoding="async"
-              />
-            </figure>
           </div>
+          <ImageCombiner />
+          {heroRest ? (
+            <div className="hero-outro">
+              <CopyProse text={heroRest} />
+              {homeRoute?.lastModified ? (
+                <p className="updated-note">Last updated: {homeRoute.lastModified}</p>
+              ) : null}
+            </div>
+          ) : null}
+          <figure className="figure-frame hero-figure">
+            <img
+              src={withBasePath("/images/prints-on-the-bench.png")}
+              alt="Printed photographs laid out edge to edge on a dark table"
+              loading="lazy"
+              decoding="async"
+            />
+          </figure>
           {toolSection ? (
             <section id="how-it-works" className="page-intro" aria-labelledby="home-steps">
               <h2 id="home-steps">{toolSection.title}</h2>
