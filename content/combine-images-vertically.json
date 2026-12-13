@@ -14,7 +14,7 @@
     {
       "id": "vertical-tool",
       "title": "Use the vertical image combiner",
-      "body": "The vertical layout lives in the same free Image Combiner: it joins JPG, PNG or WebP pictures top to bottom into one tall file, entirely in your browser.",
+      "body": "Image Combiner's vertical layout merges images top to bottom into one picture, with adjustable spacing, border and background colour. The whole job runs in your browser and exports as a PNG, a JPG or a PDF — no upload, no watermark.",
       "ctas": [
         {
           "label": "Open the vertical image combiner",
@@ -26,49 +26,65 @@
     {
       "id": "steps",
       "title": "Combine images vertically in three steps",
-      "body": "The same free Image Combiner tool handles the whole job, from your original pictures to the finished file.",
+      "body": "The same free Image Combiner tool handles the whole job, from your original pictures to the finished tall file.",
       "steps": [
         {
-          "title": "1. Add your images",
-          "body": "Drag up to 4 JPG, PNG or WebP files into the drop box. They stay on your device; the tool reads them in your browser."
+          "title": "1. Add images in top-to-bottom order",
+          "body": "Drag up to 4 JPG, PNG or WebP files into the drop box, first screen or section first — that one lands at the top of the stack. They stay on your device; the tool reads them in your browser."
         },
         {
-          "title": "2. Choose “Stacked vertically”",
-          "body": "The images join top to bottom in the order you added them. Set the gap between them, an optional border and a background colour."
+          "title": "2. Set the vertical spacing",
+          "body": "Choose “Stacked vertically”, then set the gap between sections, an optional border and a background colour so each part of the tall image reads on its own."
         },
         {
-          "title": "3. Combine and download",
-          "body": "Press Combine images, check the result and download the tall picture as a PNG, a JPG or a one-page PDF."
+          "title": "3. Download the tall image",
+          "body": "Press Combine images, check the preview against the order you wanted, and download the stacked picture as a PNG, a JPG or a one-page PDF."
         }
       ]
     },
     {
       "id": "image-order",
-      "title": "Check the image order before uploading",
-      "body": "Check the sequence before you combine: the preview shows the exact top-to-bottom result, and fixing the order afterwards means starting the job again. Add the files one at a time when it matters.",
+      "title": "Stacking order: the first image you add sits at the top",
+      "body": "When you stack images vertically, the order you add them in is the order they appear in, top to bottom. The preview shows the exact result, but re-sorting afterwards means removing files and adding them again — so add them one at a time when the sequence matters.",
       "items": [
         {
-          "title": "Long screenshots",
+          "title": "Chat logs and long screenshots",
           "body": "For a conversation, settings page or form split across captures, add the earliest screen first so the joined image reads as one continuous scroll."
         },
         {
-          "title": "Steps and instructions",
+          "title": "Lists and step-by-step instructions",
           "body": "For recipe stages, assembly steps or a walkthrough, check the sequence before combining so every step appears in the right place."
         }
       ]
     },
     {
       "id": "widths-and-orientation",
-      "title": "Handle different widths and orientations",
-      "body": "Each image keeps its own resolution. Pictures of different widths create an uneven stack edge, while portrait and landscape images can make some sections look much narrower than others.",
+      "title": "Spacing and background: keeping the sections apart",
+      "body": "A vertical stack shares one width — the narrowest image in the job — and wider pictures are scaled down to match it, never cropped. That keeps both edges straight even when you combine photos vertically with mixed widths. What separates the sections from each other is the spacing and the background: a 12-pixel gap plus a background colour gives every image its own band instead of bleeding into the next.",
       "items": [
         {
-          "title": "Match widths for a straight edge",
-          "body": "Crop pictures to the same width before you stitch photos together when you want the cleanest, most even result."
+          "title": "Use a gap, not zero spacing",
+          "body": "Without a gap, two screenshots read as one broken image. A visible gap with a contrasting background makes the joins easy to follow."
         },
         {
-          "title": "Use a gap to separate mixed images",
-          "body": "A 12-pixel gap and a background colour that matches the destination help each image read on its own instead of bleeding into the next."
+          "title": "Match widths before you merge images top to bottom",
+          "body": "The tool scales everything to the narrowest width, so a small phone capture next to wide screenshots shrinks the whole stack. Crop sources to a similar width first for the sharpest result."
+        }
+      ]
+    },
+    {
+      "id": "long-image-uses",
+      "title": "What long images are for: chat logs, lists and step-by-step guides",
+      "body": "A tall combined image scrolls the way people already read on a phone, which is why stacking beats side-by-side for anything read in sequence: a chat history saved as one continuous capture, a packing or task list that stays in order, or instructions where each step sits directly above the next. The vertical layout keeps that reading order without a slide deck or a PDF viewer."
+    },
+    {
+      "id": "download-formats",
+      "title": "Download: PNG, JPG or PDF",
+      "body": "The same combined result exports three ways. PNG keeps screenshots and text crisp; JPG usually makes a smaller file for photos. The one-page PDF export is covered in the [images to PDF guide](/image-combiner-to-pdf/) — useful when the tall picture is being printed or sent as an attachment.",
+      "items": [
+        {
+          "title": "Open the downloaded file",
+          "body": "Check the saved file at its full size, especially small text and the joins between sections, before you share or print it."
         }
       ]
     },
@@ -90,8 +106,8 @@
   ],
   "faq": [
     {
-      "question": "Can I combine images vertically for free?",
-      "answer": "Yes. Add your images, choose Stacked vertically and combine them in your browser. There is no account, upload or watermark."
+      "question": "Can I stack images vertically for free?",
+      "answer": "Yes. Add your images, choose Stacked vertically and combine photos vertically in your browser. There is no account, upload or watermark."
     },
     {
       "question": "Which image appears at the top?",
@@ -99,7 +115,7 @@
     },
     {
       "question": "Can I combine portrait and landscape images vertically?",
-      "answer": "Yes. Check the preview carefully because mixed widths and orientations can make some sections look narrower. Matching the source widths or adding a gap can make the result easier to read."
+      "answer": "Yes. The stack shares the narrowest image's width and wider images are scaled down to match, so nothing is cropped. Matching the source widths or adding a gap can make the result easier to read."
     },
     {
       "question": "Can I download the vertical combination as a PDF?",
@@ -120,9 +136,9 @@
       { "@type": "Thing", "name": "Stitch photos" }
     ],
     "step": [
-      { "@type": "HowToStep", "position": 1, "name": "Add your images", "text": "Add up to four JPG, PNG or WebP files in the order you want them to appear from top to bottom." },
-      { "@type": "HowToStep", "position": 2, "name": "Choose Stacked vertically", "text": "Set the gap, optional border and background colour, then press Combine images." },
-      { "@type": "HowToStep", "position": 3, "name": "Check and download", "text": "Check the result preview and download the combined picture as a PNG, a JPG or a one-page PDF." }
+      { "@type": "HowToStep", "position": 1, "name": "Add images in top-to-bottom order", "text": "Add up to four JPG, PNG or WebP files in the order you want them to appear from top to bottom." },
+      { "@type": "HowToStep", "position": 2, "name": "Set the vertical spacing", "text": "Choose Stacked vertically, then set the gap, optional border and background colour, and press Combine images." },
+      { "@type": "HowToStep", "position": 3, "name": "Download the tall image", "text": "Check the result preview and download the combined picture as a PNG, a JPG or a one-page PDF." }
     ]
   }
 }

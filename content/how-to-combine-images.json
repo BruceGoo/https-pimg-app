@@ -8,21 +8,26 @@
   ],
   "sections": [
     {
+      "id": "before-you-start",
+      "title": "Before you start: sort your images into order",
+      "body": "Decide the reading order before you combine two images, not after. The picture follows the order the files were added in, so give them names that sort correctly — 01-before.jpg, 02-after.jpg — or plan to add them one at a time and check each thumbnail. When you merge images that tell a story (a before and after, the stages of a process), the order is the difference between a picture that reads at a glance and one that confuses."
+    },
+    {
       "id": "three-steps",
       "title": "The three steps",
-      "body": "No account is needed. Each job can include up to 4 images, and everything stays on your device.",
+      "body": "No account is needed: each job takes up to 4 images and everything stays on your device. The sections below walk through each move in detail — here is the shape of the whole job.",
       "steps": [
         {
-          "title": "Step 1 — Add your images",
-          "body": "Drag JPG, PNG, or WebP files into the upload area, or click to browse. Add them one at a time when their order matters."
+          "title": "1. Sort, then add",
+          "body": "Name the files 01, 02, 03 in reading order, then drop the JPG, PNG or WebP files in — they are opened in your browser, never on a server."
         },
         {
-          "title": "Step 2 — Choose a layout",
-          "body": "Select Side by side, Stacked vertically, or Grid. Adjust the spacing, border, and background colour if you need them."
+          "title": "2. Pick the layout and the join",
+          "body": "Choose Side by side, Stacked vertically or Grid, then set the spacing, border and background colour to match how the picture will be read."
         },
         {
-          "title": "Step 3 — Combine and download",
-          "body": "Press Combine images, check the result, then save it as PNG, JPG, or a one-page PDF. There is no watermark."
+          "title": "3. Combine, check, download",
+          "body": "Press Combine images, read the preview against the order you planned, and save the result as PNG, JPG or a one-page PDF."
         }
       ],
       "ctas": [
@@ -30,9 +35,14 @@
       ]
     },
     {
+      "id": "add-images",
+      "title": "Drag in your images: files are read in your browser, never uploaded",
+      "body": "Open Image Combiner and drop your JPG, PNG or WebP files into the drop box, or click to browse — up to 4 in one job. The files are decoded by your browser and drawn on a canvas on your device; nothing is sent to a server, which is why there is no upload wait and no watermark. This site's tool, in one line: combine JPG/PNG/WebP images in your browser (side-by-side, vertical or grid layouts), with adjustable spacing, border and background, and export PNG, JPG or PDF."
+    },
+    {
       "id": "choosing-a-layout",
-      "title": "Which layout should you choose?",
-      "body": "Match the arrangement to the way people will read the finished image. If the file is headed for print or an attachment rather than a web page, [combining images to PDF](/image-combiner-to-pdf/) shows when the one-page PDF export is the right output.",
+      "title": "Set the spacing, border and background — check the preview before you combine",
+      "body": "Choose the arrangement to match how the file will be read, then tune the join before you commit: the spacing puts a visible gap between images, the optional border draws a frame of background colour around the whole result, and the background colour fills both. Press Combine images and the preview shows the finished picture exactly as it will download — check it, adjust the settings and combine again as often as you like; nothing is final until you save a file.",
       "items": [
         {
           "title": "Side by side: compare left to right",
@@ -49,9 +59,9 @@
       ]
     },
     {
-      "id": "format-guide",
-      "title": "Input and output formats",
-      "body": "You can mix supported input formats in one job. Your original files are not changed.",
+      "id": "get-your-file",
+      "title": "Get your file: where the merged image ends up — PNG, JPG or PDF",
+      "body": "After you combine images, download the merged picture as PNG (lossless — screenshots, text, graphics), as JPG (smaller — photos), or as a one-page PDF (print and formal attachments). Your original files are never changed; only the new combined file is saved. If the file is headed for a printer or an email attachment, [combining images to PDF](/image-combiner-to-pdf/) shows when the PDF export is the right output.",
       "table": {
         "caption": "Supported inputs and the three export choices",
         "columns": ["Stage", "Formats and behaviour"],
@@ -76,6 +86,11 @@
           }
         ]
       }
+    },
+    {
+      "id": "wrong-order",
+      "title": "Common snag: added in the wrong order — re-add them in order",
+      "body": "The combined picture always follows the order the files were added in, and there is no drag-to-reorder after the fact. To fix an order, select Start over, then add the images one at a time in the exact sequence you want, checking each thumbnail as it appears. This is the most common snag on a first attempt — renaming the files 01, 02, 03 before you start makes it impossible."
     }
   ],
   "faq": [
