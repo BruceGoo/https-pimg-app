@@ -22,7 +22,7 @@
         },
         {
           "title": "3. Combine and download",
-          "body": "Press Combine images and download the wide picture as a PNG, a JPG or a one-page PDF."
+          "body": "Press Combine images and download the wide picture as a PNG or a JPG (the one-page PDF export has its own guide at [combine images to PDF](/image-combiner-to-pdf/))."
         }
       ]
     },
@@ -91,7 +91,7 @@
     },
     {
       "question": "Can I stack them top to bottom instead?",
-      "answer": "Yes — choose \"Stacked vertically\" in the same tool, or \"Grid\" for rows and columns."
+      "answer": "Yes — choose \"Stacked vertically\" in the same tool, or \"Grid\" for rows and columns; [combining images vertically](/combine-images-vertically/) covers top-to-bottom stacking."
     },
     {
       "question": "Is it free?",
@@ -99,7 +99,7 @@
     },
     {
       "question": "Is this photo stitching?",
-      "answer": "Yes. Stitching photos side by side is exactly what the \\\"Side by side\\\" layout does: it joins your shots left to right into one wide picture."
+      "answer": "Yes. Stitching photos side by side is exactly what the \"Side by side\" layout does: it joins your shots left to right into one wide picture."
     },
     {
       "question": "Are the images uploaded?",

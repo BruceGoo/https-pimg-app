@@ -14,7 +14,7 @@
     {
       "id": "vertical-tool",
       "title": "Use the vertical image combiner",
-      "body": "Start with the vertical image combiner: add two or more JPG, PNG or WebP pictures, choose “Stacked vertically”, then combine and export your result. Nothing is uploaded.",
+      "body": "The vertical layout lives in the same free Image Combiner: it joins JPG, PNG or WebP pictures top to bottom into one tall file, entirely in your browser.",
       "ctas": [
         {
           "label": "Open the vertical image combiner",
@@ -45,7 +45,7 @@
     {
       "id": "image-order",
       "title": "Check the image order before uploading",
-      "body": "Vertical stacking follows the order in which you add the files: the first image is at the top and the last is at the bottom. Add them one at a time when the sequence matters.",
+      "body": "Check the sequence before you combine: the preview shows the exact top-to-bottom result, and fixing the order afterwards means starting the job again. Add the files one at a time when it matters.",
       "items": [
         {
           "title": "Long screenshots",
@@ -79,7 +79,7 @@
       "items": [
         {
           "title": "Choose PNG, JPG or PDF",
-          "body": "PNG is lossless and suits screenshots, JPG usually makes a smaller file for photos, and PDF places the whole combined image on one page."
+          "body": "PNG suits screenshots and JPG usually makes a smaller file for photos; [combining images to PDF](/image-combiner-to-pdf/) explains the one-page PDF export."
         },
         {
           "title": "Open the downloaded file",
@@ -103,7 +103,7 @@
     },
     {
       "question": "Can I download the vertical combination as a PDF?",
-      "answer": "Yes. After combining the images, choose Download PDF to save the whole result on one page. PNG and JPG downloads are also available."
+      "answer": "Yes — after combining, choose Download PDF. The [images to PDF guide](/image-combiner-to-pdf/) covers that export in detail."
     }
   ],
   "schema": {
@@ -112,7 +112,7 @@
     "headline": "Image Combiner Vertical",
     "description": "Use this image combiner vertical tool to combine images vertically and stitch photos top to bottom. Free in your browser, with no upload, account or watermark.",
     "datePublished": "2026-11-29",
-    "dateModified": "2026-12-10",
+    "dateModified": "2026-12-13",
     "author": { "@type": "Organization", "name": "Image Combiner", "url": "https://pimg.app/" },
     "mainEntityOfPage": "https://pimg.app/combine-images-vertically/",
     "about": [
