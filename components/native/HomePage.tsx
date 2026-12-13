@@ -12,26 +12,18 @@ type CopySection = {
   steps?: Array<{ title?: string; body?: string }>;
 };
 
-// The composed home route (routeCompositions["/"]): the hero intro (h1 and
-// the lede's first sentence, side by side on desktop) leads so the first
-// screen explains the tool above it without pushing it off 1440x900, then the
-// working tool itself, then the rest of the lede and the updated note below
-// the tool beside the hero figure as an interlude (hidden on mobile per the
-// design contract), the tool steps, the about-the-tool prose beside its
-// two-column gallery, and the FAQ. Every word comes from the approved copy
-// in content/home.json and renders through the shared copy renderer — never a
-// bare expression.
+// The composed home route (routeCompositions["/"]): the h1 alone leads above
+// the working tool (the first screen names the tool; explanation never pushes
+// it off 1440x900), then the tool itself, then the full lede and the updated
+// note once each below the tool beside the hero figure, the tool steps, the
+// about-the-tool prose beside its two-column gallery, and the FAQ. Every word
+// comes from the approved copy in content/home.json and renders through the
+// shared copy renderer — never a bare expression.
 export function HomePage({ content, config }: NativeRouteProps) {
   const sections = (content.sections ?? []) as CopySection[];
-  // The approved hero lede splits at its first sentence: the sentence that
-  // names the job leads beside the h1 above the tool on desktop (the first
-  // screen explains the tool without pushing it off 1440x900), and the rest
-  // — the limits-and-privacy sentence — joins the updated note below the
-  // tool. On mobile the whole lede and note stay above the tool, as before.
+  // The approved hero lede and the updated note render once, below the tool:
+  // nothing above the tool's bottom but the h1, on desktop and mobile alike.
   const heroText = content.heroText ?? "";
-  const leadEnd = heroText.indexOf(". ");
-  const heroLead = leadEnd === -1 ? heroText : heroText.slice(0, leadEnd + 1);
-  const heroRest = leadEnd === -1 ? "" : heroText.slice(leadEnd + 1).trim();
   // The approved copy calls this section "tool"; the DOM id stays with the
   // combiner itself (ImageCombiner's section), so the page's closing action
   // (href="#tool") lands on the tool the visitor came for.
@@ -46,16 +38,11 @@ export function HomePage({ content, config }: NativeRouteProps) {
         <div className="container home-flow">
           <div className="page-intro hero-intro">
             <h1>{content.h1}</h1>
-            <CopyProse text={heroLead} className="hero-lead" />
-            {heroRest ? <CopyProse text={heroRest} className="hero-rest" /> : null}
-            {homeRoute?.lastModified ? (
-              <p className="updated-note">Last updated: {homeRoute.lastModified}</p>
-            ) : null}
           </div>
           <ImageCombiner />
-          {heroRest ? (
+          {heroText ? (
             <div className="hero-outro">
-              <CopyProse text={heroRest} />
+              <CopyProse text={heroText} />
               {homeRoute?.lastModified ? (
                 <p className="updated-note">Last updated: {homeRoute.lastModified}</p>
               ) : null}
