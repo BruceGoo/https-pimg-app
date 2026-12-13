@@ -119,17 +119,15 @@ export function PricingPage({ content, config }: NativeRouteProps) {
           {trust ? (
             <section id={trust.id ?? "trust"} className="page-intro" aria-labelledby="pricing-trust">
               <h2 id="pricing-trust">{trust.title}</h2>
-              <div className="split split-7-5">
-                <CopyProse text={trust.body ?? ""} />
-                <figure className="figure-frame">
-                  <img
-                    src={withBasePath("/images/photos-and-laptop-desk.png")}
-                    alt="Printed photos and an open laptop on a work desk"
-                    loading="lazy"
-                    decoding="async"
-                  />
-                </figure>
-              </div>
+              <CopyProse text={trust.body ?? ""} />
+              <figure className="figure-frame figure-band">
+                <img
+                  src={withBasePath("/images/prints-on-the-bench.png")}
+                  alt="Printed photographs laid out on a work bench"
+                  loading="lazy"
+                  decoding="async"
+                />
+              </figure>
             </section>
           ) : null}
           {faq.length ? (

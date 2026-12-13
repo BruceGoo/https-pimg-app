@@ -76,6 +76,8 @@ a.quiet{text-decoration:underline;color:var(--text-muted);}
 .stitch-diagram{display:grid;justify-items:center;gap:var(--space-3);width:100%;max-width:420px;}.stitch-shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--space-2);width:100%;height:110px;}.stitch-shot{display:flex;align-items:center;justify-content:center;background:var(--accent);color:var(--on-accent);font-size:.85rem;font-weight:600;border-radius:var(--radius-small);}.stitch-arrow{color:var(--text-muted);font-size:1.2rem;line-height:1;}.stitch-result{display:flex;align-items:center;justify-content:center;width:100%;height:56px;background:var(--surface-deep);border:1px solid var(--border);border-radius:var(--radius-small);font-weight:600;}
 .figure-frame{margin:0;border:2px solid var(--border);border-radius:var(--radius);overflow:hidden;background:var(--surface);}
 .figure-frame img{display:block;width:100%;height:auto;}
+.figure-band{margin:var(--space-4) 0 0;}
+.figure-band img{aspect-ratio:16/7;object-fit:cover;}
 .hero-figure{max-width:480px;margin:var(--space-5) auto 0;}
 /* Desktop hero: the h1 and the lede's first sentence sit side by side above the tool (the first screen explains the tool; the tool's bottom stays in 1440x900), and the rest of the lede with the updated note follows below the tool. Mobile keeps the whole lede and note above the tool, stacked. */
 @media(min-width:901px){.hero-intro{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);column-gap:var(--space-5);align-items:end;margin-block:var(--space-5) var(--space-4);}.hero-intro h1,.hero-intro .hero-lead{margin:0;}.hero-rest,.hero-intro>.updated-note{display:none;}.hero-outro{max-width:72ch;margin:var(--space-4) auto 0;}.hero-outro .updated-note{margin-top:var(--space-2);}}
