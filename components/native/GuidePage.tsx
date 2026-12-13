@@ -57,7 +57,7 @@ function StitchGuideFigure() {
         <span className="stitch-arrow" aria-hidden="true">↓</span>
         <span className="stitch-result" aria-hidden="true">One wide image</span>
       </div>
-      <figcaption>Each shot keeps its own height; a gap and a background colour make the join read as deliberate.</figcaption>
+      <figcaption>Each shot keeps its own height, and the sections join into one straight, continuous image.</figcaption>
     </figure>
   );
 }
