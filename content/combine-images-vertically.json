@@ -96,10 +96,6 @@
         {
           "title": "Choose PNG, JPG or PDF",
           "body": "The download section above lists when each format fits; [combining images to PDF](/image-combiner-to-pdf/) explains the one-page PDF export."
-        },
-        {
-          "title": "Open the downloaded file",
-          "body": "Check the saved file at its full size, especially small text and the joins between images, before you share or print it."
         }
       ]
     }

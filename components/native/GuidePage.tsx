@@ -165,6 +165,7 @@ function renderSection(section: PageSection, config: NativeRouteProps["config"])
           ))}
         </div>
       ) : null}
+      {section.id === "add-images" ? <OrderGuideFigure /> : null}
       {section.id === "choosing-a-layout" ? <LayoutGuideFigure /> : null}
       {section.id === "photo-stitching-scenes" ? <StitchGuideFigure /> : null}
       {section.id === "image-order" ? <OrderGuideFigure /> : null}
