@@ -37,7 +37,7 @@
     {
       "id": "add-images",
       "title": "Drag in your images: files are read in your browser, never uploaded",
-      "body": "Open Image Combiner and drop your JPG, PNG or WebP files into the drop box, or click to browse — up to 4 in one job. The files are decoded by your browser and drawn on a canvas on your device; nothing is sent to a server, which is why there is no upload wait and no watermark. This site's tool, in one line: combine JPG/PNG/WebP images in your browser (side-by-side, vertical or grid layouts), with adjustable spacing, border and background, and export PNG, JPG or PDF."
+      "body": "Open Image Combiner and drop your JPG, PNG or WebP files into the drop box, or click to browse — up to 4 in one job. The files are decoded by your browser and drawn on a canvas on your device; nothing is sent to a server, which is why there is no upload wait and no watermark."
     },
     {
       "id": "choosing-a-layout",
