@@ -77,7 +77,7 @@
     },
     {
       "question": "Does the PDF have one page per image?",
-      "answer": "No. You get one page containing the images combined into a single picture, in the layout you chose. That keeps the set in one view and prints as one sheet."
+      "answer": "No — one page per job. The “Why one page” section above shows what that single page contains."
     },
     {
       "question": "How many images can I combine into one PDF?",

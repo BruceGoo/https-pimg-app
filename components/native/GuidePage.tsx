@@ -215,12 +215,14 @@ export function GuidePage({ content, config }: NativeRouteProps) {
           {content.faq?.length ? (
             <section id="faq" aria-labelledby="faq-title">
               <h2 id="faq-title">Frequently asked questions</h2>
-              {content.faq.map((item) => (
-                <div key={item.question}>
-                  <h3>{item.question}</h3>
-                  <CopyProse text={item.answer} />
-                </div>
-              ))}
+              <div className="faq-list">
+                {content.faq.map((item) => (
+                  <section key={item.question}>
+                    <h3>{item.question}</h3>
+                    <CopyProse text={item.answer} />
+                  </section>
+                ))}
+              </div>
             </section>
           ) : null}
           <section className="page-intro" id="start" aria-labelledby="start-title">
