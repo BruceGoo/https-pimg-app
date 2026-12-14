@@ -104,7 +104,7 @@
     },
     {
       "question": "Why are my images in the wrong order?",
-      "answer": "The tool uses the order in which files are added. Remove the images and add them one at a time in the exact order you want."
+      "answer": "The tool uses the order in which files are added — the “Common snag” section above shows how to set a different order."
     },
     {
       "question": "Why is there empty space in a grid?",

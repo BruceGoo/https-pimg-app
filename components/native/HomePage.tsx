@@ -128,8 +128,8 @@ export function HomePage({ content, config }: NativeRouteProps) {
           <section className="page-intro" id="start" aria-labelledby="home-start-title">
             <h2 id="home-start-title">Combine your images now</h2>
             <p>
-              Drop two or more pictures into Image Combiner, choose a layout and download the finished
-              file — free, and nothing leaves your browser.
+              The job is free and runs entirely in your browser — nothing leaves your device. Combine
+              your first set now.
             </p>
             <p className="cta-row">
               <a className="button-primary" href="#tool">Combine images</a>
